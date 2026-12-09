@@ -9,8 +9,8 @@ export default function AccessScreen({busy,error,onLogin}:{busy:boolean;error:st
  const [email,setEmail]=useState('star@example.com'),[password,setPassword]=useState('Demo2026!')
  const role=users.find(user=>user.email===email)?.role
  return <div className="access-page access-review">
-  <section className="access-story"><Brand/><div className="access-story-copy"><h1>Nos vemos<br/>en la próxima JDP.</h1><p>Reuniones, solicitudes y mensajes del equipo CODED.</p><CommunityArtwork className="access-community-art" eager/></div><p className="access-footnote">CODED Stars Hub · Versión para revisión</p></section>
-  <section className="access-form-side"><div className="access-card"><div className="access-mobile-brand"><Brand/></div><h2>Entrar al Hub</h2><p>Elige un perfil para revisar la plataforma.</p>
+  <section className="access-story"><Brand/><div className="access-story-copy"><h1>CODED Stars<br/>Hub</h1><p>Reuniones, solicitudes y mensajes del equipo CODED.</p><CommunityArtwork className="access-community-art" eager/></div><p className="access-footnote">CODED Stars Hub · Versión para revisión</p></section>
+  <section className="access-form-side"><div className="access-card"><div className="access-mobile-brand"><Brand/></div><h2>Entrar al Hub</h2><p>Selecciona un perfil de prueba.</p>
    <div className="access-roles" aria-label="Perfil de demostración">{[
     {mail:'star@example.com',role:'star',label:'Coded Star',text:'Reuniones y solicitudes',icon:CalendarDays},
     {mail:'host@example.com',role:'host',label:'Anfitrión',text:'Participantes e indicaciones',icon:MessageCircle},
