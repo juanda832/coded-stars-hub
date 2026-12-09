@@ -155,7 +155,7 @@ export function answerHubQuestion(data:HubData,message:string,previous:Assistant
   return finish(current.map(({m,r})=>{const status=participationState(m,r,!!data.confirmedCounts[m.id],now);return `${displayMeeting(m,zone)}: ${status.label}.\n${status.message}`}).join('\n\n'),[nav('Abrir mis solicitudes','Mis solicitudes')],['¿Quién decide la confirmación?','¿Qué hago mientras espero?'])
  }
  if(goal==='selection'){
-  answer.sources=['Reglas de selección manual','Solicitudes visibles en tu cuenta'];answer.checks=['No seleccioné, confirmé ni ordené estudiantes por mérito.']
+  answer.sources=['Reglas de selección manual','Solicitudes visibles en tu cuenta'];answer.checks=['La selección corresponde a coordinación.']
   if(!admin)return finish('Isa, Ela y las personas administradoras revisan los perfiles y confirman manualmente a un único Star. El Hub organiza las candidaturas según los criterios de cada JDP. Puedes consultar tu estado en Solicitudes y la decisión llegará a Novedades.',[nav(star?'Ver mis solicitudes':'Ver participante',star?'Mis solicitudes':'Participante')],['¿Cómo va mi solicitud?'])
   const unassigned=active.filter(m=>!data.confirmedCounts[m.id]&&filters(m)),count=unassigned.reduce((sum,m)=>sum+data.registrations.filter(r=>r.meetingId===m.id&&r.status==='pending').length,0)
   return finish(`Hay ${unassigned.length} JDP próximas sin Star confirmado y ${count} solicitudes pendientes asociadas${state.program?' en '+state.program:''}.\n\nPuedes contrastar idiomas, programa, disponibilidad, experiencia e historial con tus propios criterios. La decisión final es del equipo; yo no elijo ni confirmo a un estudiante.`,[nav('Revisar candidatos','Solicitudes')],['Ayúdame a escribir una invitación','¿Qué reuniones hay?'])
@@ -184,7 +184,7 @@ Voy a usar lo que tú cuentes para armar un borrador, sin inventar experiencias.
   const text=lines.join('\n')
   state.draft={kind:'story',text}
   answer.sources=['Guía de preparación',...(memory?['Recuerdo compartido en esta conversación']:[])]
-  answer.checks=[memory?'Usé tus propias palabras para el recuerdo; las partes que faltan siguen entre corchetes.':'Los recuerdos y aprendizajes quedan como espacios para que los completes; no inventé vivencias.']
+  answer.checks=[memory?'Usé tus propias palabras para el recuerdo; las partes que faltan siguen entre corchetes.':'Completa los espacios con tus recuerdos y aprendizajes.']
   return finish(`${short?'Una versión más breve':'Un borrador para contar tu historia'} de ${chosenProgram}:
 
 ${text}

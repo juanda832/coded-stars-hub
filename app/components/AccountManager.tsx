@@ -11,7 +11,7 @@ function AccountForm({policy,busy,error,action,onClose}:{policy:AccountPolicy;bu
  const [form,setForm]=useState(()=>({name:'',email:'',role:'star',requestId:crypto.randomUUID()}))
  const [review,setReview]=useState(false)
  return <Dialog title={review?'Revisar acceso':'Nuevo acceso'} onClose={()=>{if(!busy)onClose()}} className="account-editor">
-  <p className="account-editor-intro">{review?'Comprueba los datos antes de guardar.':'Tres datos para preparar su espacio en el Hub.'}</p>
+  <p className="account-editor-intro">{review?'Comprueba los datos antes de guardar.':'Completa los datos de la cuenta.'}</p>
   <form onSubmit={async event=>{event.preventDefault();if(!review){setReview(true);return}if(await action({action:'account_create',...form},policy.personal?'Acceso preparado. La persona deberá verificar su correo al entrar.':'Perfil de prueba creado.'))onClose()}}>
    <fieldset disabled={busy}>
     {review?<div className="account-review"><span className="avatar">{form.name.trim().split(/\s+/).slice(0,2).map(part=>Array.from(part)[0]).join('').toUpperCase()}</span><h3>{form.name}</h3><p>{form.email}</p><span>{roleLabel[form.role as 'star'|'host']}</span></div>:<>

@@ -37,7 +37,7 @@ export default function ProgramInvitation({opportunities,zone,onMeeting,onExplor
     <div><b>{next?'Próxima JDP de '+experience.label:'Prepara tu historia de '+experience.label}</b><span>{next?`${friendlyDay(next.startsAt,zone)} · ${dateText(next.startsAt,zone,{hour:'2-digit',minute:'2-digit'})}${next.language?' · '+languageText(next.language):''}`:'Todavía no hay nuevas reuniones de este programa.'}</span></div>
    </div>
    <div className="invitation-actions"><button className="primary" onClick={()=>next?onMeeting(next):onPreparation(program)}>{next?'Ver próxima JDP':'Preparar mi historia'}<ArrowRight size={18}/></button><button className="text-link" onClick={onExplore}>Ver toda la agenda</button></div>
-   <small>{next?'Envía tu solicitud. El equipo revisa y confirma a un participante.':'Puedes dejar lista tu historia mientras se abren próximas fechas.'}</small>
+   <small>{next?'Envía tu solicitud. El equipo revisa y confirma a un participante.':'Puedes preparar tu testimonio mientras esperas nuevas fechas.'}</small>
   </div>
   <div className="invitation-destination" id={id+'-destination'}>
    <Image key={photo.id} className="invitation-cover" src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} loading="eager" sizes="(max-width:700px) 100vw, (max-width:1200px) 50vw, 650px" style={{objectPosition:photo.focus||'50% 50%'}}/>
