@@ -8,9 +8,9 @@ type Story = { moment:string; learning:string; takeaway:string }
 type Drafts = Partial<Record<ExperienceProgram, Story>>
 const blank:Story = {moment:'',learning:'',takeaway:''}
 const fields = [
-  {key:'moment',label:'Un momento',title:'Empieza por algo que recuerdes.',hint:'¿Dónde estabas? ¿Qué pasó? Un detalle concreto ayuda a imaginarlo.',placeholder:'Un momento que recuerdo de mi experiencia es…'},
-  {key:'learning',label:'Lo que aprendí',title:'¿Qué aprendiste?',hint:'Puede ser una habilidad, una pregunta o algo que descubriste sobre ti.',placeholder:'Lo que aprendí o descubrí fue…'},
-  {key:'takeaway',label:'Lo que me llevo',title:'¿Qué recomendarías?',hint:'¿Qué le contarías a alguien que está por vivir una experiencia parecida?',placeholder:'Si pudiera compartir una idea con otra persona, sería…'},
+  {key:'moment',label:'Un momento',title:'¿Cómo fue tu experiencia?',hint:'Cuenta alguna actividad o momento que recuerdes del viaje.',placeholder:'Un momento que recuerdo de mi experiencia es…'},
+  {key:'learning',label:'Lo que aprendí',title:'¿Qué aprendiste?',hint:'Cuenta qué aprendiste durante el programa.',placeholder:'Lo que aprendí o descubrí fue…'},
+  {key:'takeaway',label:'Lo que me llevo',title:'¿Qué recomendarías?',hint:'¿Qué les dirías a las familias que quieren participar?',placeholder:'Desde mi experiencia, les recomendaría…'},
 ] as const
 
 function restoreDrafts(raw:string|null):Drafts {
@@ -57,24 +57,24 @@ export default function StoryStudio({userId,initialProgram='Orlando',programLock
   function chooseProgram(value:ExperienceProgram){setProgram(value);setStep(0);setCopyStatus('');setSaveStatus('Se guarda solo en este dispositivo.');setRunning(false);setElapsed(0)}
   function goToStep(value:number){setStep(value);requestAnimationFrame(()=>inputRef.current?.focus({preventScroll:true}))}
   async function copy(){
-    try{await navigator.clipboard.writeText(text);setCopyStatus('Historia copiada. Puedes seguir editándola.')}
+    try{await navigator.clipboard.writeText(text);setCopyStatus('Testimonio copiado.')}
     catch{setCopyStatus('No se pudo copiar. Selecciona el texto de la vista previa para copiarlo.')}
   }
   return <section className="story-studio" aria-labelledby={id+'-title'}>
-    <div className="studio-heading"><div><h2 id={id+'-title'}>Mi testimonio</h2><p>Anota un recuerdo, lo que aprendiste y qué quieres compartir.</p></div><span className="studio-private"><ShieldCheck size={16}/> Tu borrador es para ti</span></div>
+    <div className="studio-heading"><div><h2 id={id+'-title'}>Mi testimonio</h2><p>Anota un recuerdo, lo que aprendiste y qué quieres compartir.</p></div><span className="studio-private"><ShieldCheck size={16}/> Borrador privado</span></div>
     {programLocked?<p className="studio-program-context">Historia de {experience.label}. Para preparar otro programa, cambia de reunión arriba o elige practicar sin una reunión.</p>:<div className="experience-programs" aria-label="Programa de mi historia">{programExperiences.map(item=><button key={item.id} aria-pressed={program===item.id} aria-controls={id+'-workspace'} disabled={!ready} onClick={()=>chooseProgram(item.id)}>{item.label}{program===item.id&&<Check size={14}/>}</button>)}</div>}
     <div className="studio-workspace" id={id+'-workspace'}>
       <div className="studio-editor"><div className="studio-step-nav" aria-label="Pasos de mi historia">{fields.map((item,index)=><button key={item.key} aria-current={step===index?'step':undefined} aria-controls={id+'-field'} onClick={()=>goToStep(index)}><span>{story[item.key].trim()?<Check size={13}/>:index+1}</span>{item.label}</button>)}</div>
         <label className="studio-field" htmlFor={id+'-input'} id={id+'-field'}><span>PASO {step+1} DE 3</span><b>{field.title}</b></label><p className="studio-field-hint" id={id+'-hint'}>{field.hint}</p>
         <textarea ref={inputRef} id={id+'-input'} aria-describedby={id+'-hint'} value={story[field.key]} onChange={event=>update(event.target.value)} maxLength={600} rows={6} disabled={!ready} placeholder={field.placeholder}/>
-        <div className="studio-field-meta"><span><CheckCheck size={13}/>{saveStatus||'Abriendo tu borrador…'}</span><span>{story[field.key].length}/600</span></div>
-        <details className="studio-inspiration"><summary>Necesito una idea para {experience.label}</summary><p>{experience.prompts[step]}</p><small>Úsalo solo si se parece a algo que tú viviste.</small></details>
+        <div className="studio-field-meta"><span><CheckCheck size={13}/>{saveStatus||'Cargando borrador…'}</span><span>{story[field.key].length}/600</span></div>
+        <details className="studio-inspiration"><summary>Necesito una idea para {experience.label}</summary><p>{experience.prompts[step]}</p><small>Adapta estas ideas a tu experiencia.</small></details>
         <div className="studio-step-actions"><button className="secondary-button" disabled={step===0} onClick={()=>goToStep(step-1)}><ArrowLeft size={15}/> Atrás</button>{step<2?<button className="primary" onClick={()=>goToStep(step+1)}>Siguiente idea <ArrowRight size={15}/></button>:<span className="studio-complete">{complete===3?<><CheckCheck size={16}/> Testimonio completo.</>:`${complete} de 3 ideas escritas. Puedes volver a cualquier paso.`}</span>}</div>
       </div>
-      <aside className="studio-preview" aria-labelledby={id+'-preview'}><h3 id={id+'-preview'}>Mi experiencia en {experience.label}</h3><div className="studio-preview-text">{fields.map(item=><p key={item.key} className={story[item.key].trim()?'':'studio-empty'}>{story[item.key].trim()||({'moment':'Aquí aparecerá tu recuerdo.','learning':'Después, lo que aprendiste.','takeaway':'Aquí aparecerá tu recomendación.'}[item.key])}</p>)}</div>
+      <aside className="studio-preview" aria-labelledby={id+'-preview'}><h3 id={id+'-preview'}>Mi experiencia en {experience.label}</h3><div className="studio-preview-text">{fields.map(item=><p key={item.key} className={story[item.key].trim()?'':'studio-empty'}>{story[item.key].trim()||({'moment':'Aquí aparecerá tu recuerdo.','learning':'Aquí aparecerá lo que aprendiste.','takeaway':'Aquí aparecerá tu recomendación.'}[item.key])}</p>)}</div>
         <div className="studio-reading"><span>{words} palabras</span><span>{words>0?`≈ ${estimate<60?estimate+' s':Math.ceil(estimate/60)+' min'} al hablar`:'A tu ritmo'}</span></div>
-        <button className="secondary-button full" onClick={copy} disabled={complete<3}><Copy size={15}/> Copiar mi historia</button><p className="studio-copy-status" role="status">{copyStatus}</p>
-        <div className="studio-rehearsal"><div><Timer size={17}/><b>Prueba decirla en voz alta</b></div><p>El ensayo no graba audio ni utiliza el micrófono.</p><div className="studio-timer-row"><output aria-label="Tiempo de ensayo">{String(Math.floor(elapsed/60)).padStart(2,'0')}:{String(elapsed%60).padStart(2,'0')}</output><button className="secondary-button" disabled={complete<3} onClick={()=>setRunning(value=>!value)}>{running?<Pause size={15}/>:<Play size={15}/>} {running?'Pausar':elapsed?'Continuar':'Ensayar'}</button><button className="studio-reset" aria-label="Reiniciar tiempo de ensayo" disabled={!elapsed&&!running} onClick={()=>{setRunning(false);setElapsed(0)}}><RotateCcw size={16}/></button></div></div>
+        <button className="secondary-button full" onClick={copy} disabled={complete<3}><Copy size={15}/> Copiar testimonio</button><p className="studio-copy-status" role="status">{copyStatus}</p>
+        <div className="studio-rehearsal"><div><Timer size={17}/><b>Practica tu testimonio</b></div><p>El ensayo no graba audio ni utiliza el micrófono.</p><div className="studio-timer-row"><output aria-label="Tiempo de ensayo">{String(Math.floor(elapsed/60)).padStart(2,'0')}:{String(elapsed%60).padStart(2,'0')}</output><button className="secondary-button" disabled={complete<3} onClick={()=>setRunning(value=>!value)}>{running?<Pause size={15}/>:<Play size={15}/>} {running?'Pausar':elapsed?'Continuar':'Ensayar'}</button><button className="studio-reset" aria-label="Reiniciar tiempo de ensayo" disabled={!elapsed&&!running} onClick={()=>{setRunning(false);setElapsed(0)}}><RotateCcw size={16}/></button></div></div>
       </aside>
     </div><p className="studio-privacy"><ShieldCheck size={14}/> Tu texto no se envía al anfitrión ni se publica. Cada programa conserva su propio borrador en este navegador.</p>
   </section>

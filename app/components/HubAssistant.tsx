@@ -13,9 +13,9 @@ export default function HubAssistant({data,zone,onAction}:{data:HubData;zone:str
  const pendingRequest=useRef<{id:string;text:string;conversationId?:string}|null>(null)
  const admin=data.user.role==='admin',host=data.user.role==='host'
  const starters=admin?[
-  {icon:Users,title:'Priorizar mi día',text:'Solicitudes y preguntas que necesitan atención',prompt:'¿Qué necesita mi atención?'},
+  {icon:Users,title:'Tareas pendientes',text:'Solicitudes y preguntas que necesitan atención',prompt:'¿Qué necesita mi atención?'},
   {icon:MessageCircle,title:'Invitar a los Stars',text:'Preparar una publicación para revisar',prompt:'Escribe una invitación para Stars'},
-  {icon:CalendarDays,title:'Revisar la agenda',text:'Próximos encuentros y asignaciones',prompt:'¿Qué reuniones hay esta semana?'},
+  {icon:CalendarDays,title:'Revisar la agenda',text:'Próximas JDP',prompt:'¿Qué reuniones hay esta semana?'},
   {icon:ShieldCheck,title:'Revisar candidatos',text:'Entender el proceso de selección manual',prompt:'¿Cómo reviso candidatos?'},
  ]:host?[
   {icon:CalendarDays,title:'Preparar mi próxima JDP',text:'Consultar mi agenda y sus detalles',prompt:'¿Qué reuniones tengo?'},
@@ -24,8 +24,8 @@ export default function HubAssistant({data,zone,onAction}:{data:HubData;zone:str
   {icon:Check,title:'Cerrar el encuentro',text:'Registrar lo que pasó en la reunión',prompt:'¿Cómo registro el resultado?'},
  ]:[
   {icon:CalendarDays,title:'Encontrar mi próxima JDP',text:'Buscar por programa, idioma y fecha',prompt:'¿Qué reuniones hay?'},
-  {icon:BookOpen,title:'Preparar mi historia',text:'Dar forma a un testimonio con mis recuerdos',prompt:'Ayúdame con mi testimonio'},
-  {icon:Check,title:'Entender mi solicitud',text:'Saber en qué paso estoy y qué sigue',prompt:'¿Cómo va mi solicitud?'},
+  {icon:BookOpen,title:'Preparar mi historia',text:'Preparar un testimonio',prompt:'Ayúdame con mi testimonio'},
+  {icon:Check,title:'Entender mi solicitud',text:'Consultar el estado de mi solicitud',prompt:'¿Cómo va mi solicitud?'},
   {icon:MessageCircle,title:'Preguntar al anfitrión',text:'Preparar una pregunta antes de enviarla',prompt:'Quiero preguntar al anfitrión'},
  ]
  const scrollToLatest=useCallback(()=>{const scroll=scrollRef.current;if(scroll&&stickToBottom.current)scroll.scrollTop=scroll.scrollHeight},[])
@@ -54,7 +54,7 @@ export default function HubAssistant({data,zone,onAction}:{data:HubData;zone:str
    const result=await response.json();if(!response.ok)throw new Error(result.error||'No pudimos responder. Puedes reintentar.')
    const snapshot=result as AssistantSnapshot;setThreads(snapshot.threads);setConversation(snapshot.conversation);setRevealingId(snapshot.conversation?.messages.at(-1)?.id||'');setDraft('');pendingRequest.current=null
    if(inputRef.current)inputRef.current.style.height='auto'
-  }catch(error){setError(controller.signal.aborted?'La consulta tardó demasiado. Tu mensaje sigue aquí para que puedas reintentar.':error instanceof Error?error.message:'No pudimos consultar el Hub.')}finally{clearTimeout(timeout);setSending(false);setOptimistic('');requestAnimationFrame(()=>inputRef.current?.focus({preventScroll:true}))}
+  }catch(error){setError(controller.signal.aborted?'La consulta tardó demasiado. Intenta de nuevo; tu mensaje se conserva.':error instanceof Error?error.message:'No pudimos consultar el Hub.')}finally{clearTimeout(timeout);setSending(false);setOptimistic('');requestAnimationFrame(()=>inputRef.current?.focus({preventScroll:true}))}
  }
  async function copy(id:string,text:string){try{await navigator.clipboard.writeText(text);setCopied(id)}catch{setError('No pudimos copiar la respuesta. Puedes seleccionar su texto.')}}
  const messages=conversation?.messages||[],last=messages.at(-1)?.answer

@@ -12,9 +12,9 @@ import MeetingSchedule from './MeetingSchedule'
 import ProgramPhotoViewer from './ProgramPhotoViewer'
 
 const themes:Record<ExperienceProgram,string>={
- Orlando:'Parques, espacio y retos en equipo.',
- London:'Ciencia, proyectos y nuevas perspectivas.',
- Tokyo:'Tecnología, creatividad y otra cultura.',
+ Orlando:'Parques, exploración espacial y proyectos.',
+ London:'Ciencia y proyectos STEAM.',
+ Tokyo:'Tecnología y cultura.',
 }
 
 export default function ProgramInvitation({opportunities,zone,onMeeting,onExplore,onPreparation}:{
@@ -31,13 +31,13 @@ export default function ProgramInvitation({opportunities,zone,onMeeting,onExplor
   <div className="invitation-copy">
    <span className="invitation-eyebrow">REUNIONES JDP</span>
    <h2 id={id}>Comparte lo <br/>que viviste.</h2>
-   <p>Los lugares, los retos, tu grupo. Ayuda a otras familias a conocer el programa con tu experiencia.</p>
+   <p>Comparte tu experiencia con las familias que están considerando participar.</p>
    <div className="invitation-next" aria-live="polite">
     <span className="invitation-next-icon"><CalendarDays size={19}/></span>
-    <div><b>{next?'Próxima JDP de '+experience.label:'Prepara tu historia de '+experience.label}</b><span>{next?`${friendlyDay(next.startsAt,zone)} · ${dateText(next.startsAt,zone,{hour:'2-digit',minute:'2-digit'})}${next.language?' · '+languageText(next.language):''}`:'Todavía no hay nuevas reuniones de este programa.'}</span></div>
+    <div><b>{next?'Próxima JDP de '+experience.label:'Prepara tu historia de '+experience.label}</b><span>{next?`${friendlyDay(next.startsAt,zone)} · ${dateText(next.startsAt,zone,{hour:'2-digit',minute:'2-digit'})}${next.language?' · '+languageText(next.language):''}`:'No hay próximas JDP de este programa.'}</span></div>
    </div>
    <div className="invitation-actions"><button className="primary" onClick={()=>next?onMeeting(next):onPreparation(program)}>{next?'Ver próxima JDP':'Preparar mi historia'}<ArrowRight size={18}/></button><button className="text-link" onClick={onExplore}>Ver toda la agenda</button></div>
-   <small>{next?'Envía tu solicitud. El equipo revisa y confirma a un participante.':'Puedes preparar tu testimonio mientras esperas nuevas fechas.'}</small>
+   <small>{next?'Envía tu solicitud. El equipo revisa y confirma a un participante.':'Prepara tu testimonio para la próxima JDP.'}</small>
   </div>
   <div className="invitation-destination" id={id+'-destination'}>
    <Image key={photo.id} className="invitation-cover" src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} loading="eager" sizes="(max-width:700px) 100vw, (max-width:1200px) 50vw, 650px" style={{objectPosition:photo.focus||'50% 50%'}}/>
