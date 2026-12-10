@@ -19,7 +19,7 @@ export default function HubAssistant({data,zone,onAction}:{data:HubData;zone:str
   {icon:ShieldCheck,title:'Revisar candidatos',text:'Entender el proceso de selección manual',prompt:'¿Cómo reviso candidatos?'},
  ]:host?[
   {icon:CalendarDays,title:'Preparar mi próxima JDP',text:'Consultar mi agenda y sus detalles',prompt:'¿Qué reuniones tengo?'},
-  {icon:MessageCircle,title:'Resolver dudas',text:'Preguntas de mis reuniones por responder',prompt:'¿Qué preguntas están pendientes?'},
+  {icon:MessageCircle,title:'Resolver dudas',text:'Consultas internas de Stars por responder',prompt:'¿Qué preguntas están pendientes?'},
   {icon:BookOpen,title:'Acompañar un testimonio',text:'Ayudar al Star a preparar su historia',prompt:'¿Cómo preparo un testimonio?'},
   {icon:Check,title:'Cerrar el encuentro',text:'Registrar lo que pasó en la reunión',prompt:'¿Cómo registro el resultado?'},
  ]:[

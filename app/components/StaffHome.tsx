@@ -27,11 +27,11 @@ export default function StaffHome({data,zone,onNavigate,onMeeting,onCreate,onRev
  })
  const tasks=admin?[
   {icon:Users,count:pending,title:'Solicitudes pendientes',detail:`En ${waiting.length} ${waiting.length===1?'reunión':'reuniones'}`,run:()=>waiting[0]?onReview(waiting[0]):onNavigate('Solicitudes')},
-  {icon:MessageCircle,count:questions,title:'Preguntas sin responder',detail:'Ver conversaciones',run:()=>onNavigate('Mensajes','Preguntas')},
+  {icon:MessageCircle,count:questions,title:'Consultas de Stars sin responder',detail:'Ver conversaciones',run:()=>onNavigate('Mensajes','Preguntas')},
   {icon:ClipboardCheck,count:results.length,title:'Resultados por revisar',detail:'Ver seguimiento',run:()=>onNavigate('Seguimiento')},
  ]:[
   {icon:Users,count:upcoming.filter(meeting=>data.confirmedCounts[meeting.id]).length,title:'Participaciones confirmadas',detail:'Ver participantes',run:()=>onNavigate('Participante')},
-  {icon:MessageCircle,count:questions,title:'Preguntas sin responder',detail:'Ver conversaciones',run:()=>onNavigate('Mensajes','Preguntas')},
+  {icon:MessageCircle,count:questions,title:'Consultas de Stars sin responder',detail:'Ver conversaciones',run:()=>onNavigate('Mensajes','Preguntas')},
   {icon:ClipboardCheck,count:results.length,title:'Resultados pendientes',detail:'Registrar resultados',run:()=>onNavigate('Resultados')},
  ]
  const next=upcoming[0]

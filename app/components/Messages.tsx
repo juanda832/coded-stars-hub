@@ -30,7 +30,7 @@ export default function Messages({data,zone,busy,action,onDetails,onExplore,init
  function changeTab(next:string){setTab(next);onViewChange?.(next)}
  function openQuestions(meetingId:string){setQuestionMeetingId(meetingId);changeTab('Preguntas')}
  return <section className="message-center-refined">
-  <div className="page-heading"><div><h1>Mensajes</h1><p>{star?'Preguntas e indicaciones de tus reuniones.':'Preguntas e indicaciones de las JDP.'}</p></div></div>
+  <div className="page-heading"><div><h1>Mensajes</h1><p>{star?'Consultas al equipo e indicaciones de tus reuniones.':'Consultas internas de los Stars e indicaciones de las JDP.'}</p></div></div>
   <div className="communication-tabs" aria-label="Tipo de mensajes">{[{name:'Novedades',icon:Bell,count:unread},{name:'Preguntas',icon:MessageCircle,count:pending},{name:'Indicaciones',icon:Megaphone,count:0}].map(({name,icon:Icon,count})=><button key={name} aria-pressed={tab===name} onClick={()=>changeTab(name)}><Icon size={18}/>{name}{count>0&&<span>{count}</span>}</button>)}</div>
   {tab==='Novedades'?<Notifications zone={zone} onQuestions={openQuestions} onPublications={onPublications} data={data} busy={busy} action={action} onDetails={onDetails}/>:tab==='Preguntas'?<>
    {star&&<QuestionComposer initialMeetingId={initialMeetingId} zone={zone} initialQuestion={initialQuestion} onQuestionSent={onQuestionSent} data={data} busy={busy} action={action}/>}

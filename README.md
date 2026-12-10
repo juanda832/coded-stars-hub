@@ -26,7 +26,7 @@ También se conservan los materiales de la primera presentación:
 | Coded Star | Anfitrión | Coordinación |
 | --- | --- | --- |
 | Buscar reuniones y verlas en su zona horaria | Consultar sus reuniones y al Star confirmado | Registrar y editar las JDP |
-| Solicitar participar y seguir su estado | Responder preguntas y agregar indicaciones | Revisar candidatos y elegir manualmente |
+| Solicitar participar y seguir su estado | Responder consultas de Stars y agregar indicaciones | Revisar candidatos y elegir manualmente |
 | Preparar su historia y preguntar al equipo | Cerrar una reunión y registrar su resultado | Publicar novedades y consultar seguimiento |
 | Contar cómo fue su participación | Ver sus propios avisos | Administrar con perfiles separados de Isa y Ela |
 
