@@ -91,3 +91,21 @@
  .staff-home-focused .staff-task>.task-go {grid-area:go;display:flex;align-items:center;justify-content:center;margin:0;font-size:0;gap:0}
  .staff-home-focused .staff-task>.task-go>svg {width:17px;height:17px;flex-shrink:0}
 }
+
+.jdp-handoffs { padding: 16px; margin-bottom: 18px; border: 1px solid var(--line, #e8dfee); border-radius: 13px; }
+.jdp-handoffs-header, .jdp-handoff-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.jdp-handoffs-header h2 { margin: 0; font-size: 18px; }
+.jdp-handoffs-header p, .jdp-handoff-list small { font-size: 13px; line-height: 1.45; }
+.jdp-handoffs-header p { margin: 5px 0 0; }
+.jdp-handoff-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.jdp-handoff-list li { border-top: 1px solid var(--line, #e8dfee); padding-block: 10px; }
+.jdp-handoff-list small { display: block; margin-top: 4px; }
+.jdp-handoff-list span { font-size: 12px; }
+.jdp-handoff-list li > div { min-width: 0; overflow-wrap: anywhere; }
+.jdp-handoff-form .primary { margin-top: 12px; }
+.jdp-handoff-date { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.jdp-handoff-date .input { display: block; min-width: 0; max-width: 100%; }
+@media(max-width: 540px) {
+  .jdp-handoffs-header { align-items: start; flex-direction: column; }
+  .jdp-handoff-date { grid-template-columns: 1fr; }
+}

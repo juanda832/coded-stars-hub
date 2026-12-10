@@ -1,4 +1,5 @@
 import type { Meeting, StarProfile } from './types'
+import { testimonyAgenda } from './seed.ts'
 
 // Compatibility for demo records created before the Spanish interface.
 // Display fields are copied; IDs, roles, programme and language values stay stable.
@@ -12,9 +13,9 @@ export function spanishCopy(text:string):string {
 export function spanishMeeting(meeting:Meeting):Meeting {
  if(!/^m[1-5]$/.test(meeting.id))return meeting
  return {...meeting,title:spanishCopy(meeting.title),description:spanishCopy(meeting.description),
-  takeaway:meeting.takeaway===undefined?undefined:spanishCopy(meeting.takeaway),
+  takeaway:meeting.takeaway===undefined?undefined:meeting.id==='m4'?'Puedes compartir tu experiencia personal con las familias.':spanishCopy(meeting.takeaway),
   hostNote:meeting.hostNote===undefined?undefined:spanishCopy(meeting.hostNote),
-  agenda:meeting.agenda?.map(spanishCopy)}
+  agenda:meeting.agenda?[...testimonyAgenda]:undefined}
 }
 export function spanishCandidate(profile:StarProfile):StarProfile {
  return {...profile,experience:spanishCopy(profile.experience),

@@ -54,3 +54,36 @@
  .preparation-section-tabs {gap:12px;margin:23px 0 20px}.preparation-section-tabs>button {flex:1;font-size:13px;gap:8px;padding:12px 5px;min-height:48px}.studio-program-context {font-size:11px;line-height:1.9}
  .preparation-checklist-scoped {padding:20px}.preparation-checklist-scoped .section-heading h2 {font-size:20px}.preparation-checklist-scoped .section-heading>span {font-size:12px}.preparation-checklist-scoped .subtle-copy {font-size:12px}.preparation-checklist-scoped .prep-step b {font-size:13px}.preparation-checklist-scoped .prep-step small {font-size:12px}.preparation-checklist-tools {gap:8px}.preparation-checklist-tools>button {font-size:11px}.preparation-personal-note {font-size:11px}.preparation-refined .prep-faq summary {min-height:46px;font-size:13px;line-height:1.7}.preparation-refined .prep-faq p {font-size:12px;line-height:1.9}
 }
+
+.testimony-editor {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(14px, 4vw, 25px);
+  border: 1px solid var(--line, #e7deef);
+  border-radius: 14px;
+}
+.testimony-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px 16px; }
+.testimony-heading h2 { font-size: 20px; margin: 0; }
+.testimony-heading span, .testimony-status { font-size: 13px; opacity: .85; }
+.testimony-status { margin: 0; }
+.testimony-editor textarea {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-height: 152px;
+  resize: vertical;
+  padding: 12px;
+  border: 1px solid var(--line, #9a86ab);
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.55;
+}
+.testimony-ideas summary { display: list-item; width: fit-content; min-height: 44px; padding-block: 11px; cursor: pointer; font-weight: 650; }
+.testimony-ideas ol { padding-inline-start: 22px; margin: 0; }
+.testimony-ideas li + li { margin-top: 7px; }
+.testimony-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.testimony-actions button { min-height: 44px; }
+.testimony-actions output { font: 600 14px ui-monospace, monospace; min-width: 5ch; }

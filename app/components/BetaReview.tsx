@@ -1,7 +1,8 @@
 'use client'
 import {useId,useState} from 'react'
-import {ArrowRight,Check,CheckCircle2,ClipboardList,MessageSquarePlus,ShieldCheck} from 'lucide-react'
+import {ArrowRight,Check,CheckCircle2,CalendarDays,Presentation,UserRound,Users,MessageSquarePlus} from 'lucide-react'
 import type {HubData,Role} from '@/lib/types'
+import {routeHash} from '@/lib/navigation'
 import type {HubAction} from './StarExperience'
 
 const labels={admin:'Administración',host:'Anfitrión',star:'Coded Star'}
@@ -10,36 +11,92 @@ const checklists:Record<Role,string[]>={
  host:['Abrir una reunión propia y revisar la fecha, el horario y las indicaciones.','Ver el Star confirmado, sin acceso a los demás candidatos.','Responder una pregunta y actualizar las indicaciones.','Completar el seguimiento cuando termine la reunión.'],
  star:['Cambiar la zona horaria y encontrar una reunión.','Enviar una solicitud y comprobar que queda en revisión.','Revisar una confirmación y encontrar el enlace de acceso.','Hacer una pregunta y completar el seguimiento después de la reunión.'],
 }
-export async function openReview(role:Role|'exit',onError:(message:string)=>void) {
+export async function openReview(role:Role|'exit',onError:(message:string)=>void,{prepareCase,meetingId,finishCase,showResults,showPreparation}:{prepareCase?:boolean;meetingId?:string;finishCase?:boolean;showResults?:boolean;showPreparation?:boolean}={}) {
  try{
-  const response=await fetch('/api/review-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role})})
+  const response=await fetch('/api/review-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role,...(prepareCase?{prepareCase}:{}),...(finishCase?{finishCase:meetingId}:{})})})
   const result=await response.json();if(!response.ok)throw new Error(result.error)
-  window.location.href='/?recorrido='+role+(role==='exit'?'#/revision-beta':'#/inicio')
+  const caseId=role==='exit'?undefined:result.meetingId||meetingId
+  const params=new URLSearchParams({recorrido:role})
+  if(caseId)params.set('caso',caseId)
+  const section=role==='exit'?'Revisión beta':finishCase||showResults?'Seguimiento':showPreparation?'Preparación':caseId?(role==='admin'?'Solicitudes':'Reuniones'):'Inicio'
+  window.location.href='/?'+params.toString()+routeHash(section)
  }catch(error){onError(error instanceof Error?error.message:'No pudimos cambiar de recorrido.')}
 }
+const presentationProfiles = [
+ { role: 'star', label: 'Coded Star' },
+ { role: 'admin', label: 'Coordinación' },
+ { role: 'host', label: 'Anfitrión' },
+] as const
+
 export function ReviewBanner({data}:{data:HubData}) {
  const [busy,setBusy]=useState(false),[error,setError]=useState('')
+ const [caseId]=useState(()=>typeof window==='undefined'?null:new URLSearchParams(window.location.search).get('caso'))
  if(!data.user.reviewer)return null
- async function change(role:Role|'exit'){setBusy(true);setError('');await openReview(role,setError);setBusy(false)}
- return <aside className="review-session-banner" aria-label="Recorrido de prueba"><div><b>Recorrido de prueba · {labels[data.user.role]}</b><p>Datos ficticios separados del Hub. Tu cuenta conserva sus permisos.</p>{error&&<p role="alert">{error}</p>}</div><label><span className="sr-only">Cambiar perfil de prueba</span><select aria-label="Cambiar perfil de prueba" value={data.user.role} disabled={busy} onChange={e=>void change(e.target.value as Role)}>{(['admin','host','star'] as const).map(role=><option value={role} key={role}>{labels[role]}</option>)}</select></label><button className="secondary-button" disabled={busy} onClick={()=>void change('exit')}>Volver a mi cuenta</button></aside>
+ const meeting=data.meetings.find(item=>item.id===caseId)
+ async function change(role:Role|'exit'){
+  setBusy(true);setError('');await openReview(role,setError,{meetingId:meeting?.id});setBusy(false)
+ }
+ async function showClosure(){
+  if(!meeting)return
+  setBusy(true);setError('')
+  await openReview('admin',setError,{meetingId:meeting.id,finishCase:meeting.status!=='completed',showResults:true})
+  setBusy(false)
+ }
+ if(meeting)return <aside className="review-demo-banner" aria-label="Caso de demostración" aria-busy={busy}>
+  <div className="review-demo-title"><span>Demostración · Datos ficticios</span><b>{meeting.title}</b></div>
+  <button type="button" className="secondary-button review-demo-exit" disabled={busy} onClick={()=>void change('exit')}>Volver a mi cuenta</button>
+  <div className="review-demo-roles" role="group" aria-label="Cambiar perfil del caso">
+   {presentationProfiles.map(({role,label})=><button type="button" key={role} aria-pressed={data.user.role===role}
+    disabled={busy} onClick={()=>void change(role)}>{label}</button>)}
+  </div>
+  {data.user.role==='star'&&meeting.status==='scheduled'&&!!data.confirmedCounts[meeting.id]&&<button type="button" className="primary review-demo-results"
+   disabled={busy} onClick={async()=>{setBusy(true);setError('');await openReview('star',setError,{meetingId:meeting.id,showPreparation:true});setBusy(false)}}>Preparar mi testimonio</button>}
+  {meeting.status!=='cancelled'&&!!data.confirmedCounts[meeting.id]&&<button type="button" className="secondary-button review-demo-results"
+   disabled={busy} onClick={()=>void showClosure()}>{meeting.status==='completed'?'Ver seguimiento del caso':'Simular el cierre de la JDP'} <ArrowRight size={16} aria-hidden="true"/></button>}
+  {error&&<p className="error" role="alert">{error}</p>}
+ </aside>
+ return <aside className="review-session-banner" aria-label="Recorrido de prueba">
+  <div><b>Recorrido de prueba · {labels[data.user.role]}</b><p>Datos ficticios en tu espacio de prueba.</p>{error&&<p role="alert">{error}</p>}</div>
+  <label><span className="sr-only">Cambiar perfil de prueba</span><select aria-label="Cambiar perfil de prueba" value={data.user.role} disabled={busy} onChange={e=>void change(e.target.value as Role)}>
+   {(['admin','host','star'] as const).map(role=><option value={role} key={role}>{labels[role]}</option>)}
+  </select></label>
+  <button type="button" className="secondary-button" disabled={busy} onClick={()=>void change('exit')}>Volver a mi cuenta</button>
+ </aside>
 }
-export default function BetaReview({data,busy,error,action,onNavigate}:{data:HubData;busy:boolean;error:string;action:HubAction;onNavigate:(section:string)=>void}) {
+export default function BetaReview({data,busy,error,action}:{data:HubData;busy:boolean;error:string;action:HubAction}) {
  const [tab,setTab]=useState<'guide'|'tests'|'contributions'>('guide'),[role,setRole]=useState<Role>(data.user.role)
  const [checked,setChecked]=useState<string[]>([]),[starting,setStarting]=useState(false),[reviewError,setReviewError]=useState('')
  const [filter,setFilter]=useState('all'),[form,setForm]=useState(()=>({kind:'error',title:'',detail:'',section:'',requestId:crypto.randomUUID()}))
  const id=useId(),contributions=data.betaContributions||[],admin=data.user.role==='admin'
- async function start(profile:Role){setStarting(true);await openReview(profile,setReviewError);setStarting(false)}
+ const canStart=admin&&!data.user.reviewer&&!data.accountPolicy?.allowReal
+ async function start(profile:Role,prepareCase=false){setStarting(true);setReviewError('');await openReview(profile,setReviewError,{prepareCase});setStarting(false)}
  const visible=contributions.filter(item=>filter==='all'||item.status===filter)
  return <>
   <div className="page-heading"><div><h1>Revisión de la beta</h1><p>Probemos el Hub y reunamos los cambios en un solo lugar.</p></div></div>
   <div className="beta-tabs" role="tablist" aria-label="Revisión de la beta">{([['guide','Cómo empezar'],['tests','Qué probar'],['contributions','Errores e ideas']] as const).map(([key,label])=><button role="tab" aria-selected={tab===key} aria-controls={id+'-'+key} id={id+'-tab-'+key} key={key} onClick={()=>setTab(key)}>{label}{key==='contributions'&&contributions.length>0&&<span>{contributions.length}</span>}</button>)}</div>
   <section className="beta-panel" role="tabpanel" id={id+'-'+tab} aria-labelledby={id+'-tab-'+tab}>
    {tab==='guide'&&<>
-    <div className="beta-welcome"><span><ClipboardList size={26}/></span><div><h2>Una primera vuelta, sin complicaciones</h2><p>{data.workspace==='team'?'Los recorridos de prueba usan datos ficticios separados del espacio compartido.':'Todos los programas, colegios y estudiantes de esta revisión usan datos ficticios.'}</p></div></div>
-    <ol className="beta-guide-steps"><li><b>Entra con tu propio correo.</b><p>Tu acceso es personal. Si el sistema lo pide, verifica tu correo tú misma.</p></li><li><b>Revisa reuniones, solicitudes y mensajes.</b><p>Las fechas se muestran en la zona horaria elegida arriba. Coordinación siempre decide quién participa.</p></li><li><b>Prueba otro perfil en el recorrido.</b><p>Administración puede recorrer los tres roles con ejemplos separados. Puedes cambiar de perfil y volver a tu cuenta en cualquier momento.</p></li><li><b>Deja lo que encuentres en «Errores e ideas».</b><p>Cuenta qué hiciste, qué esperabas y qué ocurrió. No agregues información real de estudiantes.</p></li></ol>
-    {admin&&!data.user.reviewer&&!data.accountPolicy?.allowReal&&<div className="beta-review-launch"><h3>Probar los tres perfiles</h3><p>Los cambios de este recorrido se guardan en un espacio de prueba propio. Al cambiar de rol podrás continuar el mismo caso.</p><div>{(['admin','host','star'] as const).map(profile=><button className="secondary-button" disabled={starting||busy} key={profile} onClick={()=>void start(profile)}>{labels[profile]} <ArrowRight size={16}/></button>)}</div>{reviewError&&<p className="error" role="alert">{reviewError}</p>}</div>}
-    <div className="beta-mail-note"><ShieldCheck size={20}/><p><b>Avisos dentro del Hub.</b> Las solicitudes, confirmaciones y cambios generan novedades en «Mensajes». Los correos externos están pendientes de configuración y no se envían desde esta beta.</p><button className="text-link" onClick={()=>onNavigate('Mensajes')}>Ver mis avisos <ArrowRight size={15}/></button></div>
-    <p className="beta-team-note">Isa puede empezar por reuniones y anfitriones; Ela, por la experiencia Star y los textos. Son sugerencias: ambas pueden elegir qué revisar.</p>
+    <div className="beta-presentation">
+     <div className="beta-presentation-icon" aria-hidden="true"><Presentation size={26}/></div>
+     <div>
+      <h2>De la solicitud al testimonio</h2>
+      <p>El Hub reúne la agenda de Jornadas de Padres, las solicitudes de los Stars y el seguimiento de cada reunión.</p>
+      {canStart&&<button className="primary" type="button" disabled={starting||busy} onClick={()=>void start('admin',true)}>
+       {starting?'Abriendo el recorrido…':'Abrir caso de demostración'} <ArrowRight size={17} aria-hidden="true"/>
+      </button>}
+      <small>{canStart?'Abre una JDP con dos solicitudes ficticias en tu recorrido privado.':'Los ejemplos de la demostración están separados del espacio compartido.'}</small>
+      {reviewError&&<p className="error" role="alert">{reviewError}</p>}
+     </div>
+    </div>
+    <div className="beta-presentation-roles" aria-label="Qué hace cada perfil">
+     <article><CalendarDays size={21} aria-hidden="true"/><h3>Coordinación</h3><p>Registra la JDP, revisa las solicitudes y confirma a un solo Star.</p></article>
+     <article><Users size={21} aria-hidden="true"/><h3>Coded Star</h3><p>Ve el horario local, solicita participar y prepara su testimonio al quedar confirmado.</p></article>
+     <article><UserRound size={21} aria-hidden="true"/><h3>Anfitrión</h3><p>Consulta quién fue seleccionado y registra el resultado de la reunión.</p></article>
+    </div>
+    {canStart&&<details className="beta-presentation-profiles">
+     <summary>Abrir un perfil de prueba</summary>
+     <div>{(['admin','star','host'] as const).map(profile=><button className="secondary-button" type="button" disabled={starting||busy} key={profile} onClick={()=>void start(profile)}>{labels[profile]} <ArrowRight size={16} aria-hidden="true"/></button>)}</div>
+    </details>}
    </>}
    {tab==='tests'&&<>
     <div className="beta-test-heading"><div><h2>Una prueba de principio a fin</h2><p>Prueba en computadora y celular. Estas marcas sirven como lista personal durante esta sesión.</p></div><label>Perfil<select aria-label="Lista de pruebas por perfil" value={role} onChange={e=>setRole(e.target.value as Role)}>{(['admin','host','star'] as const).map(item=><option value={item} key={item}>{labels[item]}</option>)}</select></label></div>

@@ -20,10 +20,7 @@ export default function MeetingDetails({meeting,data,zone,busy,error,action,onCl
  const completed=reportAvailable(meeting),active=isActiveMeeting(meeting),hasFeedback=data.reports.some(r=>r.meetingId===meeting.id&&r.userId===data.user.id)
  const state=participationState(meeting,reg,!!data.confirmedCounts[meeting.id])
  const waiting=questions.filter(question=>!question.reply).length
- const legacyDemo=['m1','m2','m3','m4'].includes(meeting.id)
- const legacyAgenda:Record<string,string>={'Respondemos preguntas con el acompañamiento del anfitrión':'Agradecimiento y cierre del testimonio','Preguntas de las familias':'Cierre del testimonio por el anfitrión','Preguntas y cierre':'Cierre del testimonio'}
- const agenda=meeting.agenda?.map(item=>legacyDemo?(legacyAgenda[item]??item):item)
- const takeaway=legacyDemo&&meeting.takeaway==='Puedes ayudar a las familias a resolver dudas a partir de lo que viviste.'?'Puedes compartir tu experiencia personal con las familias.':meeting.takeaway
+ const {agenda,takeaway}=meeting
  const openTime=Date.parse(meeting.startsAt)-15*60000,canJoin=confirmed&&!!meeting.joinUrl&&active&&Date.now()>=openTime
  return <Dialog title={meeting.title.replace(/^JDP · /,'')} onClose={onClose} className="meeting-dialog">{error&&<p className="error" role="alert">{error}</p>}<ProgramArtwork program={meeting.program} photoKey={meeting.id} className="detail-artwork"/><span className="dialog-program">{meetingMeta(meeting)} · 1 Star confirmado como máximo</span><p className="dialog-lead">{meeting.description}</p><MeetingSchedule meeting={meeting} zone={zone}/>
  <div className={'participation-status-panel '+state.tone}><span className={'participation-badge '+state.tone}>{state.label}</span>{state.step!=='none'&&<h3>{state.title}</h3>}<p>{state.message}</p>{(state.key==='pending'||state.key==='confirmed')&&<ApplicationProgress confirmed={confirmed}/>}</div>

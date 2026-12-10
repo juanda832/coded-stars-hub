@@ -4,6 +4,7 @@ import {hasAssignedRole} from './account-roles';
 import {meetingEditVersion} from './meeting-version';
 import { randomUUID } from 'node:crypto';
 import type { Meeting, Registration, Feedback, MeetingQuestion, ParticipationAnswer, HubNotification, MeetingReport, ReportReview } from './types';
+import { spanishCandidate } from './spanish-copy';
 import { seedMeetings, profiles } from './seed';
 import { directoryUsers } from './user-directory';
 import type { SelfProfile, StarProfile, Publication } from './types';
@@ -38,7 +39,8 @@ export async function starProfiles(): Promise<StarProfile[]> {
     }>('star_profiles');
     const directory = await directoryUsers(true);
     return directory.filter(user => hasAssignedRole(user,'star')).map(user => {
-        const seed = profiles.find(profile => profile.userId === user.id);
+        const sample = profiles.find(profile => profile.userId === user.id);
+        const seed = sample ? spanishCandidate(sample) : undefined;
         return { userId:user.id, name:user.name, initials:user.initials, languages:[], programs:[], availability:'', experience:'', history:[], internalNotes:'', ...seed, ...changes.find(change => change.userId === user.id) };
     });
 }
@@ -90,9 +92,9 @@ export async function savePublication(user: User, body: Record<string, unknown>)
 export async function saveRecord(collection: string, id: string, value: unknown) { await execute('INSERT INTO records(collection,id,json) VALUES(?,?,?) ON CONFLICT(collection,id) DO UPDATE SET json=excluded.json', collection, id, JSON.stringify(value)); }
 export async function registrations(): Promise<Registration[]> { return await query('SELECT id,meeting_id AS "meetingId",user_id AS "userId",status,requested_at AS "requestedAt",updated_at AS "updatedAt" FROM applications ORDER BY requested_at,id') as unknown as Registration[]; }
 export async function snapshot() { return { meetings: await records<Meeting>('meetings'), registrations: await registrations(), feedback: await records<Feedback>('feedback'), questions: await records<MeetingQuestion>('questions'), participation: await records<ParticipationAnswer>('participation'), reports: await records<MeetingReport>('reports'), reportReviews: await records<ReportReview>('report_reviews') }; }
-async function notifyAdmins(meetingId: string, title: string, body: string) { for (const user of (await directoryUsers()).filter(u => u.role === 'admin'))
+export async function notifyAdmins(meetingId: string, title: string, body: string) { for (const user of (await directoryUsers()).filter(u => u.role === 'admin'))
     await notify(user.id, meetingId, title, body); }
-async function notify(userId: string, meetingId: string, title: string, body: string) { if (!userId)
+export async function notify(userId: string, meetingId: string, title: string, body: string) { if (!userId)
     return; await execute('INSERT INTO notifications(id,user_id,meeting_id,title,body,created_at,read_at) VALUES(?,?,?,?,?,?,NULL)', randomUUID(), userId, meetingId, title, body, new Date().toISOString()); }
 export async function notifications(userId: string): Promise<HubNotification[]> { return await query('SELECT id,user_id AS "userId",meeting_id AS "meetingId",title,body,created_at AS "createdAt",read_at AS "readAt" FROM notifications WHERE user_id=? ORDER BY created_at DESC,rowid DESC', userId) as unknown as HubNotification[]; }
 export async function markRead(userId: string, id: string) { return (await execute('UPDATE notifications SET read_at=? WHERE id=? AND user_id=?', new Date().toISOString(), id, userId)).changes > 0; }

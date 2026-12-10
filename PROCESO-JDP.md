@@ -24,7 +24,7 @@ Las opciones adicionales de coordinación están plegadas. Allí se puede config
 
 - Varias solicitudes por reunión y selección administrativa manual de un único Star.
 - Avisos dentro del Hub y reasignación manual si el seleccionado cancela.
-- Preparación del testimonio, consultas internas de los Stars al equipo y seguimiento posterior. La JDP no presupone una ronda de preguntas de las familias.
+- Preparación del testimonio, consultas internas de los Stars al equipo y seguimiento posterior. El anfitrión presenta el programa e introduce al Star. El Star comparte su experiencia y el anfitrión continúa o cierra la reunión.
 - Registro independiente de conexión, oportunidad de hablar, testimonio, familias e inconvenientes.
 
 Estas funciones organizan el trabajo del equipo y son propuestas del producto; no se atribuyen a la estructura de calendario proporcionada por Isa.

@@ -15,6 +15,8 @@ export default function StaffHome({data,zone,onNavigate,onMeeting,onCreate,onRev
  const admin=data.user.role==='admin'
  const upcoming=data.meetings.filter(isActiveMeeting).sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt))
  const unassigned=upcoming.filter(meeting=>!data.confirmedCounts[meeting.id])
+ const received=(data.meetingHandoffs||[]).filter(item=>!item.meetingId).length
+ const unfilled=unassigned.filter(meeting=>!data.registrations.some(item=>item.meetingId===meeting.id&&item.status==='pending')).length
  const waiting=unassigned.filter(meeting=>data.registrations.some(registration=>registration.meetingId===meeting.id&&registration.status==='pending'))
  const pending=data.registrations.filter(registration=>registration.status==='pending'&&upcoming.some(meeting=>meeting.id===registration.meetingId)).length
  const questions=data.questions.filter(question=>!question.reply).length
@@ -26,7 +28,9 @@ export default function StaffHome({data,zone,onNavigate,onMeeting,onCreate,onRev
   return !reports.length||!reports.some(report=>report.role==='host')||(!!data.confirmedCounts[meeting.id]&&!reports.some(report=>report.role==='star'))||(needsReview(reports)&&!reports.every(report=>review?.reportIds?.includes(report.id)))
  })
  const tasks=admin?[
+  {icon:CalendarDays,count:received,title:'JDP enviadas por anfitriones',detail:'Revisar y publicar',run:()=>onNavigate('Reuniones')},
   {icon:Users,count:pending,title:'Solicitudes pendientes',detail:`En ${waiting.length} ${waiting.length===1?'reunión':'reuniones'}`,run:()=>waiting[0]?onReview(waiting[0]):onNavigate('Solicitudes')},
+  {icon:CalendarDays,count:unfilled,title:'JDP sin Star ni solicitudes',detail:'Revisar la agenda',run:()=>onNavigate('Reuniones')},
   {icon:MessageCircle,count:questions,title:'Consultas de Stars sin responder',detail:'Ver conversaciones',run:()=>onNavigate('Mensajes','Preguntas')},
   {icon:ClipboardCheck,count:results.length,title:'Resultados por revisar',detail:'Ver seguimiento',run:()=>onNavigate('Seguimiento')},
  ]:[
@@ -38,7 +42,7 @@ export default function StaffHome({data,zone,onNavigate,onMeeting,onCreate,onRev
  const assigned=next&&data.registrations.find(registration=>registration.meetingId===next.id&&registration.status==='confirmed')
  const profile=data.assignedStars.find(item=>item.userId===assigned?.userId)
  return <section className="staff-home staff-home-focused staff-review-home">
-  <div className="page-heading"><div><h1>Hola, {data.user.name.split(' ')[0]}.</h1><p>{admin?'Resumen del equipo':'Tus reuniones y pendientes'}</p></div>{admin&&<button className="primary" onClick={onCreate}><Plus size={18}/> Nueva reunión</button>}</div>
+  <div className="page-heading"><div><h1>Hola, {data.user.name.split(' ')[0]}.</h1><p>{admin?'Resumen del equipo':'Tus reuniones y pendientes'}</p></div>{admin?<button className="primary" onClick={onCreate}><Plus size={18}/> Nueva reunión</button>:<button className="primary" onClick={()=>onNavigate('Reuniones')}><CalendarDays size={18}/> Enviar una JDP</button>}</div>
   {tasks.some(task=>task.count>0)?<div className="staff-task-grid" aria-label="Pendientes">{tasks.filter(task=>task.count>0).map(({icon:Icon,count,title,detail,run})=><button key={title} className="staff-task" onClick={run}><span className="task-top"><span className="task-icon"><Icon size={21}/></span><strong>{count}</strong></span><b>{title}</b><small>{detail}</small><span className="task-go"><ArrowRight size={16}/></span></button>)}</div>:<p className="subtle-copy">No tienes tareas pendientes.</p>}
   {next?<section className="staff-next-card" aria-label="Próxima reunión"><ProgramArtwork program={next.program} photoKey={next.id} className="staff-next-photo"/><div className="staff-next-copy"><span className="section-label">Próxima reunión</span><span className="program-tag">{meetingMeta(next)}</span><h2>{next.title.replace(/^JDP · /,'')}</h2><p>{next.host?'Anfitrión: '+next.host:'Anfitrión sin asignar'}</p><MeetingSchedule meeting={next} zone={zone}/><div className="staff-next-status">{assigned?<Check size={17}/>:<Users size={17}/>}<span>{profile?.name||'Sin participante confirmado'}</span></div><div className="staff-next-actions"><button className="secondary-button" onClick={()=>onMeeting(next)}>Ver reunión <ArrowRight size={17}/></button>{admin&&!assigned&&<button className="text-link" onClick={()=>onReview(next)}>Revisar solicitudes <ArrowRight size={16}/></button>}</div></div></section>:<div className="friendly-empty"><CalendarDays size={28}/><h2>No hay reuniones próximas</h2>{admin&&<button className="primary" onClick={onCreate}>Crear reunión <Plus size={17}/></button>}</div>}
   <LatestPublication data={data} onOpen={()=>onNavigate('Publicaciones')}/>

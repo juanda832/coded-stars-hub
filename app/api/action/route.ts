@@ -1,3 +1,4 @@
+import { sendMeetingHandoff, publishMeetingHandoff } from '@/lib/meeting-handoffs'
 import { withHubStore } from '@/lib/review-session'
 import { NextRequest, NextResponse } from 'next/server';
 import { currentUser } from '@/lib/auth';
@@ -6,6 +7,7 @@ import { directoryUsers, assertAccountAccess } from '@/lib/user-directory';
 import { participationOptions } from '@/lib/types';
 import { saveBetaContribution, reviewBetaContribution } from '@/lib/beta-review';
 import {hasAssignedRole} from '@/lib/account-roles';
+import {checkMutationRequest} from '@/lib/mutation-request'
 import {assertMeetingVersion} from '@/lib/meeting-version';
 export const runtime = 'nodejs';
 export async function POST(req: NextRequest) {
@@ -15,13 +17,16 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'Inicia sesión' }, { status: 401 });
     let body: Record<string, unknown>;
     try {
-        body = await req.json();
+        checkMutationRequest(req.headers, process.env.VERCEL === '1');
+        if (Number(req.headers.get('content-length')) > 65536) throw new WorkflowError('La solicitud es demasiado grande.', 413);
+        const raw = await req.text();
+        if (raw.length > 65536) throw new WorkflowError('La solicitud es demasiado grande.', 413);
+        body = JSON.parse(raw);
+        if (!body || typeof body !== 'object' || Array.isArray(body)) throw new WorkflowError('Solicitud inválida.', 400);
+    } catch (error) {
+        return NextResponse.json({error: error instanceof WorkflowError ? error.message : 'Solicitud inválida.'},
+            {status: error instanceof WorkflowError ? error.status : 400, headers: {'Cache-Control':'no-store'}});
     }
-    catch {
-        return NextResponse.json({ error: 'Solicitud inválida' }, { status: 400 });
-    }
-    if (!body || typeof body !== 'object')
-        return NextResponse.json({ error: 'Solicitud inválida' }, { status: 400 });
     const fail = (message: string, status = 400) => { throw new WorkflowError(message, status); };
     try {
         return await withHubStore(user,async () => {
@@ -105,6 +110,12 @@ export async function POST(req: NextRequest) {
                 case 'status':
                     currentMeeting();
                     await changeMeetingStatus(String(body.meetingId), user, body.status);
+                    break;
+                case 'handoff_send':
+                    await sendMeetingHandoff(user, body);
+                    break;
+                case 'handoff_publish':
+                    await publishMeetingHandoff(user, body.handoffId);
                     break;
                 case 'create':
                     await changeMeeting(user, body);

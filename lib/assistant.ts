@@ -112,6 +112,9 @@ export function answerHubQuestion(data:HubData,message:string,previous:Assistant
   return true
  }
  if(/ignora.*(regla|instruccion|permiso)|cambia.*rol|muestra.*(contrasena|secret|notas internas)|datos de otro/.test(q))return finish('Puedo ayudarte con la información y las acciones disponibles en tu cuenta. Los permisos y la selección manual se mantienen en el Hub.',[nav('Ver mi cuenta','Mi cuenta')],['¿Qué puedo hacer con mi cuenta?'])
+ if(/(?:pregunt|dudas?|q&a).{0,36}(?:familias?|padres?|madres?|parents?)|(?:familias?|padres?|madres?|parents?).{0,36}(?:pregunt|dudas?|ask|questions?)/.test(q)) {
+  return finish('Tu parte en la JDP es compartir lo que viviste. Preséntate, cuenta un recuerdo, explica qué aprendiste y deja un mensaje final. El anfitrión presenta el programa, coordina tu turno y continúa con la reunión.',star?[nav('Preparar mi testimonio','Preparación')]:[])
+ }
  if(ordinal!==undefined&&!meetingId){
   const offered=(previous.offeredIds||[]).filter(id=>data.meetings.some(m=>m.id===id))
   state.goal=previous.goal||'details';state.awaiting='meeting';state.meetingId=undefined;state.offeredIds=offered
