@@ -1,0 +1,132 @@
+.ui-language-picker {
+  min-width: 42px;
+  min-height: 40px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 8px;
+  border: 1px solid var(--line, #ddd4e9);
+  border-radius: 9px;
+  color: var(--ink, #44295d);
+  background: var(--card, #fff);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ui-language-picker:hover { border-color: currentColor; }
+.ui-language-picker:focus-visible { outline: 2px solid #7c3aed; outline-offset: 3px; }
+.access-language { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+
+@media (max-width: 480px) {
+  .ui-language-picker { min-width: 38px; min-height: 38px; padding-inline: 6px; }
+  .ui-language-picker svg { display: none; }
+}
+
+.access-page-language {
+  position: fixed;
+  z-index: 20;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+}
+
+body:has(.shell) .access-page-language { display: none; }
+
+/* Keep a long result label or tab list from widening the dashboard. */
+.coordination-result-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.coordination-results .application-tabs {
+  flex-wrap: wrap;
+}
+
+.coordination-result-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.coordination-result-card .report-comparison {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (min-width: 761px) and (max-width: 1024px) {
+  .topbar .hub-quick-find { width: 40px; min-width: 40px; justify-content: center; padding-inline: 0; }
+  .topbar .hub-quick-find span,
+  .topbar .hub-quick-find kbd { display: none; }
+  .topbar .zone-select select { max-width: 108px; }
+  .topbar .breadcrumb { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+
+@media (min-width: 761px) and (max-width: 840px) {
+  .topbar .demo-pill { display: none; }
+}
+
+.home-critical {
+  margin-block: 0 16px;
+  border-inline-start: 3px solid #ab6514;
+}
+
+.home-action-dock-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (max-width: 560px) {
+  .home-action-dock-compact { grid-template-columns: minmax(0, 1fr); }
+}
+
+.photo-credits-page { max-width: 910px; margin: 0 auto; padding: 44px 22px; }
+.photo-credits-page h1 { font-size: clamp(27px, 4.5vw, 42px); margin-top: 22px; }
+.photo-credits-page ul { display: grid; gap: 18px; margin-top: 24px; list-style: none; padding: 0; }
+.photo-credits-page li { display: grid; grid-template-columns: minmax(110px, 180px) minmax(0, 1fr); align-items: start; gap: 18px; padding-block: 14px; border-bottom: 1px solid #e4ddec; }
+.photo-credits-page li img { width: 100%; height: auto; border-radius: 12px; }
+.photo-credits-page h2 { font-size: 19px; margin: 0 0 6px; }
+.photo-credits-page a { color: #6131b4; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 540px) {
+  .photo-credits-page li { grid-template-columns: minmax(0, 1fr); }
+}
+
+.section-loading {
+  border: 1px solid #e4ddec;
+  border-radius: 14px;
+  background: white;
+  padding: 22px;
+  color: #564762;
+}
+
+.review-presentation {
+  --text-secondary-accessible: #5d4d69;
+  --text-alert-accessible: #6e451b;
+}
+
+.review-presentation :is(.side-user small, .hub-quick-find kbd, .hub-footer span, .hub-footer small, .hub-footer a),
+.review-presentation .professional-content :is(
+  .request-path > span:not(.done):not(.current) b, .request-reassurance, .schedule-day, .schedule-hours > span,
+  .experience-section-note, .destination-gallery-bottom > span, .experience-copy .eyebrow,
+  .experience-footnote > p, .home-listen summary small, .agenda-program-copy > small,
+  .agenda-language select, .view-switch button:not([aria-pressed="true"]) span, .agenda-open > span,
+  .agenda-control-bottom > span, .agenda-periods > button:not([aria-pressed="true"]),
+  .results-heading > span, .results-heading > small, .agenda-day-group > h2, .agenda-day-group > h2 > small,
+  .application-tabs > button:not([aria-pressed="true"]), .applications-view-hint, .application-card-body ol b,
+  .application-request-date, .preparation-context-copy > p, .preparation-context-note,
+  .preparation-section-tabs button:not([aria-selected="true"]), .communication-tabs button:not([aria-pressed="true"]),
+  .question-composer summary small, .conversation-meeting-filter > span, .conversation-status-filters button:not([aria-pressed="true"]),
+  .conversation-results > span, .conversation-results > small, .friendly-empty > p,
+  .beta-tabs button:not([aria-selected="true"]), .staff-next-card .section-label, .agenda-assignment > b,
+  .section-heading > span, .result-intro > div > b, .result-intro > div > p, .result-date,
+  .result-review-status, .result-missing, .reported-perspectives section > span, .reported-perspectives .issue-tags > span,
+  .review-record b, .review-record p, .review-record small,
+  .meeting-select-secondary, .review-visible-filters > label, .candidate-count > span,
+  .candidate-heading .avatar, .candidate-availability b, .directory-filter > span,
+  .directory-footnote, .account-directory article small, .team-accounts article small
+) {
+  color: var(--text-secondary-accessible);
+}
+
+.review-presentation .professional-content :is(.home-attention small, .application-status.pending, .conflict-notice p, .conflict-notice b) {
+  color: var(--text-alert-accessible);
+}
+
+.review-presentation .professional-content .meeting-head .status.scheduled { color: #5740a8; }

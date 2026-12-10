@@ -1,15 +1,16 @@
+import { uiLanguage, uiText, type UiLanguage } from './ui-language.ts'
 import type { Meeting } from './types'
 import { programName } from './program-labels.ts'
-export function dateText(date: string, zone: string, opts: Intl.DateTimeFormatOptions) {
-  return new Intl.DateTimeFormat('es', { ...opts, timeZone: zone }).format(new Date(date))
+export function dateText(date: string, zone: string, opts: Intl.DateTimeFormatOptions, language: UiLanguage = uiLanguage()) {
+  return new Intl.DateTimeFormat(language, { ...opts, timeZone: zone }).format(new Date(date))
 }
 export function dayKey(date: Date, zone: string) {
   return new Intl.DateTimeFormat('en-CA', { year:'numeric', month:'2-digit', day:'2-digit', timeZone:zone }).format(date)
 }
 export function friendlyDay(date: string, zone: string) {
-  if (dayKey(new Date(date), zone) === dayKey(new Date(), zone)) return 'Hoy'
+  if (dayKey(new Date(date), zone) === dayKey(new Date(), zone)) return uiText('Hoy')
   const today=dayKey(new Date(),zone),tomorrow=new Date(today+'T12:00:00Z');tomorrow.setUTCDate(tomorrow.getUTCDate()+1)
-  if (dayKey(new Date(date), zone) === tomorrow.toISOString().slice(0,10)) return 'Mañana'
+  if (dayKey(new Date(date), zone) === tomorrow.toISOString().slice(0,10)) return uiText('Mañana')
   return dateText(date, zone, { weekday:'long', day:'numeric', month:'short', ...(dayKey(new Date(date),zone).slice(0,4)!==today.slice(0,4)?{year:'numeric'}:{}) })
 }
 export function isActiveMeeting(meeting: Meeting) {
@@ -33,9 +34,10 @@ export function downloadCalendar(meeting: Meeting) {
 }
 
 export function languageText(language:string) {
-  return ({Español:'Español',English:'Inglés',Português:'Portugués'} as Record<string,string>)[language]||language
+  const labels: Record<string, string> = {Español:'Español',English:'Inglés',Português:'Portugués'}
+  return labels[language] ? uiText(labels[language]) : language
 }
 
 export function meetingMeta(meeting:Pick<Meeting,'program'|'language'>) {
- return [meeting.program?programName(meeting.program):'',meeting.language?languageText(meeting.language):''].filter(Boolean).join(' · ')||'Reunión JDP'
+ return [meeting.program?programName(meeting.program):'',meeting.language?languageText(meeting.language):''].filter(Boolean).join(' · ')||uiText('Reunión JDP')
 }

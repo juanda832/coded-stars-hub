@@ -1,3 +1,4 @@
+import {linkPresentationMeeting, sendPresentationHandoff} from '@/lib/presentation-case'
 import { sendMeetingHandoff, publishMeetingHandoff } from '@/lib/meeting-handoffs'
 import { withHubStore } from '@/lib/review-session'
 import { NextRequest, NextResponse } from 'next/server';
@@ -112,10 +113,13 @@ export async function POST(req: NextRequest) {
                     await changeMeetingStatus(String(body.meetingId), user, body.status);
                     break;
                 case 'handoff_send':
-                    await sendMeetingHandoff(user, body);
+                    if (typeof body.presentationId === 'string')
+                        await sendPresentationHandoff(user, body.presentationId);
+                    else
+                        await sendMeetingHandoff(user, body);
                     break;
                 case 'handoff_publish':
-                    await publishMeetingHandoff(user, body.handoffId);
+                    await linkPresentationMeeting(user, await publishMeetingHandoff(user, body.handoffId));
                     break;
                 case 'create':
                     await changeMeeting(user, body);

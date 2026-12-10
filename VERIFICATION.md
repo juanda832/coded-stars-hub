@@ -645,3 +645,27 @@ El titular pidió que Isa y Ela puedan empezar a cargar datos del equipo y confi
 - Se corrigieron indicaciones antiguas que describían toda la plataforma como local o que afirmaban que no existía importación de calendarios. El alcance y los pasos restantes están en [PRODUCCION.md](PRODUCCION.md).
 
 **Estado real:** preparado y probado; no activado para datos reales. Faltan dominio autorizado, instancia/credenciales de Clerk de producción, configuración de Google si se conserva ese proveedor y la verificación humana de los accesos. Los correos externos y el alta de menores no se habilitaron. La versión publicada continúa siendo la beta de prueba. No se compraron dominios, no se enviaron invitaciones y no se usaron cuentas humanas en las pruebas.
+
+## Experiencia internacional y piloto del 10 de diciembre de 2026
+
+La comparación se hizo con compilaciones de producción locales, datos ficticios y cuentas de prueba. La versión de referencia fue `aaddd8e`. En Chrome se revisaron 320, 390, 768, 1024 y 1440 px. WebKit y Firefox se revisaron a 390 y 1440 px. Los recorridos cubrieron Coded Star, anfitrión y coordinación. Seguimiento desbordaba 14 px a 768 px en la referencia y quedó dentro del ancho visible en la candidata.
+
+### Rendimiento local
+
+Mediana de tres cargas por configuración en Chrome, con contextos nuevos y sin emular red o CPU lentas. La interacción medida fue abrir Reuniones desde Inicio.
+
+| Ancho e idioma | LCP de referencia → candidata | CLS de referencia → candidata | TTFB de referencia → candidata | Clic a dos cuadros de referencia → candidata |
+| --- | --- | --- | --- | --- |
+| 390 px, español | 484 → 396 ms | 0,00215 → 0,00215 | 4,2 → 5,8 ms | 42,1 → 41,0 ms |
+| 1440 px, español | 400 → 388 ms | 0,00018 → 0,00022 | 4,8 → 6,1 ms | 41,1 → 38,2 ms |
+| 390 px, inglés | — → 476 ms | — → 0,00647 | — → 9,0 ms | — → 47,7 ms |
+| 1440 px, inglés | — → 392 ms | — → 0,00042 | — → 7,8 ms | — → 43,2 ms |
+
+Los scripts transferidos hasta abrir la agenda bajaron de 269.691 a 264.802 bytes. Las imágenes transferidas fueron 28.503 bytes en ambos casos. El HTML en español pasó de 2.417 a 2.845 bytes. El HTML en inglés pesa 96.068 bytes con su catálogo. Event Timing registró la interacción de prueba entre 40 y 56 ms en la candidata. Esa muestra de laboratorio no sustituye el INP de usuarios reales.
+
+### Flujos y accesibilidad
+
+- Pasaron 232 pruebas unitarias, TypeScript y la compilación.
+- Las suites HTTP cubrieron horarios de Orlando, solicitudes, reasignación, perfiles, comunicación, publicaciones, respuestas, reportes, asistente y ediciones concurrentes. Se verificaron los dos recorridos de demostración con resultados separados, confirmación manual única, enlace protegido y almacenamiento de revisión aislado.
+- La prueba de almacenamiento compartido pasó 24 comprobaciones en un esquema QA de PostgreSQL. Incluyó selección simultánea, reasignación, persistencia entre procesos, permisos, reportes y reversión de una operación.
+- El recorrido en navegador pasó en español de escritorio e inglés móvil. Incluyó cambio de idioma persistente, envío del anfitrión, publicación, solicitud, confirmación, borrador que resiste una recarga, cierre y seguimiento. Pasaron las comprobaciones de contraste, nombres accesibles y roles de axe en 15 vistas revisadas. Se usó teclado para cerrar diálogos durante los recorridos. Queda pendiente un recorrido con un lector de pantalla nativo y la medición del INP con tráfico real del piloto.

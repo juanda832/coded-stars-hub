@@ -98,3 +98,27 @@ Pulsa la lupa de la barra superior. Busca un colegio, programa o herramienta del
 ## Importar reuniones de un host
 
 En **Reuniones → Importar calendario**, carga un archivo `.ics` o una dirección iCal de Google autorizada. Revisa y marca solo las JDP que quieres guardar. Confirma el colegio, deja vacío lo que no haya informado el host y pulsa **Importar**. Si ya existe, abre la reunión para revisar sus cambios; no se duplica. [Pasos y límites](CALENDARIO.md).
+
+## Una primera ronda de piloto
+
+Cada persona puede empezar con el recorrido que prefiera. Prueben con ejemplos ficticios desde **Revisión beta**. Para que quede asociado a la cuenta que lo envía, vuelvan a su propia cuenta antes de abrir **Errores e ideas**.
+
+| Perfil | Qué probar | Qué observar |
+| --- | --- | --- |
+| Anfitrión | Enviar una JDP con colegio, fecha, hora de Orlando y enlace. Consultar el estado, confirmar quién fue asignado y registrar cómo terminó. | ¿Qué dato faltó o se tuvo que pedir por otro canal? |
+| Coordinación | Publicar la entrega. Revisar varias solicitudes y confirmar a un Star. Probar una cancelación y elegir un reemplazo. Registrar un acuerdo de seguimiento. | ¿Se ve cuál es la próxima acción y quién debe hacerla? |
+| Coded Star | Encontrar una JDP en su horario, solicitar, revisar su confirmación, preparar una historia y completar el seguimiento. | ¿Se entiende cuándo aplicó y cuándo quedó confirmado? ¿Es fácil preguntar al anfitrión? |
+
+Si algo falla, registra el perfil, la pantalla, los pasos y lo que esperabas ver. Indica si te impidió completar la tarea. Usa una descripción de ejemplo o una captura que no incluya datos personales ni enlaces de reuniones.
+
+Para evaluar un piloto autorizado, acuerden un período y comparen los mismos indicadores entre semanas.
+
+| Indicador | Cómo contarlo |
+| --- | --- |
+| Cobertura de reuniones | JDP con un Star confirmado antes del inicio / JDP programadas que se realizaron. |
+| Testimonios compartidos | Reportes de Stars con testimonio registrado / reportes recibidos de Stars. Indiquen aparte cuántos reportes faltan. |
+| Falta de oportunidad para hablar | Reportes de Stars que entraron y no tuvieron turno / reportes de Stars que entraron. |
+| Tiempo de trabajo de coordinación | Mediana del tiempo entre entrega y publicación. Si una parte del proceso sucedió fuera del Hub, anótenla por separado. |
+| Fricción para solicitar | En pruebas observadas, minutos hasta enviar la primera solicitud y cantidad de participantes que necesitaron ayuda. |
+
+Una mejora candidata para después del piloto es identificar en qué paso se acumulan solicitudes o se pierden testimonios. Úsenla para decidir qué ajustar primero.

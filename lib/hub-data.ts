@@ -2,6 +2,7 @@ import type { HubData, User } from './types';
 import { snapshot, notifications, criteria, starProfiles, visiblePublications } from './store';
 import { directoryUsers, managedAccounts, accountView, assertAccountAccess } from './user-directory';
 import { accountPolicy } from './accounts-store';
+import { presentationCasesFor } from './presentation-case';
 import { meetingHandoffsFor } from './meeting-handoffs';
 import { betaContributions } from './beta-review';
 import {teamWorkspaceEnabled} from './workspace-mode';
@@ -26,7 +27,7 @@ export async function hubDataFor(user: User): Promise<HubData> {
     }) : [];
     const assignedIds = registrations.filter(r => r.status === 'confirmed').map(r => r.userId);
     return {
-        user, ...(user.role==='star'?{}:{meetingHandoffs:await meetingHandoffsFor(user)}), workspace:user.reviewer?'review':teamWorkspaceEnabled()?'team':'beta', betaContributions:await betaContributions(user), ...(user.role==='admin'?{accounts:(await managedAccounts()).map(accountView),accountPolicy:accountPolicy()}:{}), profile: user.role === 'star' && ownProfile ? { languages: ownProfile.languages, programs: ownProfile.programs, availability: ownProfile.availability, experience: ownProfile.experience } : undefined, hosts: user.role === 'admin' ? users.filter(u => u.role === 'host').map(({ id, name }) => ({ id, name })) : [], team: user.role === 'admin' ? users : [], publications: await visiblePublications(user), meetings, registrations, feedback: store.feedback.filter(canSee), reports: store.reports.filter(r => user.role === 'admin' || r.userId === user.id), reportReviews: user.role === 'admin' ? store.reportReviews : [], questions: store.questions.filter(canSee),
+        user, ...(user.reviewer?{presentationCases:await presentationCasesFor(user)}:{}), ...(user.role==='star'?{}:{meetingHandoffs:await meetingHandoffsFor(user)}), workspace:user.reviewer?'review':teamWorkspaceEnabled()?'team':'beta', betaContributions:await betaContributions(user), ...(user.role==='admin'?{accounts:(await managedAccounts()).map(accountView),accountPolicy:accountPolicy()}:{}), profile: user.role === 'star' && ownProfile ? { languages: ownProfile.languages, programs: ownProfile.programs, availability: ownProfile.availability, experience: ownProfile.experience } : undefined, hosts: user.role === 'admin' ? users.filter(u => u.role === 'host').map(({ id, name }) => ({ id, name })) : [], team: user.role === 'admin' ? users : [], publications: await visiblePublications(user), meetings, registrations, feedback: store.feedback.filter(canSee), reports: store.reports.filter(r => user.role === 'admin' || r.userId === user.id), reportReviews: user.role === 'admin' ? store.reportReviews : [], questions: store.questions.filter(canSee),
         registrationCounts: Object.fromEntries(visible.map(m => [m.id, store.registrations.filter(r => r.meetingId === m.id && r.status !== 'withdrawn').length])),
         confirmedCounts: Object.fromEntries(visible.map(m => [m.id, store.registrations.filter(r => r.meetingId === m.id && r.status === 'confirmed').length])),
         candidates: candidateProfiles, assignedStars: user.role === 'star' ? [] : profiles.filter(p => assignedIds.includes(p.userId)).map(({ userId, name, initials, languages, programs }) => ({ userId, name, initials, languages, programs })),

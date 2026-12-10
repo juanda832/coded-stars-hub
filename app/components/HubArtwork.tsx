@@ -1,9 +1,10 @@
+import { uiText } from '@/lib/ui-language'
 import Image from 'next/image'
 import { CalendarDays } from 'lucide-react'
 import { photoFor, photosFor } from '@/lib/program-photos'
 const knownProgram=(program:string|undefined)=>['Orlando','London','Tokyo'].includes(program||'')
 function NeutralArtwork({className=''}:{className?:string}) {
- return <div className={'neutral-meeting-artwork '+className} aria-hidden="true"><CalendarDays size={44}/><span>Reunión JDP</span></div>
+ return <div className={'neutral-meeting-artwork '+className} aria-hidden="true"><CalendarDays size={44}/><span>{uiText("Reunión JDP")}</span></div>
 }
 
 export function CommunityArtwork({className='',eager=false,program,photoKey}:{className?:string;eager?:boolean;program?:string;photoKey?:string}) {

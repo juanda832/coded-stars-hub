@@ -1,4 +1,5 @@
 import { withHubStore } from '@/lib/review-session'
+import { readUiLanguage, UI_LANGUAGE_COOKIE } from '@/lib/ui-language'
 import { NextRequest, NextResponse } from 'next/server'
 import { currentUser } from '@/lib/auth'
 import { assistantSnapshot, sendAssistantMessage } from '@/lib/assistant-store'
@@ -21,6 +22,6 @@ export async function POST(req:NextRequest){
   const raw=await req.text();if(raw.length>6000)throw new WorkflowError('La consulta es demasiado larga.',413)
   let body:Record<string,unknown>;try{body=JSON.parse(raw)}catch{throw new WorkflowError('Consulta inválida.')}
   if(!body||typeof body!=='object'||Array.isArray(body))throw new WorkflowError('Consulta inválida.')
-  return NextResponse.json(await withHubStore(user,async()=>{await assertAccountAccess(user);return sendAssistantMessage(user,body)}),{headers})
+  return NextResponse.json(await withHubStore(user,async()=>{await assertAccountAccess(user);return sendAssistantMessage(user,body,readUiLanguage(req.cookies.get(UI_LANGUAGE_COOKIE)?.value))}),{headers})
  }catch(error){return failure(error)}
 }

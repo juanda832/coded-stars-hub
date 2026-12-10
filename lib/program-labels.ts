@@ -1,5 +1,7 @@
+import {uiText} from './ui-language.ts'
+
 export function programName(program:string) {
-  return !program?'Sin programa indicado':program==='London'?'Europa · Londres':program==='Tokyo'?'Tokio':program
+  return !program?uiText('Sin programa indicado'):program==='London'?uiText('Europa · Londres'):program==='Tokyo'?uiText('Tokio'):program
 }
 
 export function programValue(value:string) {

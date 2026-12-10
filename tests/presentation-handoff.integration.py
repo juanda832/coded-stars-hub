@@ -79,3 +79,42 @@ assert all(r['families'] == 'yes' and r['starJoined'] == 'yes' and r['testimony'
 review(admin, 'exit')
 assert not any(m['id'] == case for m in hub(admin)['meetings'])
 print('Handoff and presentation integration passed: role checks, link privacy, concurrent publication, manual confirmation and isolated idempotent closure.')
+
+for outcome in ('incident', 'success'):
+    review(star, 'host', 403, prepareWalkthrough=outcome)
+    case = review(admin, 'host', prepareWalkthrough=outcome)['presentationId']
+    assert review(admin, 'host', prepareWalkthrough=outcome)['presentationId'] == case
+    case_record = next(item for item in hub(admin)['presentationCases'] if item['id'] == case)
+    assert not case_record.get('handoffId') and not case_record.get('meetingId')
+    act(host, 'handoff_send', 403, presentationId=case)
+    act(admin, 'handoff_send', presentationId=case)
+    act(admin, 'handoff_send', presentationId=case)
+    case_record = next(item for item in hub(admin)['presentationCases'] if item['id'] == case)
+    delivery = case_record['handoffId']
+    assert sum(item['id'] == delivery for item in hub(admin)['meetingHandoffs']) == 1
+    act(admin, 'handoff_publish', 403, handoffId=delivery)
+    review(admin, 'admin')
+    act(admin, 'handoff_publish', handoffId=delivery)
+    act(admin, 'handoff_publish', handoffId=delivery)
+    meeting_id = next(item['meetingId'] for item in hub(admin)['presentationCases'] if item['id'] == case)
+    registered = [item for item in hub(admin)['registrations'] if item['meetingId'] == meeting_id]
+    assert {item['userId'] for item in registered if item['status'] == 'pending'} == {'star-2', 'star-3'}
+    assert not any(m['id'] == meeting_id for m in hub(peer)['meetings'])
+    review(admin, 'star')
+    assert not next(m for m in hub(admin)['meetings'] if m['id'] == meeting_id).get('joinUrl')
+    act(admin, 'request', meetingId=meeting_id)
+    review(admin, 'admin')
+    act(admin, 'select', meetingId=meeting_id, userId='star-1')
+    act(admin, 'select', 409, meetingId=meeting_id, userId='star-2')
+    review(admin, 'star')
+    assert next(m for m in hub(admin)['meetings'] if m['id'] == meeting_id).get('joinUrl')
+    review(admin, 'admin', finishCase=meeting_id)
+    review(admin, 'admin', finishCase=meeting_id)
+    results = [r for r in hub(admin)['reports'] if r['meetingId'] == meeting_id]
+    assert len(results) == 2 and {r['role'] for r in results} == {'star', 'host'}
+    assert all(r['families'] == 'yes' and r['starJoined'] == 'yes' for r in results)
+    expected = 'yes' if outcome == 'success' else 'no'
+    assert all(r['wasInvited'] == expected and r['testimony'] == expected for r in results)
+    review(admin, 'exit')
+
+print('Both walkthroughs passed: real handoff and publication actions, one manual selection, separate report outcomes and review isolation.')

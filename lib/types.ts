@@ -16,7 +16,17 @@ export const participationOptions = ['Un horario que me funcione','Enterarme con
 export type ParticipationAnswer = { userId:string; answer:string }
 export type HubNotification = { id:string; userId:string; meetingId:string; title:string; body:string; createdAt:string; readAt?:string }
 export type MeetingHandoff = {id:string;schoolName:string;program:string;startsAt:string;joinUrl:string;hostId:string;hostName:string;createdAt:string;meetingId?:string}
-export type HubData = { meetingHandoffs?:MeetingHandoff[]; user:User; workspace?:'team'|'review'|'beta'; betaContributions?:BetaContribution[]; accounts?:ManagedAccount[]; accountPolicy?:AccountPolicy; profile?:SelfProfile; hosts:Pick<User,'id'|'name'>[]; team:User[]; publications:Publication[]; meetings:Meeting[]; registrations:Registration[]; feedback:Feedback[]; reports:MeetingReport[]; reportReviews:ReportReview[]; questions:MeetingQuestion[]; participationAnswer?:string; participationSummary:{answer:string;count:number}[]; registrationCounts:Record<string,number>; confirmedCounts:Record<string,number>; candidates:StarProfile[]; assignedStars:Pick<StarProfile,'userId'|'name'|'initials'|'languages'|'programs'>[]; criteria:Record<string,string>; notifications:HubNotification[]; stats:{meetings:number;registrations:number;feedback:number;confirmed:number} }
+export type PresentationOutcome = 'incident' | 'success'
+export type PresentationCase = {
+  id: string
+  outcome: PresentationOutcome
+  schoolName: string
+  date: string
+  time: string
+  handoffId?: string
+  meetingId?: string
+}
+export type HubData = { presentationCases?: PresentationCase[]; meetingHandoffs?:MeetingHandoff[]; user:User; workspace?:'team'|'review'|'beta'; betaContributions?:BetaContribution[]; accounts?:ManagedAccount[]; accountPolicy?:AccountPolicy; profile?:SelfProfile; hosts:Pick<User,'id'|'name'>[]; team:User[]; publications:Publication[]; meetings:Meeting[]; registrations:Registration[]; feedback:Feedback[]; reports:MeetingReport[]; reportReviews:ReportReview[]; questions:MeetingQuestion[]; participationAnswer?:string; participationSummary:{answer:string;count:number}[]; registrationCounts:Record<string,number>; confirmedCounts:Record<string,number>; candidates:StarProfile[]; assignedStars:Pick<StarProfile,'userId'|'name'|'initials'|'languages'|'programs'>[]; criteria:Record<string,string>; notifications:HubNotification[]; stats:{meetings:number;registrations:number;feedback:number;confirmed:number} }
 export type ReportAnswer = 'yes'|'no'|'unknown'|'not_applicable'
 export type ReportIssue = 'connection'|'no_turn'|'no_families'|'host_absent'|'cancelled'|'other'
 export type MeetingReport = { id:string;meetingId:string;userId:string;role:'star'|'host';meetingHeld:ReportAnswer;starJoined:ReportAnswer;wasInvited:ReportAnswer;testimony:ReportAnswer;families:ReportAnswer;issues:ReportIssue[];comment:string;createdAt:string }

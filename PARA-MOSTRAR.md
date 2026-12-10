@@ -1,15 +1,26 @@
-# Presentar CODED Stars Hub
+# Mostrar CODED Stars Hub en cinco minutos
 
-Entra a la beta con tu cuenta habilitada y abre **Revisión beta → Abrir caso de demostración**. El caso usa datos ficticios en tu recorrido privado.
+Entra con tu cuenta habilitada y abre **Revisión beta**. Elige **Caso: el Star se queda sin turno**. El recorrido abre un espacio privado de revisión con un colegio y perfiles ficticios.
 
-| Paso | Qué mostrar |
+| Tiempo | Qué mostrar |
 | --- | --- |
-| 1. La oportunidad | Abre la JDP de Colegio Horizonte. Cambia a **Coded Star** y solicita participar. |
-| 2. La selección | Cambia a **Coordinación**. Revisa los perfiles y confirma manualmente a Alex Rivera. |
-| 3. La preparación | Vuelve a **Coded Star**, abre **Preparar mi testimonio** y escribe unas líneas. Muestra que el borrador se guarda en el dispositivo. |
-| 4. La participación | Cambia a **Anfitrión** y revisa el participante y sus indicaciones. Cierra la ficha y pulsa **Simular el cierre de la JDP**. |
-| 5. El seguimiento | Los dos reportes del ejemplo muestran asistencia y familias presentes. El Star se quedó sin turno. Coordinación puede registrar qué va a ajustar para la siguiente reunión. |
+| 0:00–0:50 | Como anfitrión, muestra el colegio, el programa, la fecha, la hora de Orlando y el enlace de ejemplo. Pulsa **Enviar JDP a coordinación**. |
+| 0:50–1:40 | Cambia a **Coordinación**, abre la entrega y pulsa **Publicar JDP**. Explica que el anfitrión comparte los datos del calendario y coordinación publica. Si hace falta, muestra cómo se edita el idioma en la ficha. |
+| 1:40–2:40 | Cambia a **Coded Star**. Muestra el horario local y envía una solicitud. Vuelve a **Coordinación**, revisa a los candidatos y elige a uno manualmente. Confirma a Alex para seguir el recorrido desde su perfil. |
+| 2:40–3:40 | Vuelve a **Coded Star** y abre **Preparar mi testimonio**. Escribe dos líneas y prueba el temporizador. Desde **Anfitrión**, abre la ficha para ver el Star confirmado y sus indicaciones. |
+| 3:40–5:00 | Pulsa **Simular el cierre de la JDP**. Ambos reportes muestran que el Star entró, que había familias y que el anfitrión siguió con la reunión sin darle el turno. Registra un acuerdo para la próxima JDP en **Seguimiento**. |
 
-La aprobación institucional corresponde a CODED. Si el equipo decide hacer un piloto, puede revisar cuántas JDP consiguen un Star y en cuántas se comparte el testimonio. Usa solo información que el equipo haya registrado.
+Para enseñar el resultado esperado, vuelve a tu cuenta y elige **Caso: el Star comparte su experiencia**. Repite la entrega y la selección. Al simular el cierre, los dos reportes registran familias presentes y testimonio compartido. Los resultados de ambos casos son ficticios.
 
-Para salir, pulsa **Volver a mi cuenta**.
+## Preguntas técnicas que puede hacer Eduardo
+
+| Pregunta | Respuesta |
+| --- | --- |
+| ¿Quién elige al Star? | Coordinación decide manualmente. Una restricción de la base de datos protege la regla de un único confirmado por reunión, incluso con operaciones concurrentes. |
+| ¿Quién ve el enlace? | Coordinación, el anfitrión de esa reunión y el Star confirmado. El servidor entrega la información según la cuenta y la asignación. |
+| ¿De dónde sale el horario? | La fecha y la hora originales se interpretan en `America/New_York`, incluida la hora de verano. Cada persona ve el horario en su zona elegida. |
+| ¿Qué se guarda durante un ensayo? | El borrador se guarda en este navegador por cuenta y reunión. El Star decide cuándo copiarlo. |
+| ¿Cómo se interpreta un resultado? | Los reportes distinguen si la reunión ocurrió, si el Star entró, si tuvo la palabra y si compartió su experiencia. Coordinación puede registrar un seguimiento conservando los reportes originales. |
+| ¿Qué hace el asistente? | Busca y organiza información dentro del perfil con reglas locales. Puede proponer borradores para revisar. |
+
+Sal con **Volver a mi cuenta**. Para organizar una prueba con el equipo, usa la guía de piloto. [Guía para Isa y Ela](GUIA-EQUIPO.md).

@@ -1,7 +1,8 @@
 """Run only on an isolated demo database."""
+import urllib.parse
 import http.cookiejar,json,sys,urllib.error,urllib.request,uuid
 BASE=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:3001'
-assert '127.0.0.1:3001' in BASE,'Use the isolated local test server.'
+assert urllib.parse.urlsplit(BASE).hostname == '127.0.0.1','Use the isolated local test server.'
 checks=[]
 from hub_test_client import versioned_meeting_body
 def call(c,path,body=None):

@@ -1,4 +1,5 @@
 'use client'
+import { uiLanguage, uiText } from '@/lib/ui-language'
 
 import { useEffect, useId, useState } from 'react'
 import { Copy, Pause, Play, RotateCcw } from 'lucide-react'
@@ -27,7 +28,8 @@ export default function StoryStudio({ user, meeting, initialProgram = 'Orlando' 
   const storageKey = 'coded-testimony-v2:' + JSON.stringify([...room, meeting?.id ?? '', program])
   const legacyKey = user.reviewer ? null : 'coded-story-v1-' + user.id
   const language = meeting?.language
-  const guide = language === 'English' ? testimonyGuide.en : testimonyGuide.es
+  const guideLanguage = language === 'English' ? 'en' : language === 'Português' ? 'pt' : language === 'Español' ? 'es' : uiLanguage()
+  const guide = testimonyGuide[guideLanguage]
 
   useEffect(() => {
     try {
@@ -86,31 +88,30 @@ export default function StoryStudio({ user, meeting, initialProgram = 'Orlando' 
 
   return <section className="testimony-editor" aria-labelledby={id + '-title'}>
     <div className="testimony-heading">
-      <h2 id={id + '-title'}>Mi testimonio</h2>
-      {language && <span>Idioma de la JDP · {languageText(language)}</span>}
+      <h2 id={id + '-title'}>{uiText("Mi testimonio")}</h2>
+      {language && <span>{uiText("Idioma de la JDP ·") + " "}{languageText(language)}</span>}
     </div>
-    {!meeting?.program && <div className="experience-programs" aria-label="Programa de mi historia">
+    {!meeting?.program && <div className="experience-programs" aria-label={uiText("Programa de mi historia")}>
       {programExperiences.map(item => <button type="button" key={item.id} disabled={!ready}
         aria-pressed={program === item.id} onClick={() => chooseProgram(item.id)}>{item.label}</button>)}
     </div>}
-    <label className="sr-only" htmlFor={id + '-draft'}>Mi testimonio</label>
+    <label className="sr-only" htmlFor={id + '-draft'}>{uiText("Mi testimonio")}</label>
     <textarea id={id + '-draft'} value={draft} disabled={!ready} rows={7} maxLength={4000}
-      placeholder="Escribe con tus propias palabras…" onChange={event => update(event.target.value)}/>
+      placeholder={uiText("Escribe con tus propias palabras…")} onChange={event => update(event.target.value)}/>
     <p className="testimony-status" role="status">{saveStatus}</p>
     <details className="testimony-ideas">
-      <summary>Ideas para organizar tu testimonio</summary>
-      <ol lang={language === 'English' ? 'en' : 'es'}>{guide.map(item => <li key={item}>{item}</li>)}</ol>
+      <summary>{uiText("Ideas para organizar tu testimonio")}</summary>
+      <ol lang={guideLanguage}>{guide.map(item => <li key={item}>{item}</li>)}</ol>
     </details>
     <div className="testimony-actions">
       <button type="button" className="primary" disabled={!draft.trim()} onClick={() => setRunning(value => !value)}>
-        {running ? <Pause size={17}/> : <Play size={17}/>} {running ? 'Pausar' : elapsed ? 'Continuar ensayo' : 'Ensayar'}
+        {running ? <Pause size={17}/> : <Play size={17}/>} {running ? uiText("Pausar") : elapsed ? uiText("Continuar ensayo") : uiText("Ensayar")}
       </button>
-      <output aria-label="Tiempo de ensayo">{String(Math.floor(elapsed / 60)).padStart(2,'0')}:{String(elapsed % 60).padStart(2,'0')}</output>
-      <button type="button" className="secondary-button" aria-label="Reiniciar tiempo de ensayo" disabled={!elapsed && !running}
+      <output aria-label={uiText("Tiempo de ensayo")}>{String(Math.floor(elapsed / 60)).padStart(2,'0')}:{String(elapsed % 60).padStart(2,'0')}</output>
+      <button type="button" className="secondary-button" aria-label={uiText("Reiniciar tiempo de ensayo")} disabled={!elapsed && !running}
         onClick={() => { setRunning(false); setElapsed(0) }}><RotateCcw size={17}/></button>
       <button type="button" className="secondary-button" onClick={() => void copy()} disabled={!draft.trim()}>
-        <Copy size={17}/> Copiar texto
-      </button>
+        <Copy size={17}/>{" " + uiText("Copiar texto")}</button>
     </div>
     {copyStatus && <p className="testimony-status" role="status">{copyStatus}</p>}
   </section>

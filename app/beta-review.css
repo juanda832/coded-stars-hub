@@ -106,3 +106,20 @@
 }
 .review-demo-results { grid-column: 1 / -1; width: fit-content; min-height: 44px; }
 @media(max-width: 420px) { .review-demo-exit { grid-row: auto; } }
+
+.beta-demo-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: 14px 8px;
+}
+
+.review-demo-draft {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.review-demo-draft p { margin: 0; }

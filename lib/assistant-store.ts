@@ -1,3 +1,5 @@
+import english from './ui-en.json'
+import type { UiLanguage } from './ui-language.ts'
 import { randomUUID } from 'node:crypto';
 import type { User } from './types';
 import type { AssistantConversation, AssistantSnapshot } from './assistant-types';
@@ -12,7 +14,7 @@ export async function assistantSnapshot(user: User, conversationId?: string): Pr
         throw new WorkflowError('Conversación no encontrada.', 404);
     return { mode: 'local', threads: conversations.map(({ id, title, updatedAt, version }) => ({ id, title, updatedAt, version })), conversation: conversation || null };
 }
-export async function sendAssistantMessage(user: User, body: Record<string, unknown>) {
+export async function sendAssistantMessage(user: User, body: Record<string, unknown>, language: UiLanguage = 'es') {
     return transaction(async () => {
         const message = typeof body.message === 'string' ? body.message.trim() : '';
         if (message.length < 1 || message.length > 1200)
@@ -36,7 +38,7 @@ export async function sendAssistantMessage(user: User, body: Record<string, unkn
         if (!previous && all.length >= 30)
             throw new WorkflowError('Ya tienes 30 conversaciones. Puedes seguir en una conversación anterior.');
         const zone = zoneChoices.some(([value]) => value === body.zone) ? String(body.zone) : 'America/La_Paz';
-        const answer = answerHubQuestion(await hubDataFor(user), message, previous?.state, zone);
+        const answer = answerHubQuestion(await hubDataFor(user), message, previous?.state, zone, Date.now(), language, english);
         const time = new Date().toISOString();
         const conversation: AssistantConversation = { id: previous?.id || randomUUID(), userId: user.id, title: previous?.title || message.slice(0, 60), createdAt: previous?.createdAt || time, updatedAt: time, version: (previous?.version || 0) + 1, state: answer.state, messages: [...(previous?.messages || []), { id: randomUUID(), role: 'user', text: message, createdAt: time, requestId: body.requestId }, { id: randomUUID(), role: 'assistant', text: answer.text, createdAt: time, answer }] };
         await saveRecord('assistant_chats', conversation.id, conversation);

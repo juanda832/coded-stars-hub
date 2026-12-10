@@ -1,14 +1,15 @@
+import { uiText } from './ui-language.ts'
 import type { Meeting, MeetingReport, ReportAnswer, ReportIssue, Role } from './types'
 export const scenarioOptions={
- shared:{label:'Entré y compartí mi experiencia',hostLabel:'Se conectó y compartió su experiencia',starJoined:'yes',wasInvited:'yes',testimony:'yes'},
- no_turn:{label:'Entré, pero no tuve la palabra',hostLabel:'Se conectó, pero no tuvo la palabra',starJoined:'yes',wasInvited:'no',testimony:'no'},
- no_testimony:{label:'Entré y tuve la palabra, pero no pude compartir',hostLabel:'Se conectó y tuvo la palabra, pero no pudo compartir',starJoined:'yes',wasInvited:'yes',testimony:'no'},
- absent:{label:'No pude entrar a la reunión',hostLabel:'No se conectó',starJoined:'no',wasInvited:'not_applicable',testimony:'not_applicable'},
- unknown:{label:'No tengo información',hostLabel:'No tengo información sobre su participación',starJoined:'unknown',wasInvited:'unknown',testimony:'unknown'},
+ shared:{label:uiText("Entré y compartí mi experiencia"),hostLabel:uiText("Se conectó y compartió su experiencia"),starJoined:'yes',wasInvited:'yes',testimony:'yes'},
+ no_turn:{label:uiText("Entré, pero no tuve la palabra"),hostLabel:uiText("Se conectó, pero no tuvo la palabra"),starJoined:'yes',wasInvited:'no',testimony:'no'},
+ no_testimony:{label:uiText("Entré y tuve la palabra, pero no pude compartir"),hostLabel:uiText("Se conectó y tuvo la palabra, pero no pudo compartir"),starJoined:'yes',wasInvited:'yes',testimony:'no'},
+ absent:{label:uiText("No pude entrar a la reunión"),hostLabel:uiText("No se conectó"),starJoined:'no',wasInvited:'not_applicable',testimony:'not_applicable'},
+ unknown:{label:uiText("No tengo información"),hostLabel:uiText("No tengo información sobre su participación"),starJoined:'unknown',wasInvited:'unknown',testimony:'unknown'},
 } as const
 export type ReportScenario=keyof typeof scenarioOptions
-export const issueLabels:Record<ReportIssue,string>={connection:'Problema de conexión',no_turn:'No hubo espacio para el testimonio',no_families:'No había familias',host_absent:'No encontré al anfitrión',cancelled:'La reunión no se realizó',other:'Otra situación'}
-export const answerLabels:Record<ReportAnswer,string>={yes:'Sí',no:'No',unknown:'Sin información',not_applicable:'No corresponde'}
+export const issueLabels:Record<ReportIssue,string>={connection:uiText("Problema de conexión"),no_turn:uiText("No hubo espacio para el testimonio"),no_families:uiText("No había familias"),host_absent:uiText("No encontré al anfitrión"),cancelled:uiText("La reunión no se realizó"),other:uiText("Otra situación")}
+export const answerLabels:Record<ReportAnswer,string>={yes:uiText("Sí"),no:uiText("No"),unknown:uiText("Sin información"),not_applicable:uiText("No corresponde")}
 export const reportFields=[['starJoined','Se conectó'],['wasInvited','Tuvo la palabra'],['testimony','Compartió su experiencia'],['families','Había familias']] as const
 export function reportAvailable(m:Meeting){return m.status==='completed'||Date.parse(m.startsAt)+(m.duration??Infinity)*60000<=Date.now()}
 export function reportConflicts(reports:MeetingReport[]){const star=reports.find(r=>r.role==='star'),host=reports.find(r=>r.role==='host');if(!star||!host)return [];return reportFields.filter(([key])=>['yes','no'].includes(star[key])&&['yes','no'].includes(host[key])&&star[key]!==host[key]).map(([,label])=>label)}

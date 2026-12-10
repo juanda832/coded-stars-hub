@@ -35,19 +35,22 @@ export async function sendMeetingHandoff(user: User, body: Record<string, unknow
     hostId:user.id, hostName:user.name, createdAt:new Date().toISOString() }
   await saveRecord(collection, id, item)
   await notifyAdmins('handoff:'+id, 'Nueva JDP enviada por un anfitrión', `${user.name} compartió la JDP de ${schoolName}. Revísala en Reuniones.`)
+  return item
 }
 
 export async function publishMeetingHandoff(user: User, id: unknown) {
   if (user.role !== 'admin') throw new WorkflowError('Coordinación publica las JDP enviadas.',403)
   const item = (await meetingHandoffsFor(user)).find(record => record.id === id)
   if (!item) throw new WorkflowError('No encontramos esta JDP enviada.',404)
-  if (item.meetingId) return
+  if (item.meetingId) return item
   const existing = (await records<Meeting>('meetings')).find(meeting => meeting.hostId === item.hostId &&
     meeting.startsAt === item.startsAt && meeting.schoolName?.trim().toLowerCase() === item.schoolName.toLowerCase())
   if (existing && (existing.status !== 'scheduled' || existing.joinUrl !== item.joinUrl))
     throw new WorkflowError('Ya existe una JDP con este colegio y horario. Revisa su enlace y estado en la agenda.',409)
   const meeting = existing ?? await changeMeeting(user, {schoolName:item.schoolName, program:item.program, startsAt:item.startsAt,
     joinUrl:item.joinUrl, hostId:item.hostId })
-  await saveRecord(collection, item.id, { ...item, meetingId:meeting.id })
+  const published = {...item, meetingId:meeting.id}
+  await saveRecord(collection, item.id, published)
   await notify(item.hostId, meeting.id, 'Coordinación publicó tu JDP', `Ya puedes abrir la reunión de ${item.schoolName} en tu agenda.`)
+  return published
 }
