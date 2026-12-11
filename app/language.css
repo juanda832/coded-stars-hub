@@ -196,3 +196,10 @@ body:has(.shell) .access-page-language { display: none; }
   outline: 3px solid #7841bd;
   outline-offset: 3px;
 }
+
+.review-presentation .professional-content :is(
+  .home-updates button small,
+  .inbox-filters > button:not([aria-pressed="true"]),
+  .inbox-filters > button:not([aria-pressed="true"]) > span,
+  .directory-admins article small
+) { color: var(--text-secondary-accessible); }
