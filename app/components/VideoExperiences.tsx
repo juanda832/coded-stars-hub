@@ -26,26 +26,49 @@ export function videoTime(seconds: number) {
 
 function VimeoPlayer({ url, title }: { url: string; title: string }) {
   const frame = useRef<HTMLIFrameElement>(null)
-  const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading')
+  const [state, setState] = useState<'loading' | 'ready' | 'stalled' | 'error'>('loading')
   useEffect(() => {
     const origin = 'https://player.vimeo.com'
     let sawResponse = false
+    let registered = false
+    let playbackTimer: number | undefined
+    let seconds = 0
+    let startedAt = 0
+    const clearPlaybackTimer = () => { window.clearTimeout(playbackTimer); playbackTimer = undefined }
     function receive(event: MessageEvent) {
       if (event.origin !== origin || event.source !== frame.current?.contentWindow) return
-      let response: { event?: string; method?: string } | undefined
+      let response: { event?: string; method?: string; data?: {seconds?: number} } | undefined
       try { response = typeof event.data === 'string' ? JSON.parse(event.data) : event.data } catch { return }
       if (response?.event === 'error') {
         sawResponse = true
+        clearPlaybackTimer()
         setState('error')
       } else if (response?.event === 'ready' || response?.method === 'ping') {
         sawResponse = true
-        frame.current?.contentWindow?.postMessage({ method: 'addEventListener', value: 'error' }, origin)
-        setState(previous => previous === 'error' ? previous : 'ready')
+        if (!registered) {
+          registered = true
+          for (const value of ['error','play','pause','ended','timeupdate']) {
+            frame.current?.contentWindow?.postMessage({ method: 'addEventListener', value }, origin)
+          }
+        }
+        setState(previous => previous === 'loading' ? 'ready' : previous)
+      } else if (response?.event === 'play') {
+        startedAt = seconds
+        clearPlaybackTimer()
+        playbackTimer = window.setTimeout(() => setState('stalled'), 10000)
+      } else if (response?.event === 'pause' || response?.event === 'ended') {
+        clearPlaybackTimer()
+      } else if (response?.event === 'timeupdate' && typeof response.data?.seconds === 'number') {
+        seconds = response.data.seconds
+        if (seconds > startedAt + 0.3) {
+          clearPlaybackTimer()
+          setState(previous => previous === 'stalled' ? 'ready' : previous)
+        }
       }
     }
     window.addEventListener('message', receive)
     const timer = window.setTimeout(() => { if (!sawResponse) setState('error') }, 9000)
-    return () => { window.removeEventListener('message', receive); window.clearTimeout(timer) }
+    return () => { window.removeEventListener('message', receive); window.clearTimeout(timer); clearPlaybackTimer() }
   }, [])
   return <><div className="video-player">
     <iframe ref={frame} src={url} title={title} allow="fullscreen; picture-in-picture" allowFullScreen
@@ -54,7 +77,7 @@ function VimeoPlayer({ url, title }: { url: string; title: string }) {
       onError={() => setState('error')}/>
   </div>{state !== 'ready' && <p role="status">{uiText(state === 'error'
     ? 'Si el video está restringido o no carga, ábrelo en la fuente original.'
-    : 'Cargando reproductor…')}</p>}</>
+    : state === 'stalled' ? 'El video sigue sin empezar. Puedes abrirlo en Vimeo.' : 'Cargando reproductor…')}</p>}</>
 }
 
 export function VideoDialog({ post, onClose }: { post: VideoPublication; onClose: () => void }) {

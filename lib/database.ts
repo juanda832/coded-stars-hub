@@ -52,7 +52,7 @@ export async function execute(sql: string, ...values: SQLInputValue[]) {
   return { changes: (await connection.query(sql, values)).changes }
 }
 
-export async function withDatabase<T>(fn: () => Promise<T>,scope?:string): Promise<T> {
+export async function withDatabase<T>(fn: () => Promise<T>,scope?:string, options?:{readOnly:boolean}): Promise<T> {
   assertTeamConfiguration(process.env)
   const current=context.getStore()
   if (current) {if(scope&&databaseSchema(scope)!==current.scope)throw new Error('Cross-scope database operation');return fn()}
@@ -60,13 +60,13 @@ export async function withDatabase<T>(fn: () => Promise<T>,scope?:string): Promi
     const client = new Client({ connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: 15000, query_timeout: 20000 })
     try {
       await client.connect()
-      await client.query('BEGIN')
+      await client.query(options?.readOnly ? 'BEGIN READ ONLY' : 'BEGIN')
       await client.query("SET LOCAL lock_timeout = '10s'")
       await client.query("SET LOCAL statement_timeout = '15s'")
       const schema = databaseSchema(scope)
       // The small beta serializes complete workflows across every server instance.
       // The partial unique index also enforces one confirmed Star at database level.
-      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [schema])
+      if (!options?.readOnly) await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [schema])
       await client.query(`SET LOCAL search_path TO "${schema}"`)
       const result = await context.run({ scope:schema, query: async (sql, values) => {
         let index = 0

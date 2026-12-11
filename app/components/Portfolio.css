@@ -1,0 +1,44 @@
+.portfolio{display:grid;gap:1.3rem;min-width:0;max-width:66rem;margin-inline:auto}
+.portfolio-hero{display:flex;align-items:center;justify-content:space-between;gap:1.4rem;padding:clamp(1rem,3vw,2rem);border:1px solid #ddd2ea;border-radius:1rem;background:#f3ebf8;color:#302042}
+.portfolio-hero h1{font-size:clamp(1.65rem,3vw,2.5rem);letter-spacing:-.03em;margin:0 0 .35rem}
+.portfolio-hero p{margin:.2rem 0 .85rem}
+.portfolio-privacy{font-size:.875rem;display:flex;align-items:center;gap:.45rem;color:#49385d;max-width:36rem}
+.portfolio-privacy svg,.portfolio-card svg,.portfolio-notice svg{flex-shrink:0}
+.portfolio-header-actions,.portfolio-card-actions,.portfolio-dialog-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+.portfolio-header-actions button,.portfolio-dialog-actions button{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px}
+.portfolio-card-actions{margin-top:.8rem}
+.portfolio-card-actions button{min-height:44px}
+.portfolio-dialog-actions{justify-content:flex-end;margin-top:1rem}
+.portfolio-block h2,.portfolio-progress h2{margin:0 0 .4rem;font-size:clamp(1.15rem,2.5vw,1.5rem)}
+.portfolio-block > p{margin:.1rem 0 .75rem}
+.portfolio-progress{border:1px solid #e0d5e9;border-radius:.85rem;padding:1rem 1.25rem;background:#fff}
+.portfolio-progress dl{display:flex;flex-wrap:wrap;gap:1rem;margin:.8rem 0 0}
+.portfolio-progress dl div{display:flex;flex-direction:column-reverse;min-width:9.25rem}
+.portfolio-progress dt{font-size:.875rem;color:#58456c}
+.portfolio-progress dd{font-size:1.4rem;font-weight:700;color:#482b69;margin:0}
+.portfolio-timeline{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.portfolio-card{position:relative;border:1px solid #e0d5e9;border-left:3px solid #a687bc;border-radius:.75rem;padding:1rem 1.15rem;background:#fff;color:#302042;overflow-wrap:anywhere}
+.portfolio-entry-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
+.portfolio-card h2,.portfolio-card h3{font-size:1.05rem;margin:0;line-height:1.35}
+.portfolio-source{font-size:.85rem;color:#57466a;margin:.1rem 0 .45rem;line-height:1.4}
+.portfolio-note{overflow-wrap:anywhere;white-space:pre-wrap}
+.portfolio-badge{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;padding:.2rem .55rem;border-radius:.7rem;color:#4b3762;background:#f2eaf7;line-height:1.35}
+.portfolio-badge.verified{color:#284c41;background:#e6f5ee}
+.portfolio-badge.changes_requested{color:#613914;background:#f9eedf}
+.portfolio-signals{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0;margin:.7rem 0 0}
+.portfolio-signals li{font-size:.85rem;background:#f3edf8;color:#49365d;border-radius:.55rem;padding:.2rem .55rem}
+.portfolio-empty{display:flex;align-items:center;gap:.55rem;padding:1rem;border:1px dashed #b8a5c6;border-radius:.75rem;color:#534267}
+.portfolio-dialog .field-label{display:grid;gap:.3rem;padding-bottom:.65rem}
+.portfolio-dialog textarea{min-height:5rem}
+.portfolio-fields{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.portfolio-confirm-title{color:#442963;font-weight:700;overflow-wrap:anywhere}
+.portfolio-print-options{border:1px solid #ded1e8;border-radius:.6rem;padding:0 .75rem;max-height:20rem;overflow:auto}
+.portfolio-print-options label,.portfolio-print-toggle{display:flex;align-items:center;gap:.6rem;min-height:44px;overflow-wrap:anywhere}
+.portfolio-print-options input,.portfolio-print-toggle input{flex-shrink:0}
+.portfolio-notice{margin:0;padding:.55rem .75rem;border-radius:.5rem;background:#e7f3ed;color:#254b3e}
+@media (max-width:600px){
+ .portfolio-hero{display:grid;gap:1rem}
+ .portfolio-entry-heading{flex-wrap:wrap}
+ .portfolio-fields{grid-template-columns:1fr;gap:0}
+ .portfolio-progress dl div{min-width:0}
+}

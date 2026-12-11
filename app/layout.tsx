@@ -4,6 +4,7 @@ import {cookies} from 'next/headers'
 import {createUiCopy, readUiLanguage, UI_LANGUAGE_COOKIE} from '@/lib/ui-language'
 import english from '@/lib/ui-en.json'
 import LanguagePreference from './components/LanguagePreference'
+import { PwaBridge } from './components/PwaControls'
 import LanguagePicker from './components/LanguagePicker'
 import {personalAccessEnabled} from '@/lib/auth-mode'
 import './globals.css'
@@ -30,7 +31,8 @@ import './beta-review.css'
 import './calendar.css'
 import './language.css'
 
-export const metadata = { title: 'CODED Stars Hub', icons: {icon:'/brand/coded-icon.png',apple:'/brand/coded-icon.png'} }
+export const metadata = { title: 'CODED Stars Hub', manifest:'/manifest.webmanifest', appleWebApp:{capable:true,statusBarStyle:'default' as const}, icons: {icon:'/brand/coded-icon.png',apple:'/brand/apple-touch-icon.png'} }
+export const viewport = {themeColor:'#301b54'}
 
 // These messages support first paint and the fallback before loading the workspace.
 const accessKeys = [
@@ -61,6 +63,7 @@ export default async function RootLayout({children}:{children:React.ReactNode}) 
   const accessCatalog = language === 'en' ? Object.fromEntries(accessKeys.map(key => [key, text(key)])) : undefined
   const app = <LanguagePreference language={language} accessCatalog={accessCatalog}>
     <div className="access-page-language"><LanguagePicker/></div>
+    <PwaBridge/>
     {children}
   </LanguagePreference>
 

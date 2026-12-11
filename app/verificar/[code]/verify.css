@@ -1,0 +1,6 @@
+.demo-verification{display:grid;place-items:center;min-height:100svh;background:#f5f3fa;padding:24px;color:#2a173d}
+.demo-verification section{width:min(100%,580px);border:1px solid #e5d8ee;border-radius:20px;background:#fff;padding:clamp(20px,6vw,44px)}
+.demo-verification-brand{font-weight:750;color:#552890}
+.demo-verification-label{display:block;color:#65362a;font-size:.86rem;letter-spacing:.04em}
+.demo-verification h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.2;margin-block:16px}
+.demo-verification a{display:inline-flex;align-items:center;min-height:44px;color:#552890;text-decoration:underline}

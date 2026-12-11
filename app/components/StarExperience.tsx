@@ -1,6 +1,6 @@
 'use client'
 import { systemMessage, uiPhrase, uiText } from '@/lib/ui-language'
-import { AlertCircle, ArrowRight, BookOpen, Bell, CalendarPlus, CalendarDays, Check, ChevronRight, Clock3, ExternalLink, Globe2, Heart, MessageCircle } from 'lucide-react'
+import { AlertCircle, ArrowRight, Award, Compass, BookOpen, Bell, CalendarPlus, CalendarDays, Check, ChevronRight, Clock3, ExternalLink, Globe2, Heart, MessageCircle } from 'lucide-react'
 import type { HubData, Meeting, Registration } from '@/lib/types'
 import { canRegister, dateText, downloadCalendar, friendlyDay, isActiveMeeting, languageText } from '@/lib/meeting-utils'
 import { participationState } from '@/lib/participation-state'
@@ -45,6 +45,10 @@ export function StarHome({data,zone,busy,onExplore,onDetails,onRegister,onMessag
  {pendingFeedback.length>0&&<button className="home-attention" onClick={onFeedback}><MessageCircle size={20}/><span><b>{uiText("¿Cómo estuvo tu última JDP?")}</b><small>{uiText("Cuéntanos lo que viviste, también si algo no salió bien.")}</small></span><ChevronRight size={18}/></button>}
  <section className="home-opportunities"><div className="section-heading"><div><h2>{uiText("Reuniones abiertas (")}{opportunities.length})</h2></div><button className="text-link" onClick={onExplore}>{uiText("Ver agenda") + " "}<ArrowRight size={16}/></button></div><div className="home-opportunity-grid">{opportunities.slice(0,3).map(meeting=><FriendlyMeetingCard key={meeting.id} meeting={meeting} zone={zone} busy={busy} registration={mine(meeting)} onDetails={onDetails} onRegister={onRegister} onQuestion={onQuestion}/>)}{!opportunities.length&&<div className="home-empty-opportunities"><CalendarDays size={27}/><div><h3>{uiText("No hay reuniones abiertas")}</h3><p>{uiText("Puedes revisar tus solicitudes o preparar tu testimonio.")}</p></div><button className="secondary-button" onClick={()=>onApplications()}>{uiText("Ver mis solicitudes") + " "}<ArrowRight size={16}/></button></div>}</div></section>
  <nav className="home-action-dock home-action-dock-compact" aria-label={uiText("Acciones rápidas para participar")}><button onClick={()=>onPreparation()}><span className="dock-icon"><BookOpen size={20}/></span><span><b>{uiText("Prepara tu testimonio")}</b><small>{uiText("Escribe y ensaya a tu ritmo")}</small></span><ChevronRight size={16}/></button><button onClick={()=>onMessages('Preguntas')}><span className="dock-icon"><MessageCircle size={20}/></span><span><b>{uiText("Consulta al equipo")}</b><small>{uiText("Horario, idioma e indicaciones")}</small></span><ChevronRight size={16}/></button></nav>
+ <nav className="community-shortcuts" aria-label={uiText('Oportunidades y trayectoria')}>
+   <button className="secondary-button" onClick={()=>onNavigate('Oportunidades')}><Compass size={17} aria-hidden="true"/> {uiText('Oportunidades')}</button>
+   <button className="secondary-button" onClick={()=>onNavigate('Mi trayectoria')}><Award size={17} aria-hidden="true"/> {uiText('Mi trayectoria')}</button>
+ </nav>
  <LatestPublication data={data} onOpen={()=>onNavigate('Publicaciones')}/>
  {sharedCount>0&&<p className="subtle-copy">{sharedCount} {sharedCount===1?uiText("testimonio compartido"):uiText("testimonios compartidos")}{" " + uiText("según tus resultados registrados. Gracias por aportar al equipo.")}</p>}
  <ExperienceSpotlight videos={data.videoPublications??[]} meetings={data.meetings} onMeeting={onDetails} onExplore={onExplore} onPreparation={onPreparation}/>

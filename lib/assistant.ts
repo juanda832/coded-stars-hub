@@ -102,6 +102,10 @@ export function answerHubQuestion(data:HubData,message:string,previous:Assistant
   if(translated.kind==='publication')return {...translated,title:copy(translated.title),body:copy(translated.body)}
   return translated
  }),suggestions:suggestions.map(copy),sources:answer.sources.map(copy),checks:answer.checks.map(copy)})
+ const opportunityHelp=/^(?:oportunidades|(?:ver|buscar|encontrar|donde (?:veo|encuentro)) (?:las )?oportunidades|opportunities|(?:show|find|view) (?:me )?(?:the )?opportunities)$/.test(rawQuestion)
+ if(opportunityHelp)return finish(uiText("En Oportunidades puedes consultar las convocatorias publicadas y abrir las JDP disponibles. Cada ficha indica su fuente, requisitos y cómo participar."),[nav(uiText('Oportunidades'),'Oportunidades')])
+ const journeyHelp=/^(?:mi trayectoria|mi portafolio|(?:ver|abrir) mi (?:trayectoria|portafolio)|my journey|my portfolio|open my portfolio)$/.test(rawQuestion)
+ if(star&&journeyHelp)return finish(uiText("En Mi trayectoria puedes documentar aprendizajes y ver tus contribuciones registradas. Tú decides qué entradas compartes con coordinación para revisión."),[nav(uiText('Mi trayectoria'),'Mi trayectoria')])
  const meeting=data.meetings.find(m=>m.id===state.meetingId)
  const own=(m:Meeting)=>data.registrations.find(r=>r.meetingId===m.id&&r.userId===data.user.id)
  const localDate=(offset:number)=>{const date=new Date(dayKey(new Date(now),zone)+'T12:00:00Z');date.setUTCDate(date.getUTCDate()+offset);return date.toISOString().slice(0,10)}

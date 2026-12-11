@@ -1,0 +1,13 @@
+.community-page{max-width:990px}
+.community-panel{border:1px solid #e0d7eb;border-radius:16px;background:#fff;padding:clamp(16px,4vw,26px);margin-block:18px;color:#30213f}
+.community-panel h2{font:700 1.15rem/1.35 'Plus Jakarta Sans',sans-serif;margin:0 0 .75rem}
+.community-panel p{line-height:1.6}
+.community-list{list-style:none;padding:0;margin:0}
+.community-list>li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #e8e0ef;padding-block:12px;overflow-wrap:anywhere}
+.community-list small{display:block;margin-top:4px;color:#584669}
+.community-list summary{cursor:pointer;padding-block:.4rem;min-height:32px}
+.community-actions{display:flex;flex-wrap:wrap;gap:8px}
+.community-demo-mark{display:flex;align-items:center;gap:8px;color:#694228;font-size:.85rem;font-weight:750;letter-spacing:.02em}
+.community-qr{display:block;max-width:100%;height:auto;margin:12px auto}
+.community-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin-block:10px 20px}
+.community-shortcuts button{min-height:44px}

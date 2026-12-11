@@ -1,0 +1,63 @@
+.community-opportunities { max-width:1080px; margin:0 auto; color:var(--ink); }
+.community-opportunity-hero { display:grid; grid-template-columns:1.2fr .8fr; background:#f4edf9; border:1px solid #eadcf3; border-radius:20px; overflow:hidden; }
+.community-opportunity-hero > div:first-child { padding:clamp(24px,5vw,54px); }
+.community-opportunity-hero h1 { font-size:clamp(1.75rem,4vw,2.7rem); line-height:1.12; margin:0 0 .6rem; }
+.community-opportunity-hero p { max-width:44ch; line-height:1.6; margin:.55rem 0 0; color:#493b59; }
+.community-opportunity-hero .primary { margin-top:1.15rem; }
+.community-opportunity-hero-image { position:relative; min-height:175px; }
+.community-opportunity-hero-image img { object-fit:cover; object-position:center 42%; }
+.community-opportunity-credit { position:absolute; bottom:9px; right:9px; min-height:44px; display:flex; align-items:center; padding:0 .7rem; border-radius:.45rem; color:#fff; background:#21152ae8; font-size:.78rem; }
+.community-opportunity-filters { margin:1.4rem 0; display:flex; flex-wrap:wrap; gap:.8rem; }
+.community-opportunity-filters label { display:grid; gap:.28rem; font-weight:650; font-size:.85rem; min-width:0; }
+.community-opportunity-filters select, .opportunity-dialog :is(input:not([type=checkbox]),select,textarea) { min-height:44px; width:100%; min-width:0; border-radius:8px; background:#fff; color:var(--ink); border:1px solid #bdb0ca; padding:.5rem .7rem; }
+.community-opportunity-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr)); gap:14px; }
+.community-opportunity-card, .community-opportunity-empty { padding:clamp(16px,3vw,25px); border:1px solid #e4dced; border-radius:15px; background:#fff; overflow-wrap:anywhere; }
+.community-opportunity-card h3,.community-jdp h3 { margin:.65rem 0 .35rem; font-size:1.12rem; line-height:1.35; }
+.community-opportunity-card p { line-height:1.58; margin:.55rem 0; white-space:pre-wrap; }
+.community-opportunity-card dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr)); gap:.6rem; margin:.8rem 0; }
+.community-opportunity-card dt { font-weight:700; font-size:.8rem; }
+.community-opportunity-card dd { margin:.1rem 0 0; color:#584767; font-size:.88rem; }
+.community-opportunity-tags,.community-opportunity-actions,.opportunity-dialog-actions { display:flex; flex-wrap:wrap; gap:.4rem .55rem; align-items:center; }
+.community-opportunity-tags span { display:inline-flex; align-items:center; gap:.25rem; border-radius:.45rem; background:#f4eef9; color:#4e3263; padding:.3rem .48rem; font-weight:680; font-size:.74rem; }
+.community-opportunity-tags .community-opportunity-open { background:#e2f4ec; color:#215f45; }
+.community-opportunity-actions { margin-top:1rem; }
+.community-opportunity-actions :is(button,a),.community-jdp button { min-height:44px; }
+.community-opportunity-actions .text-link { padding:.3rem; }
+.community-opportunity-empty { display:flex; align-items:flex-start; gap:1rem; }
+.community-opportunity-empty svg { color:#7547a1; flex:none; }
+.community-opportunity-empty h2,.community-opportunity-empty p { margin:0 0 .25rem; }
+.community-opportunity-empty h2 { font-size:1rem; }
+.community-opportunity-feedback { border-left:3px solid #7650a2; padding:.55rem .8rem; background:#f4edf9; border-radius:.4rem; }
+.community-jdp { border-top:1px solid #e4dced; margin-top:1.8rem; padding-top:1.3rem; }
+.community-jdp h2 { margin:0 0 .25rem; }
+.community-jdp p { margin:0 0 .45rem; color:#584767; }
+.community-jdp ul { display:grid; gap:.6rem; padding:0; margin:.9rem 0 0; list-style:none; }
+.community-jdp li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; padding:.7rem .85rem; gap:.65rem; background:#fff; border:1px solid #e4dced; border-radius:.7rem; }
+.community-jdp li div { overflow-wrap:anywhere; }
+.community-jdp li h3,.community-jdp li p { margin:.1rem 0; }
+.community-jdp-icon { width:38px; height:38px; display:grid; place-items:center; background:#f2e9f9; color:#63368d; border-radius:.5rem; }
+.opportunity-dialog { width:min(700px,calc(100% - 1.1rem)); max-width:700px; }
+.opportunity-dialog form { display:grid; gap:.9rem; }
+.opportunity-editor-fields { padding:0; margin:0; border:0; min-width:0; display:grid; gap:.65rem; }
+.opportunity-editor-fields legend { font-weight:700; padding:0 0 .45rem; }
+.opportunity-editor-fields label { display:grid; gap:.28rem; font-weight:620; font-size:.9rem; min-width:0; }
+.opportunity-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+.opportunity-editor-fields .opportunity-check { display:flex; align-items:center; gap:.5rem; min-height:44px; }
+.opportunity-check input { flex:none; width:1.15rem; height:1.15rem; }
+.opportunity-details { padding:0 .7rem .5rem; border:1px solid #e4dced; border-radius:.55rem; }
+.opportunity-details summary { min-height:44px; padding:.55rem 0; cursor:pointer; }
+.opportunity-dialog-actions { justify-content:flex-end; padding-top:.25rem; }
+.opportunity-dialog-actions button { min-height:44px; }
+@media(max-width:620px) {
+  .community-opportunity-hero { grid-template-columns:1fr; }
+  .community-opportunity-hero-image { min-height:134px; }
+  .community-jdp li { grid-template-columns:auto minmax(0,1fr); }
+  .community-jdp li button { grid-column:2; justify-self:start; }
+  .opportunity-form-grid { grid-template-columns:1fr; }
+}
+@media(max-width:460px) {
+  .community-opportunity-filters { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); }
+  .community-opportunity-filters label:only-child { grid-column:1/-1; }
+  .community-opportunity-hero > div:first-child { padding:21px 20px; }
+  .community-opportunity-hero-image { min-height:116px; }
+}

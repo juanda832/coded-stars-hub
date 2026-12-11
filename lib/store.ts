@@ -16,6 +16,9 @@ import { WorkflowError } from './workflow-error';
 import { isVideoPublication, normalizePublicationVideo, orderVideos, videoForAudience } from './audiovisual';
 import { videoThumbnail } from './program-photos';
 import { editorialVideos } from './editorial-videos';
+import { pushCategoryForNotice, pushRoleForNotice, relevantJdp } from './push-policy';
+import { pushConfiguration } from './push-config';
+import { queuePushEvent } from './push-store';
 export { WorkflowError } from './workflow-error';
 export async function withStore<T>(fn: () => Promise<T>,scope?:string): Promise<T> {
     return withDatabase(async () => {
@@ -109,9 +112,22 @@ export async function saveRecord(collection: string, id: string, value: unknown)
 export async function registrations(): Promise<Registration[]> { return await query('SELECT id,meeting_id AS "meetingId",user_id AS "userId",status,requested_at AS "requestedAt",updated_at AS "updatedAt" FROM applications ORDER BY requested_at,id') as unknown as Registration[]; }
 export async function snapshot() { return { meetings: await records<Meeting>('meetings'), registrations: await registrations(), feedback: await records<Feedback>('feedback'), questions: await records<MeetingQuestion>('questions'), participation: await records<ParticipationAnswer>('participation'), reports: await records<MeetingReport>('reports'), reportReviews: await records<ReportReview>('report_reviews') }; }
 export async function notifyAdmins(meetingId: string, title: string, body: string) { for (const user of (await directoryUsers()).filter(u => u.role === 'admin'))
-    await notify(user.id, meetingId, title, body); }
-export async function notify(userId: string, meetingId: string, title: string, body: string) { if (!userId)
-    return; await execute('INSERT INTO notifications(id,user_id,meeting_id,title,body,created_at,read_at) VALUES(?,?,?,?,?,?,NULL)', randomUUID(), userId, meetingId, title, body, new Date().toISOString()); }
+    await notify(user.id, meetingId, title, body, 'admin'); }
+export async function notify(userId: string, meetingId: string, title: string, body: string, pushRole?: User['role']) {
+    if (!userId) return;
+    const id = randomUUID(), now = Date.now();
+    await execute('INSERT INTO notifications(id,user_id,meeting_id,title,body,created_at,read_at) VALUES(?,?,?,?,?,?,NULL)', id, userId, meetingId, title, body, new Date(now).toISOString());
+    const category = pushCategoryForNotice(title);
+    const eventId = ['Tienes una nueva JDP','Coordinación publicó tu JDP'].includes(title) ? 'host-published:'+meetingId : id;
+    if (category) await queuePushEvent({id:userId,role:pushRole ?? pushRoleForNotice(title)}, category, eventId, now);
+}
+export async function queueRelevantJdp(meeting: Meeting) {
+    if (!pushConfiguration() || currentDatabaseScope()?.startsWith('coded_hub_review_') ||
+        meeting.status !== 'scheduled' || Date.parse(meeting.startsAt) <= Date.now() || !meeting.program) return;
+    for (const profile of await starProfiles()) {
+        if (relevantJdp(profile,meeting)) await queuePushEvent({id:profile.userId,role:'star'},'meetings','jdp:'+meeting.id);
+    }
+}
 export async function notifications(userId: string): Promise<HubNotification[]> { return await query('SELECT id,user_id AS "userId",meeting_id AS "meetingId",title,body,created_at AS "createdAt",read_at AS "readAt" FROM notifications WHERE user_id=? ORDER BY created_at DESC,rowid DESC', userId) as unknown as HubNotification[]; }
 export async function markRead(userId: string, id: string) { return (await execute('UPDATE notifications SET read_at=? WHERE id=? AND user_id=?', new Date().toISOString(), id, userId)).changes > 0; }
 export async function markAllRead(userId: string) { return (await execute('UPDATE notifications SET read_at=? WHERE user_id=? AND read_at IS NULL', new Date().toISOString(), userId)).changes; }
@@ -159,14 +175,14 @@ export async function withdrawParticipation(meetingId: string, userId: string) {
             throw new WorkflowError('No hay una solicitud activa para retirar.', 404);
         const time = new Date().toISOString();
         await execute("UPDATE applications SET status='withdrawn',updated_at=? WHERE id=?", time, own.id);
-        await notify(userId, meetingId, own.status === 'confirmed' ? 'Participación cancelada' : 'Solicitud retirada', `Retiraste tu participación en ${m.title}.`);
+        await notify(userId, meetingId, own.status === 'confirmed' ? 'Participación cancelada' : 'Solicitud retirada', `Retiraste tu participación en ${m.title}.`, 'star');
         if (own.status === 'confirmed') {
             const waiting = (await registrations()).filter(r => r.meetingId === meetingId && r.status === 'not_selected');
             await execute("UPDATE applications SET status='pending',updated_at=? WHERE meeting_id=? AND status='not_selected'", time, meetingId);
             for (const r of waiting)
                 await notify(r.userId, meetingId, 'Tu solicitud vuelve a revisión', `Se liberó el lugar de ${m.title}. Coordinación puede volver a revisar tu solicitud; todavía no estás confirmado.`);
             await notifyAdmins(meetingId, 'Hace falta reasignar un Star', `La persona confirmada para ${m.title} canceló. Revisa las solicitudes y elige manualmente un reemplazo.`);
-            await notify(m.hostId, meetingId, 'Participación cancelada', `El Star de ${m.title} canceló. Coordinación debe asignar un reemplazo.`);
+            await notify(m.hostId, meetingId, 'Participación cancelada', `El Star de ${m.title} canceló. Coordinación debe asignar un reemplazo.`, 'host');
         }
     });
 }
@@ -223,7 +239,7 @@ async function managedMeeting(meetingId: string, user: User) {
 async function notifyApplicants(meeting: Meeting, title: string, body: string) {
     const recipients = new Set((await registrations()).filter(r => r.meetingId === meeting.id && r.status !== 'withdrawn').map(r => r.userId));
     for (const id of recipients)
-        await notify(id, meeting.id, title, body);
+        await notify(id, meeting.id, title, body, 'star');
 }
 export async function changeMeeting(user: User, body: Record<string, unknown>) {
     return transaction(async () => {
@@ -255,8 +271,10 @@ export async function changeMeeting(user: User, body: Record<string, unknown>) {
                     await notify(previous.hostId, meeting.id, 'Cambio de anfitrión', `${meeting.title}: coordinación asignó esta reunión a otro anfitrión.`);
             }
         }
-        else
+        else {
             await notify(meeting.hostId, meeting.id, 'Tienes una nueva JDP', `${meeting.title}: revisa la agenda y prepara las indicaciones para el Star.`);
+            await queueRelevantJdp(meeting);
+        }
         return meeting;
     });
 }
@@ -271,7 +289,7 @@ export async function changeMeetingStatus(meetingId: string, user: User, status:
         const label = status === 'cancelled' ? 'Reunión cancelada' : status === 'completed' ? 'La reunión finalizó' : status === 'live' ? 'La reunión está en vivo' : 'Reunión programada';
         await notifyApplicants(meeting, label, `${meeting.title}: consulta el estado y los próximos pasos en el Hub.`);
         if (user.id !== meeting.hostId)
-            await notify(meeting.hostId, meetingId, label, `${meeting.title}: coordinación actualizó el estado.`);
+            await notify(meeting.hostId, meetingId, label, `${meeting.title}: coordinación actualizó el estado.`, 'host');
     });
 }
 export async function askMeetingQuestion(meetingId: string, user: User, text: unknown) {

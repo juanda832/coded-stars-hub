@@ -13,6 +13,7 @@ export default function AccountRoleSwitch({user,disabled}:{user:User;disabled:bo
   try{
    const response=await fetch('/api/account-role',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:next})})
    const result=await response.json();if(!response.ok)throw new Error(result.error||uiText("No pudimos cambiar de perfil."))
+   await import('@/lib/push-client').then(module=>module.detachPushDevice()).catch(()=>{})
    window.location.assign('/?perfil='+next+'#/inicio')
   }catch(error){setError(error instanceof Error?systemMessage(error.message):uiText("No pudimos cambiar de perfil. Intenta de nuevo."));setChanging(false)}
  }

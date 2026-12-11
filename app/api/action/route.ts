@@ -1,7 +1,7 @@
 import {linkPresentationMeeting, sendPresentationHandoff} from '@/lib/presentation-case'
 import { sendMeetingHandoff, publishMeetingHandoff } from '@/lib/meeting-handoffs'
 import { withHubStore } from '@/lib/review-session'
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import { currentUser } from '@/lib/auth';
 import { snapshot, saveRecord, requestParticipation, withdrawParticipation, selectParticipant, saveCriteria, markRead, WorkflowError, submitReport, reviewReport, changeMeeting, changeMeetingStatus, askMeetingQuestion, replyMeetingQuestion, updateHostMessage, markAllRead, updateOwnProfile, savePublication } from '@/lib/store';
 import { directoryUsers, assertAccountAccess } from '@/lib/user-directory';
@@ -10,6 +10,8 @@ import { saveBetaContribution, reviewBetaContribution } from '@/lib/beta-review'
 import {hasAssignedRole} from '@/lib/account-roles';
 import {checkMutationRequest} from '@/lib/mutation-request'
 import {assertMeetingVersion} from '@/lib/meeting-version';
+import { pushConfiguration } from '@/lib/push-config'
+import { dispatchPush } from '@/lib/push-dispatch'
 export const runtime = 'nodejs';
 export async function POST(req: NextRequest) {
     let user;
@@ -30,7 +32,7 @@ export async function POST(req: NextRequest) {
     }
     const fail = (message: string, status = 400) => { throw new WorkflowError(message, status); };
     try {
-        return await withHubStore(user,async () => {
+        const result = await withHubStore(user,async () => {
             await assertAccountAccess(user);
             if (body.action === 'publication_video_save') {
                 await savePublication(user, body);
@@ -152,6 +154,10 @@ export async function POST(req: NextRequest) {
             }
             return NextResponse.json({ ok: true });
         });
+        if (!user.reviewer && pushConfiguration()) after(async () => {
+            try { await dispatchPush(); } catch { console.error('Hub push dispatch unavailable'); }
+        });
+        return result;
     }
     catch (error) {
         if (error instanceof WorkflowError)
