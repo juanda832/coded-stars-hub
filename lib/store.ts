@@ -13,6 +13,9 @@ import type { User } from './types';
 import { meetingDraft, secureMeetingLink } from './meeting-draft';
 export { users } from './user-directory';
 import { WorkflowError } from './workflow-error';
+import { isVideoPublication, normalizePublicationVideo, orderVideos, videoForAudience } from './audiovisual';
+import { videoThumbnail } from './program-photos';
+import { editorialVideos } from './editorial-videos';
 export { WorkflowError } from './workflow-error';
 export async function withStore<T>(fn: () => Promise<T>,scope?:string): Promise<T> {
     return withDatabase(async () => {
@@ -62,13 +65,24 @@ export async function updateOwnProfile(user: User, body: Record<string, unknown>
         await saveRecord('star_profiles', user.id, { userId: user.id, languages, programs, availability, experience });
     });
 }
-export async function visiblePublications(user: User): Promise<Publication[]> { return (await records<Publication>('publications')).filter(p => user.role === 'admin' || p.status === 'published' && (p.audience === 'all' || p.audience === user.role)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)); }
+export async function visiblePublications(user: User) {
+    const recordsById = new Map(editorialVideos.map(post => [post.id, post as Publication]));
+    for (const post of await records<Publication>('publications')) recordsById.set(post.id, post);
+    const visible = [...recordsById.values()].filter(p => user.role === 'admin' ||
+        p.status === 'published' && (p.audience === 'all' || p.audience === user.role));
+    return {
+        publications: visible.filter(post => !isVideoPublication(post)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
+        videoPublications: visible.filter(isVideoPublication).sort(orderVideos).map(post => videoForAudience(post, user.role === 'admin')),
+    };
+}
 export async function savePublication(user: User, body: Record<string, unknown>) {
     return transaction(async () => {
         if (user.role !== 'admin')
             throw new WorkflowError('Solo administración puede publicar contenido.', 403);
-        const previous = body.publicationId ? (await records<Publication>('publications')).find(p => p.id === body.publicationId) : undefined;
-        if (body.publicationId && !previous)
+        const savingVideo = body.action === 'publication_video_save';
+        const previous = body.publicationId ? (await records<Publication>('publications')).find(p => p.id === body.publicationId) ??
+            editorialVideos.find(p => p.id === body.publicationId) : undefined;
+        if (body.publicationId && (!previous || Boolean(previous.video) !== savingVideo))
             throw new WorkflowError('Publicación no encontrada.', 404);
         if (previous && body.version !== previous.version)
             throw new WorkflowError('Otra persona actualizó esta publicación. Cierra el editor y vuelve a abrirla para ver sus cambios.', 409);
@@ -77,12 +91,14 @@ export async function savePublication(user: User, body: Record<string, unknown>)
             throw new WorkflowError('El título debe tener entre 4 y 100 caracteres.');
         if (content.length < 10 || content.length > 1500)
             throw new WorkflowError('Escribe entre 10 y 1500 caracteres para la publicación.');
-        if (!['all', 'star', 'host'].includes(String(body.audience)) || !['draft', 'published', 'archived'].includes(String(body.status)))
+        if (typeof body.audience !== 'string' || !['all', 'star', 'host'].includes(body.audience) ||
+            typeof body.status !== 'string' || !['draft', 'published', 'archived'].includes(body.status))
             throw new WorkflowError('Revisa el público y el estado de la publicación.');
+        const video = savingVideo ? normalizePublicationVideo(body, body.status === 'published', id => Boolean(videoThumbnail(id))) : undefined;
         const time = new Date().toISOString();
-        const post: Publication = { id: previous?.id || randomUUID(), title, body: content, audience: body.audience as Publication['audience'], status: body.status as Publication['status'], authorId: previous?.authorId || user.id, authorName: previous?.authorName || user.name, updatedByName: user.name, createdAt: previous?.createdAt || time, updatedAt: time, version: (previous?.version || 0) + 1 };
+        const post: Publication = { id: previous?.id || randomUUID(), title, body: content, audience: body.audience as Publication['audience'], status: body.status as Publication['status'], authorId: previous?.authorId || user.id, authorName: previous?.authorName || user.name, updatedByName: user.name, createdAt: previous?.createdAt || time, updatedAt: time, version: (previous?.version || 0) + 1, ...(video ? { video } : {}) };
         await saveRecord('publications', post.id, post);
-        if (post.status === 'published' && (!previous || previous.status !== 'published' || previous.title !== post.title || previous.body !== post.body || previous.audience !== post.audience)) {
+        if (!video && post.status === 'published' && (!previous || previous.status !== 'published' || previous.title !== post.title || previous.body !== post.body || previous.audience !== post.audience)) {
             for (const recipient of (await directoryUsers()).filter(u => u.id !== user.id && (u.role === 'admin' || post.audience === 'all' || post.audience === u.role)))
                 await notify(recipient.id, 'post:' + post.id, 'Nueva publicación para ti', 'El equipo compartió una novedad. Puedes leerla en Publicaciones.');
         }

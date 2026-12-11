@@ -32,6 +32,10 @@ export async function POST(req: NextRequest) {
     try {
         return await withHubStore(user,async () => {
             await assertAccountAccess(user);
+            if (body.action === 'publication_video_save') {
+                await savePublication(user, body);
+                return NextResponse.json({ ok: true });
+            }
             const store = await snapshot(), meeting = store.meetings.find(m => m.id === body.meetingId);
             const admin = () => { if (user.role !== 'admin')
                 fail('Solo administración puede tomar esta decisión', 403); };

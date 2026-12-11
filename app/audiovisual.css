@@ -1,0 +1,56 @@
+.destination-videos { margin:1.15rem 0 1.75rem; }
+.destination-videos > h3 { margin:0 0 .85rem; font-size:1rem; }
+.destination-video-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:1rem; }
+.destination-video-card { text-align:start; display:grid; grid-template-rows:auto 1fr; padding:0; min-width:0; overflow:hidden; border:1px solid var(--line,#ded5e9); border-radius:1rem; color:inherit; background:var(--card,#fff); }
+.destination-video-image { display:block; position:relative; aspect-ratio:16/8; isolation:isolate; background:linear-gradient(120deg,#24244b,#52366d 55%,#6a498f); }
+.destination-video-image::after { content:""; position:absolute; inset:48% 0 0; background:linear-gradient(transparent,#14203875); pointer-events:none; }
+.destination-video-image img { object-fit:cover; }
+.video-play-icon,.video-duration { z-index:1; position:absolute; display:grid; place-items:center; background:#15162ce8; color:#fff; left:.65rem; bottom:.65rem; min-width:2.55rem; min-height:2.55rem; border:1px solid #ffffff8a; border-radius:50%; }
+.video-duration { left:auto; right:.65rem; font-size:.79rem; padding:.15rem .45rem; min-width:0; min-height:1.6rem; border-radius:.4rem; font-variant-numeric:tabular-nums; }
+.destination-video-copy { display:grid; gap:.35rem; align-content:start; padding:.9rem 1rem 1rem; overflow-wrap:anywhere; }
+.destination-video-copy strong { font:700 1rem/1.4 'Plus Jakarta Sans',sans-serif; }
+.destination-video-copy > span { font-size:.8rem; }
+.video-card-kicker { display:flex; gap:.4rem; align-items:center; font-weight:700; }
+.video-player { position:relative; aspect-ratio:16/9; width:100%; overflow:hidden; border-radius:.75rem; background:#161426; }
+.video-player > * { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.experience-video-dialog { width:min(760px,calc(100% - 1.5rem)); }
+.experience-video-dialog h2, .experience-video-dialog p, .video-management-list strong { overflow-wrap:anywhere; }
+.experience-video-dialog p { margin:.75rem 0; }
+.video-source { font-size:.85rem; }
+.video-source-link { display:inline-flex; align-items:center; gap:.5rem; max-width:100%; margin-top:.7rem; min-height:44px; }
+.video-consent { padding:1rem; border:1px solid var(--line,#ded5e9); border-radius:.75rem; margin:.8rem 0; }
+.video-publications { margin-top:2rem; }
+.video-publications-header { gap:.6rem; flex-wrap:wrap; }
+.video-list-controls { display:flex; gap:.75rem; flex-wrap:wrap; margin:1rem 0; }
+.video-editor fieldset { border:0; padding:0; display:grid; gap:.8rem; min-width:0; }
+.video-list-controls label,.video-editor label { display:grid; gap:.35rem; font-weight:650; font-size:.87rem; min-width:0; }
+.video-publications select,.video-editor :is(input:not([type=checkbox]),select,textarea) { min-height:44px; padding:.55rem .65rem; background:var(--card,#fff); color:inherit; border:1px solid var(--line,#9583a3); border-radius:.5rem; width:100%; }
+.video-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+.video-editor { width:min(690px,calc(100% - 1.25rem)); }
+.video-editor .video-check { display:flex; align-items:center; gap:.6rem; min-height:44px; cursor:pointer; }
+.video-check input { flex:none; width:1.15rem; height:1.15rem; }
+.video-translation summary,.tutorial-transcript summary { display:list-item; cursor:pointer; padding:.65rem 0; min-height:44px; font-size:.9rem; }
+.video-translation label+label { margin-top:.6rem; }
+.video-management-list { list-style:none; padding:0; display:grid; gap:.55rem; }
+.video-management-list li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.7rem; border:1px solid var(--line,#ded5e9); border-radius:.8rem; padding:.7rem .85rem; }
+.video-management-list small { display:block; margin-top:.24rem; overflow-wrap:anywhere; }
+.video-row-actions { display:flex; flex-wrap:wrap; gap:.4rem; }
+.video-row-actions button,.context-tutorial .text-link { min-height:44px; }
+.context-tutorial { margin:.4rem 0 .8rem; }
+.tutorial-transcript ol { list-style:decimal; padding-inline-start:1.25rem; line-height:1.55; }
+.tutorial-transcript li+li { margin-top:.45rem; }
+@media (max-width:545px) {
+ .video-form-grid { grid-template-columns:1fr; }
+ .video-management-list li { grid-template-columns:auto minmax(0,1fr); }
+ .video-row-actions { grid-column:2; }
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+ .destination-video-card { transition:box-shadow .18s,border-color .18s; }
+ .destination-video-card:hover { border-color:#9a7dbe; box-shadow:0 5px 18px #44305524; }
+}
+.video-publications-header h1 { margin:0; font:750 clamp(1.55rem,3vw,2.15rem)/1.2 'Plus Jakarta Sans',sans-serif; }
+.video-source-link.primary:focus-visible,.video-publications button:focus-visible,.destination-video-card:focus-visible { outline-offset:3px; }
+.experience-video-dialog { max-width:760px; }
+.video-editor { max-width:690px; }
+.tutorial-captions { display:flex; align-items:center; gap:.6rem; margin:.75rem 0; font-size:.88rem; }
+.tutorial-captions select { min-height:44px; padding:.45rem .6rem; border:1px solid #8a7b99; border-radius:.5rem; background:transparent; color:inherit; max-width:100%; }

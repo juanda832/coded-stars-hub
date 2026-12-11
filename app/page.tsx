@@ -1,4 +1,5 @@
 'use client'
+import './audiovisual.css'
 import LanguagePicker from './components/LanguagePicker'
 import { systemMessage, uiPhrase, uiText } from '@/lib/ui-language'
 import dynamic from 'next/dynamic'
@@ -37,6 +38,7 @@ import StaffMeetingCard from './components/StaffMeetingCard'
 import AccountSpace from './components/AccountSpace'
 import BetaReview,{ReviewBanner} from './components/BetaReview'
 import Publications from './components/Publications'
+import HubTutorial from './components/HubTutorial'
 import type { AssistantAction, AssistantDraft } from '@/lib/assistant-types'
 
 function SectionLoading() {
@@ -134,18 +136,18 @@ function HubHome({signOut}:{signOut?:()=>Promise<unknown>}) {
  <AccountRoleSwitch key={data.user.id+data.user.role} user={data.user} disabled={busy}/>
  <ConnectionNotice issue={issue} refreshing={refreshing} onRetry={()=>void refresh()}/>
  {section==='Inicio'&&(star?<StarHome onQuestion={askAboutMeeting} onNavigate={navigate} data={data} zone={zone} busy={busy} onExplore={()=>navigate('Reuniones')} onDetails={openMeeting} onRegister={register} onMessages={tab=>navigate('Mensajes',tab)} onFeedback={()=>navigate('Mi experiencia')} onPrepareMeeting={prepareMeeting} onPreparation={program=>{setPreparationProgram(program);setPreparationMeetingId(undefined);navigate('Preparación')}} onApplications={tab=>navigate('Mis solicitudes',tab)} action={action}/>:<StaffHome onStartHandoff={()=>{navigate('Reuniones');setStartHandoff(true)}} onReview={reviewMeeting} data={data} zone={zone} onNavigate={navigate} onMeeting={openMeeting} onCreate={()=>setEditor('new')}/>)}
- {section==='Asistente'&&<HubAssistant key={data.user.id} data={data} zone={zone} onAction={handleAssistantAction}/>}
+ {section==='Asistente'&&<><HubTutorial id="overview"/><HubAssistant key={data.user.id} data={data} zone={zone} onAction={handleAssistantAction}/></>}
  {section==='Publicaciones'&&<Publications initialDraft={assistantDraft?.kind==='publication'?assistantDraft:undefined} onDraftDone={()=>setAssistantDraft(null)} data={data} busy={busy} error={error} action={action} onClearError={()=>setError('')}/>}
  {section==='Revisión beta'&&<BetaReview data={data} busy={busy} error={error} action={action}/>}
  {section==='Cuentas'&&admin&&!data.user.reviewer&&<AccountManager data={data} busy={busy} error={error} action={action} onClearError={()=>setError('')}/>}
  {section==='Mi cuenta'&&<AccountSpace key={data.user.id} data={data} busy={busy} error={error} action={action} onNavigate={navigate}/>}
- {section==='Reuniones'&&<>{!star&&<MeetingHandoffs initiallyEditing={startHandoff} data={data} busy={busy} error={error} action={action}/>}<MeetingExplorer onImport={()=>setImporting(true)} onCalendar={()=>navigate('Mi cuenta')} key={data.user.id} data={data} zone={zone} renderMeeting={renderMeeting} onCreate={()=>{setError('');setEditor('new')}}/></>}
+ {section==='Reuniones'&&<>{!star&&!admin&&<HubTutorial id="host"/>}{!star&&<MeetingHandoffs initiallyEditing={startHandoff} data={data} busy={busy} error={error} action={action}/>}<MeetingExplorer onImport={()=>setImporting(true)} onCalendar={()=>navigate('Mi cuenta')} key={data.user.id} data={data} zone={zone} renderMeeting={renderMeeting} onCreate={()=>{setError('');setEditor('new')}}/></>}
  {section==='Mensajes'&&<Messages onClearError={()=>setError('')} initialMeetingId={messagesMeetingId} zone={zone} initialQuestion={assistantDraft?.kind==='question'?assistantDraft:undefined} onQuestionSent={meetingId=>{setMessagesMeetingId(meetingId);setAssistantDraft(null)}} key={data.user.id+(assistantDraft?.kind==='question'?assistantDraft.key:'')} initialTab={messagesTab} onViewChange={view=>navigate('Mensajes',view)} data={data} busy={busy} action={action} onDetails={openMeeting} onExplore={()=>navigate('Reuniones')} onPublications={()=>navigate('Publicaciones')}/>}
  {section==='Mis solicitudes'&&star&&<MyApplications key={applicationsTab} initialTab={applicationsTab} onViewChange={view=>navigate('Mis solicitudes',view)} data={data} zone={zone} onDetails={openMeeting} onPreparation={prepareMeeting} onQuestion={askAboutMeeting} onReport={reportMeeting} onExplore={()=>navigate('Reuniones')}/>}
- {section==='Preparación'&&star&&<PreparationGuide key={data.user.id} data={data} zone={zone} initialProgram={preparationProgram} initialMeetingId={preparationMeetingId} onExplore={()=>navigate('Reuniones')} onMessages={()=>navigate('Mensajes','Preguntas')} onDetails={openMeeting} onQuestion={askAboutMeeting}/>}
+ {section==='Preparación'&&star&&<><HubTutorial id="star"/><PreparationGuide key={data.user.id} data={data} zone={zone} initialProgram={preparationProgram} initialMeetingId={preparationMeetingId} onExplore={()=>navigate('Reuniones')} onMessages={()=>navigate('Mensajes','Preguntas')} onDetails={openMeeting} onQuestion={askAboutMeeting}/></>}
  {section==='Mi experiencia'&&star&&<ReportInbox data={data} zone={zone} onReport={reportMeeting}/>}
  {section==='Participante'&&role==='host'&&<><div className="page-heading"><div><h1>{uiText("Participantes")}</h1><p>{uiText("Stars confirmados para tus reuniones.")}</p></div></div><AssignedStars data={data} zone={zone} onMeeting={openMeeting}/></>}
- {section==='Solicitudes'&&admin&&<><div className="page-heading"><div><h1>{uiText("Solicitudes")}</h1><p>{uiText("Elige un participante por reunión.")}</p></div></div><ApplicationManager key={reviewMeetingId} initialMeetingId={reviewMeetingId} data={data} zone={zone} busy={busy} error={error} action={action}/></>}
+ {section==='Solicitudes'&&admin&&<><div className="page-heading"><div><h1>{uiText("Solicitudes")}</h1><p>{uiText("Elige un participante por reunión.")}</p></div></div><HubTutorial id="coordination"/><ApplicationManager key={reviewMeetingId} initialMeetingId={reviewMeetingId} data={data} zone={zone} busy={busy} error={error} action={action}/></>}
  {section==='Resultados'&&role==='host'&&<ReportInbox data={data} zone={zone} onReport={reportMeeting}/>}
  {section==='Seguimiento'&&admin&&<CoordinationResults key={resultsMeetingId} meetingId={resultsMeetingId} data={data} zone={zone} busy={busy} error={error} action={action}/>}
  {section==='Estadísticas'&&admin&&<HubInsights data={data} onFollowUp={()=>navigate('Seguimiento')}/>}

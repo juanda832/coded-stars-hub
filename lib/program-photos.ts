@@ -19,6 +19,9 @@ export const photoCollections:Record<string,readonly ProgramPhoto[]> = {
   London:ordered(additions.filter(photo=>photo.program==='London'),['europe-westminster-bridge-v1','europe-oxford-v1','europe-flight-gallery-v1','europe-arsenal-exterior-v1','europe-westminster-v1','europe-science-museum-v1','europe-arsenal-v1']),
   Tokyo:ordered(additions.filter(photo=>photo.program==='Tokyo'),['tokyo-sensoji-day-v1','tokyo-akihabara-v1','tokyo-disneysea-v1','tokyo-shibuya-night-v1','tokyo-disneysea-canals-v1','tokyo-asakusa-v1','tokyo-shibuya-v1']),
 }
+export function videoThumbnail(id: string): ProgramPhoto | undefined {
+ return Object.values(photoCollections).flat().find(photo=>photo.id===id)
+}
 export function photosFor(program:string):readonly ProgramPhoto[] {
   return Object.hasOwn(photoCollections,program)?photoCollections[program]:photoCollections.Orlando
 }
