@@ -29,13 +29,12 @@ export function createUiCopy(catalog?: UiCatalog) {
 let clientCopy: ReturnType<typeof createUiCopy> | undefined
 const spanish = createUiCopy()
 
+export function installUiCatalog(catalog: UiCatalog) {
+  clientCopy = createUiCopy(catalog)
+}
+
 function browserCopy() {
-  if (uiLanguage() === 'es') return spanish
-  if (clientCopy === undefined) {
-    const payload = document.getElementById('hub-english-copy')?.textContent
-    if (payload) clientCopy = createUiCopy(JSON.parse(payload) as UiCatalog)
-  }
-  return clientCopy ?? spanish
+  return uiLanguage() === 'en' && clientCopy ? clientCopy : spanish
 }
 
 export function uiText(source: string): string {

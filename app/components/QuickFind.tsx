@@ -8,7 +8,7 @@ import Dialog from './Dialog'
 
 type Destination={label:string;icon:typeof Search}
 const normalize=(value:string)=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es')
-const labels:Record<string,string>={Asistente:uiText("Ayuda"),Participante:uiText("Participantes confirmados")}
+const labels:Record<string,string>={get Asistente() { return uiText("Ayuda") },get Participante() { return uiText("Participantes confirmados") }}
 const hints:Record<string,string>={Reuniones:'Agenda, colegios y horarios',Solicitudes:'Revisar candidatos y confirmar',Cuentas:'Stars, anfitriones y accesos',Seguimiento:'Resultados de las JDP',Estadísticas:'Participaciones y resultados',Mensajes:'Preguntas, indicaciones y novedades',Publicaciones:'Noticias y contenido del equipo','Mis solicitudes':'Confirmaciones y solicitudes en revisión',Preparación:'Preparar mi historia','Mi cuenta':'Perfil y Google Calendar','Revisión beta':'Guía y aportes del equipo',Asistente:'Resolver una duda',Participante:'Stars asignados a mis reuniones',Resultados:'Registrar cómo fue la reunión','Mi experiencia':'Contar cómo fue mi JDP'}
 
 export default function QuickFind({destinations,meetings,zone,onNavigate,onMeeting}:{destinations:Destination[];meetings:Meeting[];zone:string;onNavigate:(section:string)=>void;onMeeting:(meeting:Meeting)=>void}){

@@ -30,7 +30,7 @@ export default function ProgramInvitation({opportunities,zone,onMeeting,onExplor
  if(firstMeeting&&!['Orlando','London','Tokyo'].includes(firstMeeting.program))return <section className="school-jdp-invitation"><div><span className="invitation-eyebrow">{uiText("PRÓXIMA JDP")}</span><h2>{firstMeeting.schoolName||firstMeeting.title}</h2>{firstMeeting.program&&<p>{firstMeeting.program}</p>}{firstMeeting.language&&<p>{uiText("Idioma requerido:") + " "}{languageText(firstMeeting.language)}</p>}<MeetingSchedule meeting={firstMeeting} zone={zone}/><button className="primary" onClick={()=>onMeeting(firstMeeting)}>{uiText("Ver JDP y solicitar participar") + " "}<ArrowRight size={17}/></button><small>{uiText("Coordinación revisa las solicitudes y confirma a un único participante.")}</small></div><ProgramArtwork program={firstMeeting.program}/></section>
  return <section className="program-invitation" aria-labelledby={id}>
   <div className="invitation-copy">
-   <span className="invitation-eyebrow">REUNIONES JDP</span>
+   <span className="invitation-eyebrow">{uiText("REUNIONES JDP")}</span>
    <h2 id={id}>{uiText("Comparte lo") + " "}<br/>{uiText("que viviste.")}</h2>
    <p>{uiText("Los lugares, los retos, tu grupo. Ayuda a otras familias a conocer el programa con tu experiencia.")}</p>
    <div className="invitation-next" aria-live="polite">
@@ -43,9 +43,9 @@ export default function ProgramInvitation({opportunities,zone,onMeeting,onExplor
   <div className="invitation-destination" id={id+'-destination'}>
    <Image key={photo.id} className="invitation-cover" src={photo.src} width={photo.width} height={photo.height} alt={uiText(photo.alt)} loading="eager" sizes="(max-width:700px) 100vw, (max-width:1200px) 50vw, 650px" style={{objectPosition:photo.focus||'50% 50%'}}/>
    <div className="invitation-photo-shade"/>
-   <span className="invitation-place"><MapPin size={13}/>{photo.place}</span>
+   <span className="invitation-place"><MapPin size={13}/>{uiText(photo.place)}</span>
    <button className="invitation-open-photos" onClick={()=>setPhotoId(photo.id)} aria-label={uiText("Ver fotos de") + " "+experience.label}><Images size={16}/>{photosFor(program).length}{" " + uiText("fotos")}</button>
-   <div className="invitation-photo-copy"><span>{experience.edition}</span><h3>{experience.label}</h3><p>{themes[program]}</p></div>
+   <div className="invitation-photo-copy"><span>{uiText(experience.edition)}</span><h3>{experience.label}</h3><p>{uiText(themes[program])}</p></div>
   </div>
   <div className="invitation-program-picker" role="group" aria-label={uiText("Elige el programa de tu experiencia")}>
    {programExperiences.map(item=>{const cover=coverFor(item.id);return <button key={item.id} aria-pressed={program===item.id} aria-controls={id+'-destination'} onClick={()=>{setProgram(item.id);setPhotoId(null)}}><Image src={cover.src} width={cover.width} height={cover.height} alt="" sizes="72px" style={cover.focus?{objectPosition:cover.focus}:undefined}/><span><b>{item.label}</b><small>{item.id==='Orlando'?uiText("Parques y espacio"):item.id==='London'?uiText("Ciencia y proyectos"):uiText("Tecnología y cultura")}</small></span><span className="invitation-choice-mark" aria-hidden="true">{program===item.id?<Check size={14}/>:<ArrowRight size={14}/>}</span></button>})}

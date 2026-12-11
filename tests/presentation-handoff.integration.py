@@ -110,6 +110,9 @@ for outcome in ('incident', 'success'):
     assert next(m for m in hub(admin)['meetings'] if m['id'] == meeting_id).get('joinUrl')
     review(admin, 'admin', finishCase=meeting_id)
     review(admin, 'admin', finishCase=meeting_id)
+    review(admin, 'star')
+    assert not next(m for m in hub(admin)['meetings'] if m['id'] == meeting_id).get('joinUrl')
+    review(admin, 'admin')
     results = [r for r in hub(admin)['reports'] if r['meetingId'] == meeting_id]
     assert len(results) == 2 and {r['role'] for r in results} == {'star', 'host'}
     assert all(r['families'] == 'yes' and r['starJoined'] == 'yes' for r in results)

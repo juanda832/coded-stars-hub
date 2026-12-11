@@ -39,6 +39,8 @@ export async function assertAccountAccess(user:User) {
  if(account.access!=='active'||account.provisioning!=='ready'||account.role!==user.role)throw new WorkflowError('Tu acceso está pausado. Consulta con coordinación.',401)
 }
 export async function recordAccountVisit(userId:string) {
+ // Fixed staff and demo identities do not have a managed-account record.
+ if (users.some(user => user.id === userId)) return
  return withDatabase(async()=>{
   const row=await queryOne('SELECT json FROM records WHERE collection=? AND id=?','accounts',userId)
   if(!row)return

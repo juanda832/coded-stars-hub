@@ -8,8 +8,8 @@ import { orlandoPhotos } from '@/lib/orlando'
 import Dialog from './Dialog'
 
 const filters = [
-  {id:'all', label:uiText("Todas")},
-  {id:'parks', label:uiText("Parques")},
+  {id:'all', get label() { return uiText("Todas") }},
+  {id:'parks', get label() { return uiText("Parques") }},
   {id:'space', label:'NASA'},
 ] as const
 

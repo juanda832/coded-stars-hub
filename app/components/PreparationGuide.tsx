@@ -14,10 +14,10 @@ import MeetingSchedule from './MeetingSchedule'
 import StoryStudio from './StoryStudio'
 
 const steps = [
-  { title:uiText("Elegí una historia real"),text:uiText("Tengo un recuerdo concreto y puedo contar qué viví y qué aprendí.") },
-  { title:uiText("Revisé el horario y el idioma"),text:uiText("Revisé la hora de inicio en mi zona y consulté al equipo si falta información.") },
-  { title:uiText("Sé cómo será mi turno"),text:uiText("Leí las indicaciones y consulté al anfitrión si todavía tengo una duda.") },
-  { title:uiText("Preparé mi conexión"),text:uiText("Probé cámara, micrófono e internet. Si estoy confirmado, revisaré el acceso antes de entrar.") },
+  { get title() { return uiText("Elegí una historia real") },get text() { return uiText("Tengo un recuerdo concreto y puedo contar qué viví y qué aprendí.") } },
+  { get title() { return uiText("Revisé el horario y el idioma") },get text() { return uiText("Revisé la hora de inicio en mi zona y consulté al equipo si falta información.") } },
+  { get title() { return uiText("Sé cómo será mi turno") },get text() { return uiText("Leí las indicaciones y consulté al anfitrión si todavía tengo una duda.") } },
+  { get title() { return uiText("Preparé mi conexión") },get text() { return uiText("Probé cámara, micrófono e internet. Si estoy confirmado, revisaré el acceso antes de entrar.") } },
 ]
 
 function PreparationChecklist({storageKey,meetingTitle,onQuestion}:{storageKey:string;meetingTitle?:string;onQuestion:()=>void}) {

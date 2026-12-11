@@ -6,8 +6,8 @@ import type { HubData, Publication } from '@/lib/types'
 import type { HubAction } from './StarExperience'
 import Dialog from './Dialog'
 import type { AssistantDraft } from '@/lib/assistant-types'
-const audienceLabels={all:uiText("Todo el Hub"),star:'Coded Stars',host:uiText("Anfitriones")}
-const statusLabels={draft:uiText("Borrador"),published:uiText("Publicada"),archived:uiText("Archivada")}
+const audienceLabels={get all() { return uiText("Todo el Hub") },star:'Coded Stars',get host() { return uiText("Anfitriones") }}
+const statusLabels={get draft() { return uiText("Borrador") },get published() { return uiText("Publicada") },get archived() { return uiText("Archivada") }}
 function PublicationEditor({post,busy,error,action,onClose,onSaved,initialDraft}:{initialDraft?:AssistantDraft;onSaved:(status:Publication['status'])=>void;post?:Publication;busy:boolean;error:string;action:HubAction;onClose:()=>void}) {
  const [title,setTitle]=useState(post?.title||initialDraft?.title||''),[body,setBody]=useState(post?.body||initialDraft?.text||''),[audience,setAudience]=useState<Publication['audience']>(post?.audience||'all')
  const valid=title.trim().length>=4&&body.trim().length>=10

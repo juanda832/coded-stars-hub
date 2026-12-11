@@ -12,7 +12,7 @@ import MeetingSchedule from './MeetingSchedule'
 import { meetingSchedule } from '@/lib/meeting-schedule'
 import ProgramPhotoShelf from './ProgramPhotoShelf'
 
-export default function StaffHome({data,zone,onNavigate,onMeeting,onCreate,onReview}:{data:HubData;zone:string;onNavigate:(section:string,messageTab?:string)=>void;onMeeting:(meeting:Meeting)=>void;onCreate:()=>void;onReview:(meeting:Meeting)=>void}) {
+export default function StaffHome({data,zone,onNavigate,onMeeting,onCreate,onReview,onStartHandoff}:{data:HubData;zone:string;onNavigate:(section:string,messageTab?:string)=>void;onMeeting:(meeting:Meeting)=>void;onCreate:()=>void;onStartHandoff:()=>void;onReview:(meeting:Meeting)=>void}) {
  const admin=data.user.role==='admin'
  const upcoming=data.meetings.filter(isActiveMeeting).sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt))
  const unassigned=upcoming.filter(meeting=>!data.confirmedCounts[meeting.id])
@@ -49,7 +49,7 @@ export default function StaffHome({data,zone,onNavigate,onMeeting,onCreate,onRev
  const assigned=next&&data.registrations.find(registration=>registration.meetingId===next.id&&registration.status==='confirmed')
  const profile=data.assignedStars.find(item=>item.userId===assigned?.userId)
  return <section className="staff-home staff-home-focused staff-review-home">
-  <div className="page-heading"><div><h1>{uiText("Hola,") + " "}{data.user.name.split(' ')[0]}.</h1><p>{admin?uiText("Resumen del equipo"):uiText("Tus reuniones y pendientes")}</p></div>{admin?<button className="primary" onClick={onCreate}><Plus size={18}/>{" " + uiText("Nueva reunión")}</button>:<button className="primary" onClick={()=>onNavigate('Reuniones')}><CalendarDays size={18}/>{" " + uiText("Enviar una JDP")}</button>}</div>
+  <div className="page-heading"><div><h1>{uiText("Hola,") + " "}{data.user.name.split(' ')[0]}.</h1><p>{admin?uiText("Resumen del equipo"):uiText("Tus reuniones y pendientes")}</p></div>{admin?<button className="primary" onClick={onCreate}><Plus size={18}/>{" " + uiText("Nueva reunión")}</button>:<button className="primary" onClick={onStartHandoff}><CalendarDays size={18}/>{" " + uiText("Enviar una JDP")}</button>}</div>
   {tasks.some(task=>task.count>0)?<div className="staff-task-grid" aria-label={uiText("Pendientes")}>{tasks.filter(task=>task.count>0).map(({icon:Icon,count,title,detail,run})=><button key={title} className="staff-task" onClick={run}><span className="task-top"><span className="task-icon"><Icon size={21}/></span><strong>{count}</strong></span><b>{title}</b><small>{detail}</small><span className="task-go"><ArrowRight size={16}/></span></button>)}</div>:<p className="subtle-copy">{uiText("No tienes tareas pendientes.")}</p>}
   {next?<section className="staff-next-card" aria-label={uiText("Próxima reunión")}><ProgramArtwork program={next.program} photoKey={next.id} className="staff-next-photo"/><div className="staff-next-copy"><span className="section-label">{uiText("Próxima reunión")}</span><span className="program-tag">{meetingMeta(next)}</span><h2>{next.title.replace(/^JDP · /,'')}</h2><p>{next.host?uiText("Anfitrión:") + " "+next.host:uiText("Anfitrión sin asignar")}</p><MeetingSchedule meeting={next} zone={zone}/><div className="staff-next-status">{assigned?<Check size={17}/>:<Users size={17}/>}<span>{profile?.name||uiText("Sin participante confirmado")}</span></div><div className="staff-next-actions"><button className="secondary-button" onClick={()=>onMeeting(next)}>{uiText("Ver reunión") + " "}<ArrowRight size={17}/></button>{admin&&!assigned&&<button className="text-link" onClick={()=>onReview(next)}>{uiText("Revisar solicitudes") + " "}<ArrowRight size={16}/></button>}</div></div></section>:<div className="friendly-empty"><CalendarDays size={28}/><h2>{uiText("No hay reuniones próximas")}</h2>{admin&&<button className="primary" onClick={onCreate}>{uiText("Crear reunión") + " "}<Plus size={17}/></button>}</div>}
   <LatestPublication data={data} onOpen={()=>onNavigate('Publicaciones')}/>
@@ -59,6 +59,6 @@ export default function StaffHome({data,zone,onNavigate,onMeeting,onCreate,onRev
    const star=data.assignedStars.find(item=>item.userId===registration?.userId)
    return <button className="staff-agenda-row" key={meeting.id} onClick={()=>onMeeting(meeting)}><span className="agenda-date"><b>{dateText(meeting.startsAt,zone,{day:'2-digit'})}</b><small>{dateText(meeting.startsAt,zone,{month:'short'})}</small></span><span className="agenda-main"><span className="program-tag">{meetingMeta(meeting)}</span><b>{meeting.title.replace(/^JDP · /,'')}</b><small>{friendlyDay(meeting.startsAt,zone)} · {slot.startTime}{slot.endAt&&<>–{slot.endTime}</>}{slot.crossesDay&&<>{" " + uiText("· Termina el") + " "}{dateText(slot.endAt,zone,{day:'numeric',month:'short'})}</>}</small></span><span className="agenda-assignment"><b>{star?.name||uiText("Sin participante")}</b></span><ArrowRight size={18}/></button>
   })}</section>}
-  <ProgramPhotoShelf/>
+  <details className="staff-photo-reference"><summary>{uiText("Fotos de referencia")}</summary><ProgramPhotoShelf/></details>
  </section>
 }

@@ -12,9 +12,9 @@ import DraftSuggestions from './DraftSuggestions'
 import useMessageDraft from './useMessageDraft'
 
 const prompts=[
-  {label:uiText("Mi turno para hablar"),text:uiText("¿En qué momento podré compartir mi experiencia y cuánto tiempo tendré?")},
-  {label:uiText("Cómo prepararme"),text:uiText("¿Qué me recomiendas preparar antes de esta JDP?")},
-  {label:uiText("Idioma del encuentro"),text:uiText("¿En qué idioma compartiré mi experiencia? ¿Habrá apoyo si lo necesito?")},
+  {get label() { return uiText("Mi turno para hablar") },get text() { return uiText("¿En qué momento podré compartir mi experiencia y cuánto tiempo tendré?") }},
+  {get label() { return uiText("Cómo prepararme") },get text() { return uiText("¿Qué me recomiendas preparar antes de esta JDP?") }},
+  {get label() { return uiText("Idioma del encuentro") },get text() { return uiText("¿En qué idioma compartiré mi experiencia? ¿Habrá apoyo si lo necesito?") }},
 ]
 function QuestionDraftForm({meeting,userId,busy,action,initialText,onQuestionSent}:{meeting:Meeting;userId:string;busy:boolean;action:HubAction;initialText:string;onQuestionSent:()=>void}) {
   const draft=useMessageDraft(messageDraftKey(userId,'question',meeting.id),initialText),input=useRef<HTMLTextAreaElement>(null)

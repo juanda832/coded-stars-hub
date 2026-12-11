@@ -1,12 +1,12 @@
 'use client'
 import { systemMessage, uiPhrase, uiText } from '@/lib/ui-language'
-import {useId,useState} from 'react'
+import {useId,useState,type KeyboardEvent} from 'react'
 import {ArrowRight,Check,CheckCircle2,CalendarDays,Presentation,UserRound,Users,MessageSquarePlus} from 'lucide-react'
 import type {HubData,PresentationOutcome,Role} from '@/lib/types'
 import {routeHash} from '@/lib/navigation'
 import type {HubAction} from './StarExperience'
 
-const labels={admin:uiText("Administración"),host:uiText("Anfitrión"),star:'Coded Star'}
+const labels={get admin() { return uiText("Administración") },get host() { return uiText("Anfitrión") },star:'Coded Star'}
 const checklists:Record<Role,string[]>={
  admin:['Crear una JDP con colegio, fecha, hora de Orlando y enlace. Dejar el programa vacío.','Revisar varios solicitantes y confirmar manualmente a uno.','Comprobar que no se puede confirmar a un segundo Star.','Revisar el seguimiento y publicar una novedad para el equipo.'],
  host:['Enviar los cinco datos de una JDP a coordinación y comprobar su estado.','Abrir una reunión propia y revisar la fecha, el horario y las indicaciones.','Ver el Star confirmado, sin acceso a los demás candidatos.','Responder una pregunta y actualizar las indicaciones.','Completar el seguimiento cuando termine la reunión.'],
@@ -26,8 +26,8 @@ export async function openReview(role:Role|'exit',onError:(message:string)=>void
 }
 const presentationProfiles = [
  { role: 'star', label: 'Coded Star' },
- { role: 'admin', label: uiText("Coordinación") },
- { role: 'host', label: uiText("Anfitrión") },
+ { role: 'admin', get label() { return uiText("Coordinación") } },
+ { role: 'host', get label() { return uiText("Anfitrión") } },
 ] as const
 
 export function ReviewBanner({data,action}:{data:HubData;action:HubAction}) {
@@ -84,18 +84,47 @@ export function ReviewBanner({data,action}:{data:HubData;action:HubAction}) {
   <button type="button" className="secondary-button" disabled={busy} onClick={()=>void change('exit')}>{uiText("Volver a mi cuenta")}</button>
  </aside>
 }
+const reviewTabs = [
+ ['guide', 'Cómo empezar'],
+ ['tests', 'Qué probar'],
+ ['contributions', 'Errores e ideas'],
+] as const
+type ReviewTab = typeof reviewTabs[number][0]
+
 export default function BetaReview({data,busy,error,action}:{data:HubData;busy:boolean;error:string;action:HubAction}) {
- const [tab,setTab]=useState<'guide'|'tests'|'contributions'>('guide'),[role,setRole]=useState<Role>(data.user.role)
+ const [tab,setTab]=useState<ReviewTab>('guide'),[role,setRole]=useState<Role>(data.user.role)
  const [checked,setChecked]=useState<string[]>([]),[starting,setStarting]=useState(false),[reviewError,setReviewError]=useState('')
  const [filter,setFilter]=useState('all'),[form,setForm]=useState(()=>({kind:'error',title:'',detail:'',section:'',requestId:crypto.randomUUID()}))
  const id=useId(),contributions=data.betaContributions||[],admin=data.user.role==='admin'
  const canStart=admin&&!data.user.reviewer&&!data.accountPolicy?.allowReal
  async function start(profile:Role,prepareWalkthrough?:PresentationOutcome){setStarting(true);setReviewError('');await openReview(profile,setReviewError,{prepareWalkthrough});setStarting(false)}
+ function selectTab(next: ReviewTab, focus = false) {
+  setTab(next)
+  if (focus) document.getElementById(id+'-tab-'+next)?.focus()
+ }
+ function moveTab(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+  const last = reviewTabs.length - 1
+  let next: number
+  switch(event.key) {
+   case 'ArrowLeft': next=index===0?last:index-1; break
+   case 'ArrowRight': next=index===last?0:index+1; break
+   case 'Home': next=0; break
+   case 'End': next=last; break
+   default: return
+  }
+  event.preventDefault()
+  selectTab(reviewTabs[next][0], true)
+ }
  const visible=contributions.filter(item=>filter==='all'||item.status===filter)
  return <>
   <div className="page-heading"><div><h1>{uiText("Revisión de la beta")}</h1><p>{uiText("Probemos el Hub y reunamos los cambios en un solo lugar.")}</p></div></div>
-  <div className="beta-tabs" role="tablist" aria-label={uiText("Revisión de la beta")}>{([['guide','Cómo empezar'],['tests','Qué probar'],['contributions','Errores e ideas']] as const).map(([key,label])=><button role="tab" aria-selected={tab===key} aria-controls={id+'-'+key} id={id+'-tab-'+key} key={key} onClick={()=>setTab(key)}>{uiText(label)}{key==='contributions'&&contributions.length>0&&<span>{contributions.length}</span>}</button>)}</div>
-  <section className="beta-panel" role="tabpanel" id={id+'-'+tab} aria-labelledby={id+'-tab-'+tab}>
+  <div className="beta-tabs" role="tablist" aria-label={uiText("Revisión de la beta")}>{reviewTabs.map(([key,label],index)=>
+   <button type="button" role="tab" tabIndex={tab===key?0:-1} aria-selected={tab===key}
+    aria-controls={id+'-'+key} id={id+'-tab-'+key} key={key} onClick={()=>selectTab(key)} onKeyDown={event=>moveTab(event,index)}>
+    {uiText(label)}{key==='contributions'&&contributions.length>0&&<span>{contributions.length}</span>}
+   </button>
+  )}</div>
+  <section className="beta-panel" role="tabpanel" tabIndex={0} id={id+'-'+tab} aria-labelledby={id+'-tab-'+tab}>
    {tab==='guide'&&<>
     <div className="beta-presentation">
      <div className="beta-presentation-icon" aria-hidden="true"><Presentation size={26}/></div>
@@ -127,7 +156,7 @@ export default function BetaReview({data,busy,error,action}:{data:HubData;busy:b
    {tab==='tests'&&<>
     <div className="beta-test-heading"><div><h2>{uiText("Una prueba de principio a fin")}</h2><p>{uiText("Prueba en computadora y celular. Estas marcas sirven como lista personal durante esta sesión.")}</p></div><label>{uiText("Perfil")}<select aria-label={uiText("Lista de pruebas por perfil")} value={role} onChange={e=>setRole(e.target.value as Role)}>{(['admin','host','star'] as const).map(item=><option value={item} key={item}>{labels[item]}</option>)}</select></label></div>
     <div className="beta-checklist">{checklists[role].map((text,index)=>{const key=role+index;return <label key={key} className={checked.includes(key)?'complete':''}><input type="checkbox" checked={checked.includes(key)} onChange={()=>setChecked(items=>items.includes(key)?items.filter(item=>item!==key):[...items,key])}/><span>{uiText(text)}</span>{checked.includes(key)&&<Check size={18}/>}</label>})}</div>
-    <div className="beta-test-footer"><CheckCircle2 size={20}/><p>{uiText("Si algo falla, anota la sección y los pasos. Vuelve a tu cuenta antes de registrar el aporte.")}</p><button className="secondary-button" onClick={()=>setTab('contributions')}>{uiText("Registrar un aporte")}</button></div>
+    <div className="beta-test-footer"><CheckCircle2 size={20}/><p>{uiText("Si algo falla, anota la sección y los pasos. Vuelve a tu cuenta antes de registrar el aporte.")}</p><button className="secondary-button" onClick={()=>selectTab('contributions', true)}>{uiText("Registrar un aporte")}</button></div>
    </>}
    {tab==='contributions'&&(data.user.reviewer?<div className="beta-return-note"><MessageSquarePlus size={28}/><h2>{uiText("Guarda tu aporte desde tu cuenta")}</h2><p>{uiText("Sal del recorrido con «Volver a mi cuenta». Así el equipo recibirá el reporte con tu nombre y los datos de prueba seguirán separados.")}</p></div>:<>
     <div className="beta-contribution-layout"><form className="beta-contribution-form" onSubmit={async event=>{event.preventDefault();if(await action({action:'beta_contribution',...form},'Aporte guardado. El equipo podrá revisarlo.'))setForm({kind:'error',title:'',detail:'',section:'',requestId:crypto.randomUUID()})}}><fieldset disabled={busy}><legend>{uiText("¿Qué encontraste?")}</legend><label htmlFor={id+'-kind'}>{uiText("Tipo de aporte")}</label><select id={id+'-kind'} value={form.kind} onChange={e=>setForm({...form,kind:e.target.value})}><option value="error">{uiText("Un error")}</option><option value="suggestion">{uiText("Una mejora")}</option><option value="idea">{uiText("Una idea")}</option></select><label htmlFor={id+'-title'}>{uiText("Título")}</label><input id={id+'-title'} required minLength={4} maxLength={100} value={form.title} onChange={e=>setForm({...form,title:e.target.value})} placeholder={uiText("Por ejemplo: no encuentro el enlace de mi reunión")}/><label htmlFor={id+'-section'}>{uiText("¿En qué sección?") + " "}<span>{uiText("Opcional")}</span></label><input id={id+'-section'} maxLength={80} value={form.section} onChange={e=>setForm({...form,section:e.target.value})} placeholder={uiText("Reuniones, solicitudes, cuenta…")}/><label htmlFor={id+'-detail'}>{uiText("Cuéntanos qué pasó")}</label><textarea id={id+'-detail'} required minLength={10} maxLength={1500} rows={5} value={form.detail} onChange={e=>setForm({...form,detail:e.target.value})} placeholder={uiText("Qué hiciste, qué esperabas y qué apareció. Puedes indicar si usabas celular o computadora.")}/>{error&&<p className="error" role="alert">{error}</p>}<button className="primary">{busy?uiText("Guardando…"):uiText("Guardar aporte")} <MessageSquarePlus size={17}/></button></fieldset></form>

@@ -32,20 +32,39 @@ import './language.css'
 
 export const metadata = { title: 'CODED Stars Hub', icons: {icon:'/brand/coded-icon.png',apple:'/brand/coded-icon.png'} }
 
+// These messages support first paint and the fallback before loading the workspace.
+const accessKeys = [
+  "Acceso personal del equipo CODED. Usa solo información autorizada.",
+  "CODED Stars Hub · Beta con datos de prueba",
+  "CODED Stars Hub · Equipo",
+  "Cargando acceso…",
+  "Continuar al acceso",
+  "Entrar al Hub",
+  "Las reuniones y los perfiles de estudiantes siguen usando datos de prueba.",
+  "Revisa tu acceso",
+  "Tu espacio",
+  "Tu sesión está iniciada, pero todavía no pudimos habilitar tu espacio. Verifica que estés usando el correo de tu cuenta.",
+  "Usa el correo habilitado para tu cuenta.",
+  "Usa el correo habilitado por coordinación y completa la verificación que aparezca. Si no reconoce tu cuenta, consulta al equipo.",
+  "Usar otra cuenta",
+  "Volver a comprobar",
+  "en CODED.",
+  "¿Es tu primer ingreso?",
+  "Verificando acceso…",
+  "Agenda, solicitudes y seguimiento de las Jornadas de Padres.",
+] as const
+
 export default async function RootLayout({children}:{children:React.ReactNode}) {
   const language = readUiLanguage((await cookies()).get(UI_LANGUAGE_COOKIE)?.value)
   const {text} = createUiCopy(language === 'en' ? english : undefined)
   const clerk = language === 'en' ? enUS : esES
-  const app = <LanguagePreference language={language}>
+  const accessCatalog = language === 'en' ? Object.fromEntries(accessKeys.map(key => [key, text(key)])) : undefined
+  const app = <LanguagePreference language={language} accessCatalog={accessCatalog}>
     <div className="access-page-language"><LanguagePicker/></div>
     {children}
   </LanguagePreference>
 
-  return <html lang={language}><head>{language === 'en' && <script
-    id="hub-english-copy"
-    type="application/json"
-    dangerouslySetInnerHTML={{__html: JSON.stringify(english).replaceAll('<', '\\u003c')}}
-  />}</head><body>{personalAccessEnabled() ?
+  return <html lang={language}><body>{personalAccessEnabled() ?
     <ClerkProvider signInUrl="/sign-in" localization={{...clerk,
       dividerText: text('Ingresar con correo'),
       formFieldInputPlaceholder__emailAddress: text('nombre@correo.com'),

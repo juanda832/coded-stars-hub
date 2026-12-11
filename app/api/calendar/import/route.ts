@@ -1,8 +1,8 @@
+import {checkMutationRequest} from '@/lib/mutation-request'
 import {NextRequest,NextResponse} from 'next/server'
 import {currentUser} from '@/lib/auth'
 import {withHubStore} from '@/lib/review-session'
 import {assertAccountAccess} from '@/lib/user-directory'
-import {checkAccountOrigin} from '@/lib/account-policy'
 import {commitHostCalendar,previewHostCalendar} from '@/lib/calendar-import-store'
 import {CALENDAR_IMPORT_LIMIT,googleCalendarSource} from '@/lib/calendar-import'
 import {WorkflowError} from '@/lib/workflow-error'
@@ -17,7 +17,7 @@ async function limited(response:Response|NextRequest,limit:number){
 export async function POST(req:NextRequest){try{
  const user=await currentUser();if(!user)return NextResponse.json({error:'Inicia sesión.'},{status:401,headers})
  if(user.role!=='admin')throw new WorkflowError('Solo administración puede importar reuniones.',403)
- checkAccountOrigin(req.headers.get('origin'),req.headers.get('host'),process.env.VERCEL==='1')
+ checkMutationRequest(req.headers, process.env.VERCEL === '1')
  await withHubStore(user,()=>assertAccountAccess(user))
  let body;try{body=JSON.parse(await limited(req,800_000))}catch(error){if(error instanceof WorkflowError)throw error;throw new WorkflowError('Solicitud inválida.')}
  if(!body||typeof body!=='object'||Array.isArray(body))throw new WorkflowError('Solicitud inválida.')

@@ -1,7 +1,8 @@
+import {checkMutationRequest} from '@/lib/mutation-request'
 import { NextRequest, NextResponse } from 'next/server'
 import { currentUser } from '@/lib/auth'
 import { createManagedAccount, completeManagedAccount, changeAccountAccess } from '@/lib/accounts-store'
-import { requireAccountAdmin, checkAccountOrigin } from '@/lib/account-policy'
+import { requireAccountAdmin } from '@/lib/account-policy'
 import { WorkflowError } from '@/lib/workflow-error'
 
 export const runtime='nodejs'
@@ -14,7 +15,7 @@ export async function POST(req:NextRequest) {
   if(user.reviewer)throw new WorkflowError('Sal del recorrido para gestionar cuentas reales.',403)
   // No cross-origin account mutations, including authenticated requests.
   // Next normalizes 127.0.0.1 to localhost in nextUrl; compare the actual Host.
-  checkAccountOrigin(req.headers.get('origin'),req.headers.get('host'),process.env.VERCEL==='1')
+  checkMutationRequest(req.headers, process.env.VERCEL === '1')
   const raw=await req.text()
   if(raw.length>3000)throw new WorkflowError('El formulario es demasiado largo.',413)
   let body:Record<string,unknown>

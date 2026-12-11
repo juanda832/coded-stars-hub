@@ -130,3 +130,69 @@ body:has(.shell) .access-page-language { display: none; }
 }
 
 .review-presentation .professional-content .meeting-head .status.scheduled { color: #5740a8; }
+
+.sidebar-more { margin-top: 8px; padding-block-start: 6px; border-top: 1px solid #e9e1ef; }
+.sidebar-more > summary, .staff-photo-reference > summary {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  padding: 8px 10px;
+  color: #5d4d69;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.sidebar-more > summary::-webkit-details-marker, .staff-photo-reference > summary::-webkit-details-marker { display: none; }
+.sidebar-more[open] > summary svg { transform: rotate(180deg); }
+.staff-photo-reference { margin-top: 22px; border-top: 1px solid #e9e1ef; }
+.staff-photo-reference > summary { display: list-item; list-style: disclosure-closed inside; }
+.staff-photo-reference[open] > summary { list-style-type: disclosure-open; }
+
+.access-review .access-story .access-display-title {
+  color: #fff;
+  font: inherit;
+  font-size: clamp(40px, 5vw, 66px);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  margin: 0 0 12px;
+}
+.access-review .personal-access-card h1 {
+  color: #34203f;
+  font-size: clamp(29px, 4vw, 36px);
+  line-height: 1.12;
+  font-weight: 750;
+  margin: 0 0 14px;
+  letter-spacing: -0.035em;
+}
+.access-review .personal-access-card > p { color: #5d4d69 !important; }
+.access-widget-loading {
+  display: grid;
+  align-content: center;
+  min-height: 80px;
+  border-top: 1px solid #e9e1ef;
+  margin-top: 18px;
+  color: #5d4d69;
+  font-size: 14px;
+}
+
+.review-presentation { scroll-padding-block-start: 85px; }
+.review-presentation :is(main,button,a,summary,input,select,textarea) { scroll-margin-block: 86px 78px; }
+.review-presentation .topbar :is(.menu-btn,.header-inbox), .review-presentation .mobile-bottom-nav button { min-width: 44px; min-height: 44px; }
+
+@media (max-width: 760px) {
+  .access-review .access-form-side { align-items: start; align-content: start; padding-block: 88px 40px; min-height: 100svh; }
+  .access-review .access-mobile-brand { margin-bottom: 22px; }
+  .ui-language-picker { min-width: 44px; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-orbit, .review-presentation .save-progress { animation: none; }
+}
+
+.review-presentation .beta-panel:focus-visible {
+  outline: 3px solid #7841bd;
+  outline-offset: 3px;
+}

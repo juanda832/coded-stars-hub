@@ -12,14 +12,15 @@ import Dialog from './Dialog'
 
 const empty = {schoolName:'', program:'', date:'', time:'', joinUrl:''}
 
-export default function MeetingHandoffs({ data, busy, error, action }: {
+export default function MeetingHandoffs({ data, busy, error, action, initiallyEditing = false }: {
+  initiallyEditing?: boolean
   data: HubData
   busy: boolean
   error: string
   action: HubAction
 }) {
   const owner = data.user.role === 'host'
-  const [editing, setEditing] = useState(false)
+  const [editing, setEditing] = useState(initiallyEditing && owner)
   const [selected, setSelected] = useState<MeetingHandoff>()
   const [draft, setDraft] = useState(empty)
   const items = data.meetingHandoffs ?? []
