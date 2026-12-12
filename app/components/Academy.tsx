@@ -1,0 +1,62 @@
+'use client'
+
+import { BookOpen, CalendarDays, ArrowUpRight, UsersRound, ClipboardList, GraduationCap, FolderKanban, Sparkles, ChevronLeft } from 'lucide-react'
+import Image from 'next/image'
+import dynamic from 'next/dynamic'
+import type { HubData } from '@/lib/types'
+import { personalAccessEnabled } from '@/lib/auth-mode'
+import { uiLanguage } from '@/lib/ui-language'
+import ShareHub from './ShareHub'
+import './academy.css'
+
+const Activities=dynamic(()=>import('./Activities'))
+const Resources=dynamic(()=>import('./Resources'))
+const Generations=dynamic(()=>import('./Generations'))
+const Projects=dynamic(()=>import('./Projects'))
+const Surveys=dynamic(()=>import('./Surveys'))
+const Mentoring=dynamic(()=>import('./Mentoring'))
+
+const entries=[
+  {key:'Talleres',en:'Workshops',icon:CalendarDays,desc:'Actividades, fechas e inscripciones.',english:'Activities, schedules and registrations.'},
+  {key:'Recursos',en:'Resources',icon:BookOpen,desc:'Aprende con materiales seleccionados.',english:'Learn with selected educational resources.'},
+  {key:'Proyectos',en:'Projects',icon:FolderKanban,desc:'Colabora y lleva tu equipo a un objetivo común.',english:'Work together towards a shared goal.'},
+  {key:'Generaciones',en:'Generations',icon:UsersRound,desc:'Tu generación y experiencia en el programa.',english:'Your generation and program experience.'},
+  {key:'Encuestas',en:'Surveys',icon:ClipboardList,desc:'Comparte tus necesidades y opiniones.',english:'Share your needs and feedback.'},
+  {key:'Mentorías',en:'Mentoring',icon:GraduationCap,desc:'Recorrido de mentoría supervisada.',english:'Supervised mentorship walkthrough.'},
+] as const
+export default function Academy({data,zone,view,onView,onReview}:{data:HubData;zone:string;view:string;onView:(view:string)=>void;onReview:()=>void}) {
+  const en=uiLanguage()==='en'
+  const demos=Boolean(data.user.reviewer)||!personalAccessEnabled()
+  const admin=data.user.role==='admin'
+  const host=data.user.role==='host'
+  const allowed=entries.filter(entry=>!host||['Recursos','Encuestas'].includes(entry.key))
+  const destination=allowed.find(entry=>entry.key===view)
+  const activeView=destination?.key
+  const title=en?'Academy':'Academia'
+  const description=host?(en?'Educational resources and community feedback.':'Recursos educativos y encuestas de la comunidad.'):(en?'Workshops, resources and projects for your growth.':'Talleres, recursos y proyectos para seguir creciendo.')
+  return <div className="academy-shell">
+    {destination ? <div className="academy-back">
+      <button className="secondary-button" onClick={()=>onView('')}><ChevronLeft size={17} aria-hidden="true"/>{en?'Academy':'Academia'}</button>
+      </div>:<header className="academy-hero">
+        <div><span className="academy-eyebrow"><Sparkles size={17} aria-hidden="true"/> CODED Stars</span><h1>{title}</h1><p>{description}</p></div>
+        <div className="academy-hero-image"><Image src="/photos/tokyo-akihabara-v1.jpg" alt="" fill sizes="(max-width:650px) 0px, 460px"/></div>
+      </header>}
+    {!destination&&<>
+      <div className="academy-module-grid">{allowed.filter(entry=>entry.key!=='Mentorías'||(demos&&!host)||admin).map(({key,en:english,desc,english:englishDesc,icon:Icon})=><button key={key} className="academy-module" onClick={()=>key==='Mentorías'&&!demos?onReview():onView(key)}>
+        <span className="academy-module-icon"><Icon size={22} aria-hidden="true"/></span><strong>{en?english:key}</strong>
+        <span>{en?englishDesc:desc}</span><ArrowUpRight className="academy-module-arrow" size={18} aria-hidden="true"/>
+      </button>)}</div>
+      {admin&&<ShareHub/>}
+    </>}
+    {activeView==='Talleres'&&<Activities data={data} zone={zone}/>}
+    {activeView==='Recursos'&&<Resources data={data}/>}
+    {activeView==='Generaciones'&&<Generations data={data}/>}
+    {activeView==='Proyectos'&&<Projects data={data}/>}
+    {activeView==='Encuestas'&&<Surveys role={data.user.role}/>}
+    {activeView==='Mentorías'&&(demos?<Mentoring role={data.user.role}/>:<section className="academy-share">
+      <h2>{en?'Supervised mentoring walkthrough':'Demostración de mentorías supervisadas'}</h2>
+      <p>{en?'Available from a fictional review profile.':'Disponible desde un perfil ficticio de revisión.'}</p>
+      {admin&&<button className="primary" onClick={onReview}>{en?'Open beta review':'Abrir Revisión beta'}</button>}
+    </section>)}
+  </div>
+}

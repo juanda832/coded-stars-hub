@@ -1,0 +1,22 @@
+.institutional-report{max-width:1100px;margin-inline:auto}
+.institutional-heading{display:flex;gap:10px;align-items:flex-start;margin:20px 0;color:#39254c}
+.institutional-heading h2{font:700 1.4rem/1.4 'Plus Jakarta Sans',sans-serif;margin:0}
+.institutional-heading p{font-size:.9rem;color:#5d4d69;margin:4px 0}
+.institutional-period{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:17px;background:#fff;border:1px solid #e4d9ed;border-radius:13px}
+.institutional-period label{display:grid;gap:4px;min-width:125px;flex:1;font-size:13px;font-weight:650}
+.institutional-period input{width:100%;min-height:44px;padding:8px;border:1px solid #d5c9e4;border-radius:8px;background:#fff;color:#362746}
+.institutional-period button,.institutional-export button{min-height:44px}
+.institutional-export{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:15px 0}
+.institutional-export p{font-size:13px;font-weight:650;margin-right:auto}
+.institutional-note{color:#5b466e;font-size:.83rem;line-height:1.65;margin:15px 0}
+.institutional-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.institutional-section{box-sizing:border-box;background:#fff;border:1px solid #e2d8eb;border-radius:14px;padding:18px;min-width:0;margin:0 0 12px;color:#30213f}
+.institutional-section h3{font:700 17px/1.4 'Plus Jakarta Sans',sans-serif;margin:0 0 12px}
+.institutional-section dl{margin:0}
+.institutional-metric{display:flex;gap:13px;justify-content:space-between;align-items:flex-start;border-top:1px solid #eee7f5;padding:9px 0;font-size:13px}
+.institutional-metric dt{line-height:1.45;overflow-wrap:anywhere}
+.institutional-metric dd{font-weight:750;color:#592c8f;min-width:max-content;text-align:right}
+.institutional-metric small{font-size:11px;color:#655572;font-weight:500}
+.institutional-metric dt small{display:block;margin-top:3px}
+.institutional-cohorts>div{display:grid;gap:4px;border-bottom:1px solid #eee7f5;padding:10px 0;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:760px){.institutional-grid{grid-template-columns:1fr}.institutional-section{padding:14px}.institutional-period label{min-width:110px}.institutional-period button{width:100%}}

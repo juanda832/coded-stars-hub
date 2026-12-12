@@ -47,6 +47,7 @@ export function StarHome({data,zone,busy,onExplore,onDetails,onRegister,onMessag
  <nav className="home-action-dock home-action-dock-compact" aria-label={uiText("Acciones rápidas para participar")}><button onClick={()=>onPreparation()}><span className="dock-icon"><BookOpen size={20}/></span><span><b>{uiText("Prepara tu testimonio")}</b><small>{uiText("Escribe y ensaya a tu ritmo")}</small></span><ChevronRight size={16}/></button><button onClick={()=>onMessages('Preguntas')}><span className="dock-icon"><MessageCircle size={20}/></span><span><b>{uiText("Consulta al equipo")}</b><small>{uiText("Horario, idioma e indicaciones")}</small></span><ChevronRight size={16}/></button></nav>
  <nav className="community-shortcuts" aria-label={uiText('Oportunidades y trayectoria')}>
    <button className="secondary-button" onClick={()=>onNavigate('Oportunidades')}><Compass size={17} aria-hidden="true"/> {uiText('Oportunidades')}</button>
+   <button className="secondary-button" onClick={()=>onNavigate('Academia')}><BookOpen size={17} aria-hidden="true"/> {uiText('Academia')}</button>
    <button className="secondary-button" onClick={()=>onNavigate('Mi trayectoria')}><Award size={17} aria-hidden="true"/> {uiText('Mi trayectoria')}</button>
  </nav>
  <LatestPublication data={data} onOpen={()=>onNavigate('Publicaciones')}/>

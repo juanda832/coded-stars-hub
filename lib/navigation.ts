@@ -5,6 +5,7 @@ const routes:Record<string,{slug:string;roles:Role[]}>= {
  Asistente:{slug:'asistente',roles:['star','host','admin']},
  Publicaciones:{slug:'publicaciones',roles:['star','host','admin']},
  Oportunidades:{slug:'oportunidades',roles:['star','host','admin']},
+ Academia:{slug:'academia',roles:['star','admin','host']},
  'Mi trayectoria':{slug:'mi-trayectoria',roles:['star']},
  'Revisar trayectoria':{slug:'revisar-trayectoria',roles:['admin']},
  'Constancias de demostración':{slug:'constancias-demo',roles:['star','admin']},
@@ -21,6 +22,7 @@ const routes:Record<string,{slug:string;roles:Role[]}>= {
  Seguimiento:{slug:'seguimiento',roles:['admin']},
  Estadísticas:{slug:'estadisticas',roles:['admin']},
 }
+const academyViews:Record<string,string>={Talleres:'talleres',Recursos:'recursos',Proyectos:'proyectos',Generaciones:'generaciones',Encuestas:'encuestas',Mentorías:'mentorias'}
 const messageViews:Record<string,string>={Novedades:'novedades',Preguntas:'preguntas',Indicaciones:'indicaciones'}
 const applicationViews:Record<string,string>={'En revisión':'revision',Confirmadas:'confirmadas',Historial:'historial',Todas:'todas'}
 // Only known Hub destinations are retained across the dedicated sign-in page.
@@ -31,14 +33,15 @@ export function isHubHashRoute(hash:string) {
 }
 export function routeHash(section:string,view='') {
  const route=Object.hasOwn(routes,section)?routes[section]:routes.Inicio
- const views=section==='Mensajes'?messageViews:section==='Mis solicitudes'?applicationViews:{}
+ const views=section==='Mensajes'?messageViews:section==='Mis solicitudes'?applicationViews:section==='Academia'?academyViews:{}
  return '#/'+route.slug+(Object.hasOwn(views,view)?'?vista='+views[view]:'')
 }
 export function readRoute(hash:string,role:Role) {
  const [slug,search='']=hash.replace(/^#\/?/,'').split('?')
  const section=Object.entries(routes).find(([,route])=>route.slug===slug&&route.roles.includes(role))?.[0]||'Inicio'
  const value=new URLSearchParams(search).get('vista')
- const views=section==='Mensajes'?messageViews:section==='Mis solicitudes'?applicationViews:{}
- const view=Object.entries(views).find(([,slug])=>slug===value)?.[0]||''
+ const views=section==='Mensajes'?messageViews:section==='Mis solicitudes'?applicationViews:section==='Academia'?academyViews:{}
+ let view=Object.entries(views).find(([,slug])=>slug===value)?.[0]||''
+ if(section==='Academia'&&role==='host'&&!['Recursos','Encuestas'].includes(view))view=''
  return {section,view}
 }

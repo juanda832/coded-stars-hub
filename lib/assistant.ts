@@ -102,6 +102,12 @@ export function answerHubQuestion(data:HubData,message:string,previous:Assistant
   if(translated.kind==='publication')return {...translated,title:copy(translated.title),body:copy(translated.body)}
   return translated
  }),suggestions:suggestions.map(copy),sources:answer.sources.map(copy),checks:answer.checks.map(copy)})
+ const academyQuery=rawQuestion.replace(/^(?:ver |abrir |buscar |find |open |show |view |where (?:are|is) |donde (?:veo|estan) )/,'').replace(/^(?:los |las |the )/,'')
+ const academyDestination:Record<string,string>={academia:'',academy:'',talleres:'Talleres',workshops:'Talleres',recursos:'Recursos',resources:'Recursos',proyectos:'Proyectos',projects:'Proyectos',generaciones:'Generaciones',generations:'Generaciones',encuestas:'Encuestas',surveys:'Encuestas',mentorias:'Mentorías',mentoring:'Mentorías'}
+ if(Object.hasOwn(academyDestination,academyQuery)&&((star||admin)||['','Recursos','Encuestas'].includes(academyDestination[academyQuery]))){
+  const view=academyDestination[academyQuery]
+  return finish(uiLocale==='en'?'Visit Academy to see the activities and materials available to your profile.':'En Academia encontrarás las actividades y materiales disponibles para tu perfil.',[nav(uiText('Academia'),'Academia',view)])
+ }
  const opportunityHelp=/^(?:oportunidades|(?:ver|buscar|encontrar|donde (?:veo|encuentro)) (?:las )?oportunidades|opportunities|(?:show|find|view) (?:me )?(?:the )?opportunities)$/.test(rawQuestion)
  if(opportunityHelp)return finish(uiText("En Oportunidades puedes consultar las convocatorias publicadas y abrir las JDP disponibles. Cada ficha indica su fuente, requisitos y cómo participar."),[nav(uiText('Oportunidades'),'Oportunidades')])
  const journeyHelp=/^(?:mi trayectoria|mi portafolio|(?:ver|abrir) mi (?:trayectoria|portafolio)|my journey|my portfolio|open my portfolio)$/.test(rawQuestion)
