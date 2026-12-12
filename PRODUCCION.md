@@ -62,3 +62,7 @@ La demostración y el ensayo con datos ficticios se pueden hacer en la beta. Par
 - **Dominio, soporte y mensajería.** Un subdominio de un dominio que ya gestione CODED evita registrar otro nombre. Hay que presupuestar la atención operativa y cualquier proveedor de envío que se apruebe. Los avisos internos sirven para el piloto.
 
 Con Vercel Pro y los otros proveedores dentro de sus niveles gratuitos, la referencia de infraestructura empieza en **US$20 al mes** antes de consumo adicional, impuestos y trabajo humano. Es un escenario de planificación, no una cotización ni un compromiso de gasto.
+
+## Actualización de excelencia
+
+La renovación de experiencia e infraestructura no activa este espacio. Antes de cualquier piloto con datos reales, completar la revisión de riesgos, acceso institucional, recuperación y consentimiento descrita en [Seguridad y recuperación](docs/SEGURIDAD-RECUPERACION.md). Los recordatorios push externos siguen apagados; no se contrataron servicios. La versión de revisión permite recorrer los tres flujos con ejemplos aislados.

@@ -2,6 +2,7 @@
 import {useContext,useEffect,useRef,useState,type FormEvent} from 'react'
 import {ArrowRight,CalendarDays,ClipboardList,ExternalLink,FolderKanban,Plus,Users} from 'lucide-react'
 import type {HubData} from '@/lib/types'
+import {matchesAcademySearch} from '@/lib/academy-ui'
 import {
  projectCategories,projectStatuses,workStatuses,canExpressInterest,allowedProjectStatuses,orderedProjects,
  type ProjectView,type CollaborativeProject,type ProjectTask,type ProjectMilestone,type ProjectResource,
@@ -47,19 +48,21 @@ function ProjectEditor({item,people,userId,t,busy,error,onRefresh,onClose,onSave
    <p>{t('Publica solo proyectos autorizados por coordinación. Usa los campos compartidos para el tema, sin nombres de estudiantes ni contactos.','Only publish projects authorized by coordination. Use shared fields for the topic, without student names or contact information.')}</p>
    <div className="academy-fields">
     <label>{t('Nombre del proyecto','Project name')}<input required name="title" maxLength={140} defaultValue={item?.title}/></label>
-    <label>{t('Nombre en inglés (opcional)','English name (optional)')}<input name="englishTitle" maxLength={140} defaultValue={item?.englishTitle}/></label>
     <label>{t('Objetivo','Objective')}<textarea name="objective" maxLength={500} defaultValue={item?.objective}/></label>
-    <label>{t('Objetivo en inglés (opcional)','English objective (optional)')}<textarea name="englishObjective" maxLength={500} defaultValue={item?.englishObjective}/></label>
     <label>{t('Descripción','Description')}<textarea name="description" maxLength={1400} defaultValue={item?.description}/></label>
-    <label>{t('Descripción en inglés (opcional)','English description (optional)')}<textarea name="englishDescription" maxLength={1400} defaultValue={item?.englishDescription}/></label>
     <label>{t('Categoría','Category')}<select name="category" defaultValue={item?.category??'steam'}>{options(projectCategories,t)}</select></label>
     <label>{t('Responsable autorizado','Authorized supervisor')}<select name="ownerId" required defaultValue={item?.ownerId??userId}>{people.filter(x=>x.isStaff).map(person=><option key={person.id} value={person.id}>{person.name}</option>)}</select></label>
     <label>{t('Habilidades necesarias','Required skills')}<textarea name="skills" maxLength={400} defaultValue={item?.skills}/></label>
-    <label>{t('Habilidades en inglés (opcional)','Skills in English (optional)')}<textarea name="englishSkills" maxLength={400} defaultValue={item?.englishSkills}/></label>
     <label>{t('Fecha de inicio','Start date')}<input type="date" name="startDate" defaultValue={item?.startDate}/></label>
     <label>{t('Fecha límite','Deadline')}<input type="date" name="dueDate" defaultValue={item?.dueDate}/></label>
     <label>{t('Estado','Status')}<select name="status" defaultValue={item?.status??'draft'}>{options(allowedProjectStatuses(item?.status),t)}</select></label>
    </div>
+   <details className="academy-form-details"><summary>{t('Traducciones opcionales','Optional translations')}</summary><div className="academy-fields">
+    <label>{t('Nombre en inglés (opcional)','English name (optional)')}<input name="englishTitle" maxLength={140} defaultValue={item?.englishTitle}/></label>
+    <label>{t('Objetivo en inglés (opcional)','English objective (optional)')}<textarea name="englishObjective" maxLength={500} defaultValue={item?.englishObjective}/></label>
+    <label>{t('Descripción en inglés (opcional)','English description (optional)')}<textarea name="englishDescription" maxLength={1400} defaultValue={item?.englishDescription}/></label>
+    <label>{t('Habilidades en inglés (opcional)','Skills in English (optional)')}<textarea name="englishSkills" maxLength={400} defaultValue={item?.englishSkills}/></label>
+   </div></details>
    {error&&<p role="alert" className="academy-error">{reason(error,t)}{error==='stale'&&<> <button type="button" className="text-link" onClick={onRefresh}>{t('Actualizar proyectos','Refresh projects')}</button></>}</p>}
    <div className="academy-actions"><button type="submit" className="primary" disabled={busy}>{t('Guardar proyecto','Save project')}</button><button className="secondary-button" type="button" onClick={onClose} disabled={busy}>{t('Cancelar','Cancel')}</button></div>
   </form>
@@ -195,14 +198,14 @@ export default function Projects({data}:{data:HubData}){
  }
  const current=loadedScope===scope?items.find(item=>item.id===openId):undefined
  const change:Change=(action,fields={})=>{if(current)void mutate({...fields,action,projectId:current.id,version:current.version})}
- const visible=(loadedScope===scope?items:[]).filter(item=>(!status||item.status===status)&&(!category||item.category===category)&&(!query.trim()||[item.title,item.englishTitle,item.description,item.englishDescription,item.skills,item.englishSkills].join(' ').toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())))
+ const visible=(loadedScope===scope?items:[]).filter(item=>(!status||item.status===status)&&(!category||item.category===category)&&matchesAcademySearch(query,[item.title,item.englishTitle,item.description,item.englishDescription,item.skills,item.englishSkills,...(labels[item.category]??[])]))
  const pageSize=12,pageCount=Math.max(1,Math.ceil(visible.length/pageSize)),currentPage=Math.min(page,pageCount),pageStart=(currentPage-1)*pageSize
  const pageItems=visible.slice(pageStart,pageStart+pageSize)
  useEffect(()=>{if(page>pageCount)setPage(pageCount)},[page,pageCount])
  const open=(id:string)=>{setOpenId(id);setTab('overview');setError('');setToast('')}
  const close=()=>{if(!busy){setError('');setToast('');setEditor(null);setOpenId('')}}
- return <section className="academy-module" aria-labelledby="projects-title">
-  <header className="academy-header"><div><span className="academy-eyebrow"><FolderKanban size={16}/> {t('Colabora con tu comunidad','Collaborate with your community')}</span><h1 id="projects-title">{t('Proyectos internacionales','International projects')}</h1><p>{t('Aprende en equipo mediante proyectos organizados y supervisados por coordinación. Explora objetivos, solicita participar y lleva un seguimiento de tu trabajo.','Learn as a team with projects organized and supervised by coordination. Explore goals, express interest and track your work.')}</p></div>{admin&&<button className="primary" disabled={loading||busy} onClick={()=>{setError('');setEditor('new')}}><Plus size={18}/> {t('Nuevo proyecto','New project')}</button>}</header>
+ return <section className="academy-page" aria-labelledby="projects-title">
+  <header className="academy-header"><div><span className="academy-eyebrow"><FolderKanban size={16}/> {t('Colabora con tu comunidad','Collaborate with your community')}</span><h1 id="projects-title">{t('Proyectos internacionales','International projects')}</h1><p>{t('Proyectos supervisados por coordinación. Explora objetivos, solicita participar y sigue tu trabajo.','Learn as a team with projects organized and supervised by coordination. Explore goals, express interest and track your work.')}</p></div>{admin&&<button className="primary" disabled={loading||busy} onClick={()=>{setError('');setEditor('new')}}><Plus size={18}/> {t('Nuevo proyecto','New project')}</button>}</header>
   <div className="academy-filters">
    <label><span>{t('Buscar','Search')}</span><input value={query} onChange={e=>{setPage(1);setQuery(e.target.value)}} placeholder={t('Nombre o habilidad','Name or skill')}/></label>
    <label>{t('Categoría','Category')}<select value={category} onChange={e=>{setPage(1);setCategory(e.target.value)}}><option value="">{t('Todas las categorías','All categories')}</option>{options(projectCategories,t)}</select></label>

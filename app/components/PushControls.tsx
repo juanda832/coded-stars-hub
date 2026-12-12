@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from 'react'
 import { Bell } from 'lucide-react'
-import { bindPushWorker, invalidatePushBinding, pushApi, pushBindingEpoch, syncPushDevice } from '@/lib/push-client'
+import { bindPushWorker, detachPushDevice, pushApi, pushBindingEpoch, pushDeadline, pushWorkerEpoch, syncPushDevice } from '@/lib/push-client'
 import { pushCategories, type PushCategory, type PushPreferences } from '@/lib/push-policy'
 import { uiLanguage } from '@/lib/ui-language'
 
@@ -36,6 +36,8 @@ const copy = {
   invalid:['Indica ambas horas de silencio o déjalas vacías. El inicio y el fin deben ser distintos.',
     'Enter both quiet hours or leave them empty. Start and end times must be different.'],
   failed:['No pudimos actualizar los avisos. Comprueba el permiso y vuelve a intentarlo.','Unable to update notifications. Check permission and try again.'],
+  workerUpdate:['Actualiza la aplicación del Hub en Mi cuenta antes de volver a activar los avisos.','Update the Hub app in My Account before enabling notifications again.'],
+  retry:['Volver a comprobar','Check again'],
 } as const
 
 function encodedKey(publicKey: string) { return Uint8Array.from(atob(publicKey.replace(/-/g,'+').replace(/_/g,'/')),value=>value.charCodeAt(0)) }
@@ -44,15 +46,17 @@ export default function PushControls() {
   const language = uiLanguage()
   const text = (key: keyof typeof copy) => copy[key][language === 'en' ? 1 : 0]
   const titleId = useId()
-  const [preferences,setPreferences] = useState<PushPreferences>({categories:[...pushCategories],language,zone:'UTC',quietStart:'',quietEnd:''})
+  const [preferences,setPreferences] = useState<PushPreferences>({categories:['meetings','messages'],language,zone:'UTC',quietStart:'',quietEnd:''})
   const [publicKey,setKey] = useState('')
   const [worker,setWorker] = useState<ServiceWorkerRegistration>()
   const [active,setActive] = useState(false)
   const [busy,setBusy] = useState(false)
-  const [state,setState] = useState<'loading'|'unavailable'|'unsupported'|'ios'|'ready'|'failed'>('loading')
+  const [state,setState] = useState<'loading'|'unavailable'|'unsupported'|'ios'|'ready'|'failed'|'workerUpdate'>('loading')
+  const [attempt,setAttempt]=useState(0)
   const [feedback,setFeedback] = useState<'blocked'|'invalid'|'failed'|'active'|'saved'|'off'>()
 
   useEffect(()=>{
+    setState('loading')
     let mounted = true
     const epoch = pushBindingEpoch()
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)
@@ -65,27 +69,28 @@ export default function PushControls() {
       if (!key) { setState('unavailable'); return }
       if (ios && !standalone) { setState('ios'); return }
       if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) { setState('unsupported'); return }
-      const registration = await navigator.serviceWorker.ready
+      const registration = await pushDeadline(navigator.serviceWorker.ready,4500)
       if (!mounted) return
       setWorker(registration)
       setKey(key)
       const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
       setPreferences(previous=>({...previous,zone}))
-      const subscription = await registration.pushManager.getSubscription()
+      const subscription = await pushDeadline(registration.pushManager.getSubscription())
+      const workerEpoch=await pushWorkerEpoch(registration.active)
       if (subscription) {
         const device = await pushApi({action:'state',endpoint:subscription.endpoint,language})
         if (!mounted) return
         if (device.active && device.preferences && device.binding) {
-          setActive(await bindPushWorker(registration.active,device.binding,epoch))
+          setActive(await bindPushWorker(registration.active,device.binding,epoch,workerEpoch))
           setPreferences(device.preferences)
         } else await syncPushDevice(language,false,()=>mounted)
       }
       if (mounted) setState('ready')
     }
     const timer = window.setTimeout(()=>{ if (mounted) setState(previous=>previous==='loading'?'failed':previous) },6500)
-    void start().catch(()=>{if(mounted)setState('failed')}).finally(()=>window.clearTimeout(timer))
+    void start().catch(error=>{if(mounted)setState(error instanceof Error&&error.message==='push_worker_update'?'workerUpdate':'failed')}).finally(()=>window.clearTimeout(timer))
     return ()=>{mounted=false;window.clearTimeout(timer)}
-  },[language])
+  },[language,attempt])
 
   function toggle(category: PushCategory) {
     setPreferences(previous=>({...previous,categories:previous.categories.includes(category)
@@ -104,46 +109,42 @@ export default function PushControls() {
     const epoch = pushBindingEpoch()
     let subscriptionToDiscard: PushSubscription | undefined
     try {
-      if (!active && await Notification.requestPermission() !== 'granted') { setFeedback('blocked'); return }
-      let subscription = await worker.pushManager.getSubscription()
-      if (!subscription && !active) {
-        subscription = await worker.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:encodedKey(publicKey)})
-        subscriptionToDiscard = subscription
-      }
+      if (!active && Notification.permission==='denied') { setFeedback('blocked'); return }
+      // subscribe() starts from the user's gesture, including on iOS. Do not
+      // await other work before asking the browser for its voluntary consent.
+      const subscription = active
+        ? await pushDeadline(worker.pushManager.getSubscription())
+        : await worker.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:encodedKey(publicKey)})
+      if(!active)subscriptionToDiscard=subscription??undefined
       if (!subscription) throw new Error('push')
+      if(epoch!==pushBindingEpoch())throw new Error('push_stale')
+      const workerEpoch=await pushWorkerEpoch(worker.active)
       const endpoint = subscription.endpoint
       const device = await pushApi(active
         ? {action:'preferences',endpoint,preferences}
         : {action:'enable',subscription:subscription.toJSON(),preferences})
-      if (!device.binding || !await bindPushWorker(worker.active,device.binding,epoch)) {
-        await pushApi({action:'disable',endpoint}).catch(()=>{})
+      if (!device.binding || !await bindPushWorker(worker.active,device.binding,epoch,workerEpoch)) {
+        if(subscriptionToDiscard&&device.binding&&epoch===pushBindingEpoch())
+          await pushApi({action:'disable',endpoint,binding:device.binding}).catch(()=>{})
         setActive(false)
         throw new Error('push')
       }
       setActive(true)
       setFeedback(active?'saved':'active')
     } catch {
-      await subscriptionToDiscard?.unsubscribe().catch(()=>{})
-      setFeedback('failed')
+      if(subscriptionToDiscard&&epoch===pushBindingEpoch())await pushDeadline(subscriptionToDiscard.unsubscribe()).catch(()=>{})
+      setFeedback(Notification.permission==='denied'?'blocked':'failed')
     } finally { setBusy(false) }
   }
 
   async function disable() {
     if (!worker || busy) return
-    invalidatePushBinding()
     setBusy(true)
     setFeedback(undefined)
     try {
-      const subscription = await worker.pushManager.getSubscription()
-      await bindPushWorker(worker.active,null,pushBindingEpoch())
-      let serverConfirmed = true
-      let browserConfirmed = true
-      if (subscription) {
-        await pushApi({action:'disable',endpoint:subscription.endpoint}).catch(()=>{serverConfirmed=false})
-        await subscription.unsubscribe().catch(()=>{browserConfirmed=false})
-      }
+      const removed=await detachPushDevice()
       setActive(false)
-      setFeedback(serverConfirmed && browserConfirmed?'off':'failed')
+      setFeedback(removed.worker&&removed.server&&removed.browser?'off':'failed')
     } catch { setFeedback('failed') }
     finally { setBusy(false) }
   }
@@ -151,7 +152,7 @@ export default function PushControls() {
   return <section className="account-profile-form" aria-labelledby={titleId}>
     <h2 id={titleId}><Bell size={18} aria-hidden="true"/> {text('title')}</h2>
     <p>{text('description')}</p>
-    {state !== 'ready' ? <p role="status">{text(state)}</p> : <form onSubmit={event=>{event.preventDefault();void save()}}>
+    {state !== 'ready' ? <><p role="status">{text(state)}</p>{(state==='failed'||state==='workerUpdate')&&<button type="button" className="secondary-button" onClick={()=>setAttempt(value=>value+1)}>{text('retry')}</button>}</> : <form onSubmit={event=>{event.preventDefault();void save()}}>
       <fieldset className="profile-choices" disabled={busy}>
         <legend>{text('preferences')}</legend>
         {pushCategories.map(category=><label key={category} className="choice-pill">

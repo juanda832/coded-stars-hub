@@ -28,8 +28,8 @@ export function accountView(account:PrivateAccount):ManagedAccount {
 export async function saveAccount(account:PrivateAccount) {
  await execute('INSERT INTO records(collection,id,json) VALUES(?,?,?) ON CONFLICT(collection,id) DO UPDATE SET json=excluded.json','accounts',account.id,JSON.stringify(account))
 }
-export async function directoryUsers(includeInactive=false):Promise<User[]> {
- return withDatabase(async()=>[...users.filter(user=>exampleWorkspace(currentDatabaseScope())||['admin-isa','admin-ela','admin-owner'].includes(user.id)),...(await managedAccounts()).filter(account=>account.provisioning==='ready'&&(includeInactive||account.access==='active')).map(({id,name,email,role,initials})=>({id,name,email,role,initials}))])
+export async function directoryUsers(includeInactive=false,knownAccounts?:PrivateAccount[]):Promise<User[]> {
+ return withDatabase(async()=>[...users.filter(user=>exampleWorkspace(currentDatabaseScope())||['admin-isa','admin-ela','admin-owner'].includes(user.id)),...(knownAccounts??await managedAccounts()).filter(account=>account.provisioning==='ready'&&(includeInactive||account.access==='active')).map(({id,name,email,role,initials})=>({id,name,email,role,initials}))],undefined,{readOnly:true})
 }
 export async function assertAccountAccess(user:User) {
  if(user.reviewer&&(process.env.CODED_ALLOW_REAL_ACCOUNTS==='true'||!users.some(admin=>admin.id===user.reviewer!.id&&admin.role==='admin')))throw new WorkflowError('Este recorrido ya no está disponible.',401)
@@ -41,10 +41,20 @@ export async function assertAccountAccess(user:User) {
 export async function recordAccountVisit(userId:string) {
  // Fixed staff and demo identities do not have a managed-account record.
  if (users.some(user => user.id === userId)) return
+ const shouldRecord=(account:PrivateAccount)=>account.access==='active'&&account.provisioning==='ready'&&
+   (!account.lastSeenAt||Date.now()-Date.parse(account.lastSeenAt)>3600000)
+ // This is an existing, hourly access timestamp, not an event tracker.
+ // Usual refreshes do not need an exclusive write transaction.
+ const needed=await withDatabase(async()=>{
+  const row=await queryOne('SELECT json FROM records WHERE collection=? AND id=?','accounts',userId)
+  return !!row&&shouldRecord(JSON.parse(String(row.json)) as PrivateAccount)
+ },undefined,{readOnly:true})
+ if(!needed)return
  return withDatabase(async()=>{
   const row=await queryOne('SELECT json FROM records WHERE collection=? AND id=?','accounts',userId)
   if(!row)return
   const account=JSON.parse(String(row.json)) as PrivateAccount
-  if(account.access==='active'&&account.provisioning==='ready'&&(!account.lastSeenAt||Date.now()-Date.parse(account.lastSeenAt)>3600000))await saveAccount({...account,lastSeenAt:new Date().toISOString()})
+  // Recheck in the write lock in case a parallel request already updated it.
+  if(shouldRecord(account))await saveAccount({...account,lastSeenAt:new Date().toISOString()})
  })
 }

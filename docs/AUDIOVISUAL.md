@@ -34,3 +34,7 @@ La selección se contrastó con el [canal de CODED](https://www.youtube.com/chan
 5. Si cambia el permiso o la disponibilidad, abre **Editar → Despublicar** o **Archivar**. El permiso queda visible solo para coordinación. El Hub mantiene el registro de quién lo editó y evita sobrescribir una edición más reciente.
 
 Se reutiliza el almacenamiento de Publicaciones. No hace falta una migración específica para el catálogo. Los dos roles de lectura ven únicamente los videos publicados para su público. Los cambios audiovisuales no generan avisos automáticos.
+
+## Verificación editorial · 12 de diciembre de 2026
+
+Se revisaron el [sitio de CODED](https://codededucation.com/), el [canal de CODED](https://www.youtube.com/@CodedEducation) y los cuatro enlaces audiovisuales ya incorporados mediante oEmbed: los títulos y autores correspondieron a las fuentes indicadas. La revisión no estableció derechos adicionales de inserción ni autorización de participantes en nuevas publicaciones. Se conservan las referencias acreditadas y los tutoriales propios; **no se atribuyen actividades o itinerarios adicionales ni se incorpora nuevo material de personas** sin revisión de coordinación. La biblioteca mantiene enlaces primarios y búsqueda con filtros; cualquier permiso para una publicación adicional debe registrarse como borrador antes de publicar. La reproducción sigue iniciándose por acción del usuario.

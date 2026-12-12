@@ -23,3 +23,10 @@
 @media(max-width:620px){.mentoring-banner,.mentoring-card{padding:16px}.mentoring-banner>.mentoring-actions{width:100%}}
 
 .mentoring-pagination {display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin:12px 0;color:inherit;font-size:.9rem}.mentoring-pagination button{min-height:44px}
+.mentoring-banner{padding:14px 0;gap:12px;border:0;border-bottom:1px solid #dcd2e7;background:none;border-radius:0}
+.mentoring-banner>div:nth-child(2){flex-basis:min(75%,240px)}
+.mentoring-banner h1{font-size:clamp(1.85rem,3vw,2.55rem);font-weight:750;line-height:1.15;letter-spacing:-.035em}
+.mentoring-banner p,.mentoring-note{color:#58476b}
+.mentoring-page h2{font-size:1.2rem;font-weight:750;margin:18px 0 8px}
+.mentoring-page :focus-visible,.mentoring-dialog :focus-visible{outline:3px solid #7143b5;outline-offset:2px}
+@media(max-width:420px){.mentoring-banner{padding:10px 0}.mentoring-icon{width:36px;height:36px}.mentoring-banner h1{font-size:1.75rem}}

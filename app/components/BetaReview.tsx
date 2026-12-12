@@ -1,9 +1,11 @@
 'use client'
-import { systemMessage, uiPhrase, uiText } from '@/lib/ui-language'
+import { systemMessage, uiLanguage, uiPhrase, uiText } from '@/lib/ui-language'
 import {useId,useState,type KeyboardEvent} from 'react'
 import {ArrowRight,Check,CheckCircle2,CalendarDays,Presentation,UserRound,Users,MessageSquarePlus} from 'lucide-react'
 import type {HubData,PresentationOutcome,Role} from '@/lib/types'
 import {routeHash} from '@/lib/navigation'
+import {permittedReviewTour,reviewTourSteps,reviewTourPosition,type ReviewTour} from '@/lib/review-tour'
+import './guided-review.css'
 import type {HubAction} from './StarExperience'
 
 const labels={get admin() { return uiText("Administración") },get host() { return uiText("Anfitrión") },star:'Coded Star'}
@@ -12,13 +14,14 @@ const checklists:Record<Role,string[]>={
  host:['Enviar los cinco datos de una JDP a coordinación y comprobar su estado.','Abrir una reunión propia y revisar la fecha, el horario y las indicaciones.','Ver el Star confirmado, sin acceso a los demás candidatos.','Responder una pregunta y actualizar las indicaciones.','Completar el seguimiento cuando termine la reunión.'],
  star:['Cambiar la zona horaria y encontrar una reunión.','Enviar una solicitud y comprobar que queda en revisión.','Revisar una confirmación y encontrar el enlace de acceso.','Hacer una pregunta y completar el seguimiento después de la reunión.'],
 }
-export async function openReview(role:Role|'exit',onError:(message:string)=>void,{prepareWalkthrough,presentationId,meetingId,finishCase,showResults,showPreparation}:{prepareWalkthrough?:PresentationOutcome;presentationId?:string;meetingId?:string;finishCase?:boolean;showResults?:boolean;showPreparation?:boolean}={}) {
+export async function openReview(role:Role|'exit',onError:(message:string)=>void,{prepareWalkthrough,prepareTour,presentationId,meetingId,finishCase,showResults,showPreparation}:{prepareWalkthrough?:PresentationOutcome;prepareTour?:ReviewTour;presentationId?:string;meetingId?:string;finishCase?:boolean;showResults?:boolean;showPreparation?:boolean}={}) {
  try{
-  const response=await fetch('/api/review-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role,...(prepareWalkthrough?{prepareWalkthrough}:{}),...(finishCase?{finishCase:meetingId}:{})})})
+  const response=await fetch('/api/review-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role,...(prepareWalkthrough?{prepareWalkthrough}:{}),...(prepareTour?{prepareTour}:{}),...(finishCase?{finishCase:meetingId}:{})})})
   const result=await response.json();if(!response.ok)throw new Error(result.error)
   const caseId=role==='exit'?undefined:result.meetingId||meetingId
   const params=new URLSearchParams({recorrido:role})
   if(caseId)params.set('caso',caseId)
+  if(role!=='exit'&&prepareTour)params.set('tour',prepareTour)
   if(role!=='exit'&&(result.presentationId||presentationId))params.set('demostracion',result.presentationId||presentationId)
   const section=role==='exit'?'Revisión beta':finishCase||showResults?'Seguimiento':showPreparation?'Preparación':caseId?(role==='admin'?'Solicitudes':'Reuniones'):(result.presentationId||presentationId)?'Reuniones':'Inicio'
   window.location.href='/?'+params.toString()+routeHash(section)
@@ -37,6 +40,7 @@ export function ReviewBanner({data,action}:{data:HubData;action:HubAction}) {
  if(!data.user.reviewer)return null
  const presentation=data.presentationCases?.find(record=>record.id===presentationId)
  const meeting=data.meetings.find(item=>item.id===(presentation?.meetingId||caseId))
+ const tour=typeof window==='undefined'?undefined:permittedReviewTour(new URLSearchParams(window.location.search).get('tour'),data.user.role)
  async function change(role:Role|'exit'){
   setBusy(true);setError('');await openReview(role,setError,{meetingId:meeting?.id,presentationId:presentation?.id});setBusy(false)
  }
@@ -46,6 +50,7 @@ export function ReviewBanner({data,action}:{data:HubData;action:HubAction}) {
   await openReview('admin',setError,{meetingId:meeting.id,finishCase:meeting.status!=='completed',showResults:true,presentationId:presentation?.id})
   setBusy(false)
  }
+ if(tour&&!presentation&&!caseId)return <GuidedReviewBanner tour={tour} busy={busy} error={error} onExit={()=>void change('exit')}/>
  if(presentation&&!presentation.meetingId)return <aside className="review-demo-banner" aria-label={uiText("Caso de demostración")} aria-busy={busy}>
   <div className="review-demo-title"><span>{uiText("Demostración · Datos ficticios")}</span><b>{presentation.schoolName}</b></div>
   <button type="button" className="secondary-button review-demo-exit" disabled={busy} onClick={()=>void change('exit')}>{uiText("Volver a mi cuenta")}</button>
@@ -84,6 +89,18 @@ export function ReviewBanner({data,action}:{data:HubData;action:HubAction}) {
   <button type="button" className="secondary-button" disabled={busy} onClick={()=>void change('exit')}>{uiText("Volver a mi cuenta")}</button>
  </aside>
 }
+function GuidedReviewBanner({tour,busy,error,onExit}:{tour:ReviewTour;busy:boolean;error:string;onExit:()=>void}){
+ const en=uiLanguage()==='en',items=reviewTourSteps(tour)
+ const active=typeof window==='undefined'?0:reviewTourPosition(tour,window.location.hash)
+ const current=items[active]
+ const link=(index:number)=>routeHash(items[index].section,items[index].view)
+ return <aside className="guided-review-banner" aria-label={en?'Guided fictional review':'Recorrido guiado ficticio'}>
+  <div className="guided-review-head"><div><span>{en?'DEMO · FICTIONAL DATA':'DEMO · DATOS FICTICIOS'}</span><b>{tour==='star'?(en?'Star tour · 3 min':'Recorrido Star · 3 min'):(en?'Institutional tour · 5 min':'Recorrido institucional · 5 min')}</b></div><button className="secondary-button" type="button" disabled={busy} onClick={onExit}>{uiText('Volver a mi cuenta')}</button></div>
+  {current?<><p role="status"><strong>{en?'Step':'Paso'} {active+1} / {items.length} · {current.title[en?1:0]}</strong><br/>{current.hint[en?1:0]}</p><div className="guided-review-actions">{active>0&&<a className="secondary-button" href={link(active-1)}>{en?'Previous':'Anterior'}</a>}{active<items.length-1?<a className="primary" href={link(active+1)}>{en?'Next step':'Siguiente paso'} <ArrowRight size={16} aria-hidden="true"/></a>:<button type="button" className="primary" disabled={busy} onClick={onExit}>{en?'Finish tour':'Terminar recorrido'}</button>}</div></>:<p>{en?'You are outside the suggested steps.':'Estás fuera de los pasos sugeridos.'} <a className="text-link" href={link(0)}>{en?'Return to the tour':'Retomar recorrido'}</a></p>}
+  <details><summary>{en?'See all steps':'Ver todos los pasos'}</summary><nav aria-label={en?'Tour steps':'Pasos del recorrido'}>{items.map((step,index)=><a key={index} href={link(index)} aria-current={index===active?'step':undefined}>{index+1}. {step.title[en?1:0]}</a>)}</nav></details>
+  {error&&<p role="alert" className="error">{error}</p>}
+ </aside>
+}
 const reviewTabs = [
  ['guide', 'Cómo empezar'],
  ['tests', 'Qué probar'],
@@ -97,7 +114,7 @@ export default function BetaReview({data,busy,error,action}:{data:HubData;busy:b
  const [filter,setFilter]=useState('all'),[form,setForm]=useState(()=>({kind:'error',title:'',detail:'',section:'',requestId:crypto.randomUUID()}))
  const id=useId(),contributions=data.betaContributions||[],admin=data.user.role==='admin'
  const canStart=admin&&!data.user.reviewer&&!data.accountPolicy?.allowReal
- async function start(profile:Role,prepareWalkthrough?:PresentationOutcome){setStarting(true);setReviewError('');await openReview(profile,setReviewError,{prepareWalkthrough});setStarting(false)}
+ async function start(profile:Role,prepareWalkthrough?:PresentationOutcome,prepareTour?:ReviewTour){setStarting(true);setReviewError('');await openReview(profile,setReviewError,{prepareWalkthrough,prepareTour});setStarting(false)}
  function selectTab(next: ReviewTab, focus = false) {
   setTab(next)
   if (focus) document.getElementById(id+'-tab-'+next)?.focus()
@@ -129,6 +146,7 @@ export default function BetaReview({data,busy,error,action}:{data:HubData;busy:b
     <div className="beta-presentation">
      <div className="beta-presentation-icon" aria-hidden="true"><Presentation size={26}/></div>
      <div>
+      <span className="guided-review-kicker">{uiLanguage()==='en'?'OPERATIONS · 5 MIN':'OPERACIÓN · 5 MIN'}</span>
       <h2>{uiText("De la solicitud al testimonio")}</h2>
       <p>{uiText("El Hub reúne la agenda de Jornadas de Padres, las solicitudes de los Stars y el seguimiento de cada reunión.")}</p>
       {canStart&&<div className="beta-demo-options">
@@ -143,6 +161,10 @@ export default function BetaReview({data,busy,error,action}:{data:HubData;busy:b
       {reviewError&&<p className="error" role="alert">{reviewError}</p>}
      </div>
     </div>
+    {canStart&&<div className="guided-review-options">
+      <article><span className="guided-review-kicker">{uiLanguage()==='en'?'STAR · 3 MIN':'STAR · 3 MIN'}</span><h3>{uiLanguage()==='en'?'Life as a Star':'La experiencia del Star'}</h3><p>{uiLanguage()==='en'?'Home, opportunities, Academy, media, journey and installation.':'Inicio, oportunidades, Academia, experiencias, trayectoria e instalación.'}</p><button className="secondary-button" type="button" disabled={starting||busy} onClick={()=>void start('star',undefined,'star')}>{uiLanguage()==='en'?'Open Star tour':'Abrir recorrido Star'} <ArrowRight size={16} aria-hidden="true"/></button></article>
+      <article><span className="guided-review-kicker">{uiLanguage()==='en'?'INSTITUTIONAL · 5 MIN':'INSTITUCIONAL · 5 MIN'}</span><h3>{uiLanguage()==='en'?'Academy and reporting':'Academia e informes'}</h3><p>{uiLanguage()==='en'?'Coordination, workshops, projects, cohorts, resources, surveys and reports.':'Coordinación, talleres, proyectos, generaciones, recursos, encuestas e informes.'}</p><button className="secondary-button" type="button" disabled={starting||busy} onClick={()=>void start('admin',undefined,'institutional')}>{uiLanguage()==='en'?'Open institutional tour':'Abrir recorrido institucional'} <ArrowRight size={16} aria-hidden="true"/></button></article>
+    </div>}
     <div className="beta-presentation-roles" aria-label={uiText("Qué hace cada perfil")}>
      <article><CalendarDays size={21} aria-hidden="true"/><h3>{uiText("Coordinación")}</h3><p>{uiText("Registra la JDP, revisa las solicitudes y confirma a un solo Star.")}</p></article>
      <article><Users size={21} aria-hidden="true"/><h3>Coded Star</h3><p>{uiText("Ve el horario local, solicita participar y prepara su testimonio al quedar confirmado.")}</p></article>

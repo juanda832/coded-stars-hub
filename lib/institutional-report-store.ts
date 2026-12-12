@@ -4,7 +4,7 @@ import { withHubStore } from './review-session'
 import { records, registrations } from './store'
 import { assertAccountAccess } from './user-directory'
 import { WorkflowError } from './workflow-error'
-import type { User, Meeting, MeetingReport } from './types'
+import type { User, Meeting, MeetingReport, BetaContribution } from './types'
 import type { Opportunity } from './opportunities'
 import { activityReport } from './activities-store'
 import { generationReport } from './generations-store'
@@ -12,14 +12,14 @@ import { resourceMetrics } from './resources-store'
 import { projectMetrics } from './projects-store'
 import { surveyReport } from './surveys-store'
 import { mentoringReport } from './mentoring-store'
-import { inPeriod, summarizeJdp, type ReportPeriod } from './institutional-report'
+import { inPeriod, summarizeJdp, pilotMeasures, type ReportPeriod } from './institutional-report'
 
 export async function institutionalReport(user: User, period: ReportPeriod) {
   if (user.role!=='admin') throw new WorkflowError('Sin permiso.',403)
   return withHubStore(user,async()=>{
     await assertAccountAccess(user)
     const {start,end}=period
-    const [meetings,applications,reports,assignmentEvents,activities,generations,resources,projects,surveys,mentoring,opportunities,portfolioReviews]=await Promise.all([
+    const [meetings,applications,reports,assignmentEvents,activities,generations,resources,projects,surveys,mentoring,opportunities,portfolioReviews,feedbackContributions]=await Promise.all([
       records<Meeting>('meetings'),
       registrations(),
       records<MeetingReport>('reports'),
@@ -32,6 +32,7 @@ export async function institutionalReport(user: User, period: ReportPeriod) {
       mentoringReport(start,end),
       records<Opportunity>('opportunities'),
       records<{state:string;updatedAt:string}>('star_portfolio_review'),
+      records<Pick<BetaContribution,'kind'|'createdAt'>>('beta_contributions'),
     ])
     const assignments=Object.fromEntries(assignmentEvents.map(row=>[String(row.meetingId),Number(row.total)]))
     const total=(field:keyof (typeof activities)[number],rows=activities)=>rows.reduce((n,item)=>n+Number(item[field]??0),0)
@@ -40,10 +41,12 @@ export async function institutionalReport(user: User, period: ReportPeriod) {
       category,
       requests:activities.filter(item=>item.category===category).reduce((n,a)=>n+a.requests,0)
     }))
+    const jdp=summarizeJdp(meetings,applications,reports,assignments,period)
+    const pilot=pilotMeasures(jdp,total('attended',heldActivities),projects.participants,feedbackContributions.filter(item=>item.kind==='error'&&inPeriod(item.createdAt,period)).length)
     return {
       period,
       generatedAt:new Date().toISOString(),
-      jdp:summarizeJdp(meetings,applications,reports,assignments,period),
+      jdp,pilot,
       activities:{scheduled:activities.length, completed:heldActivities.length, cancelled:activities.filter(a=>a.status==='cancelled').length,
         applications:total('requests'),confirmed:total('confirmed'),attended:total('attended',heldActivities),absent:total('absent',heldActivities),
         unrecorded:total('unrecorded',heldActivities),evaluations:total('evaluationCount',heldActivities),

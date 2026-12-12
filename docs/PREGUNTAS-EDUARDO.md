@@ -18,3 +18,10 @@
 | ¿Escala a más sedes? | Se pueden usar distintas zonas horarias y gestionar programas en la misma plataforma. Antes de aumentar el alcance hay que medir concurrencia, volumen histórico y soporte. La beta protege operaciones concurrentes con transacciones y una restricción en PostgreSQL. |
 
 Las hipótesis de adopción son temas para medir, no resultados del piloto. [Propuesta de piloto](PILOTO-INSTITUCIONAL.md)
+
+## Consolidación · preguntas adicionales
+
+- **¿Qué personaliza el Inicio?** Reglas verificables: próxima JDP confirmada, compromisos, estados e intereses elegidos por el Star. No se infiere personalidad ni se consulta un modelo de IA.
+- **¿Cómo se mide la adopción?** Agregados derivados de las JDP, talleres, proyectos y aportes existentes, más observación voluntaria del piloto. Diferenciamos solicitud, confirmación, asistencia y testimonio; no estimamos ahorros ni uso real antes de medir.
+- **¿Qué significa instalación?** Es una PWA desde el navegador compatible, no una aplicación de tienda. El contenido privado no se guarda en la caché del worker; las escrituras requieren conexión.
+- **¿Qué preparó Juan para defenderlo?** Tres recorridos, un guion de presentación y una guía que conecta cada tecnología con su archivo y una prueba. Véase [guía técnica](DEFENSA-JUAN-DANIEL.md).

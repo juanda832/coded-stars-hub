@@ -9,12 +9,13 @@ import { uiLanguage } from '@/lib/ui-language'
 import ShareHub from './ShareHub'
 import './academy.css'
 
-const Activities=dynamic(()=>import('./Activities'))
-const Resources=dynamic(()=>import('./Resources'))
-const Generations=dynamic(()=>import('./Generations'))
-const Projects=dynamic(()=>import('./Projects'))
-const Surveys=dynamic(()=>import('./Surveys'))
-const Mentoring=dynamic(()=>import('./Mentoring'))
+const ModuleLoading=()=> <p className="academy-load" role="status">{uiLanguage()==='en'?'Loading section…':'Cargando sección…'}</p>
+const Activities=dynamic(()=>import('./Activities'),{loading:ModuleLoading})
+const Resources=dynamic(()=>import('./Resources'),{loading:ModuleLoading})
+const Generations=dynamic(()=>import('./Generations'),{loading:ModuleLoading})
+const Projects=dynamic(()=>import('./Projects'),{loading:ModuleLoading})
+const Surveys=dynamic(()=>import('./Surveys'),{loading:ModuleLoading})
+const Mentoring=dynamic(()=>import('./Mentoring'),{loading:ModuleLoading})
 
 const entries=[
   {key:'Talleres',en:'Workshops',icon:CalendarDays,desc:'Actividades, fechas e inscripciones.',english:'Activities, schedules and registrations.'},
@@ -22,7 +23,7 @@ const entries=[
   {key:'Proyectos',en:'Projects',icon:FolderKanban,desc:'Colabora y lleva tu equipo a un objetivo común.',english:'Work together towards a shared goal.'},
   {key:'Generaciones',en:'Generations',icon:UsersRound,desc:'Tu generación y experiencia en el programa.',english:'Your generation and program experience.'},
   {key:'Encuestas',en:'Surveys',icon:ClipboardList,desc:'Comparte tus necesidades y opiniones.',english:'Share your needs and feedback.'},
-  {key:'Mentorías',en:'Mentoring',icon:GraduationCap,desc:'Recorrido de mentoría supervisada.',english:'Supervised mentorship walkthrough.'},
+  {key:'Mentorías',en:'Mentoring',icon:GraduationCap,desc:'Solo demostración · mentorías supervisadas.',english:'Demo only · supervised mentorship.'},
 ] as const
 export default function Academy({data,zone,view,onView,onReview}:{data:HubData;zone:string;view:string;onView:(view:string)=>void;onReview:()=>void}) {
   const en=uiLanguage()==='en'
@@ -33,18 +34,18 @@ export default function Academy({data,zone,view,onView,onReview}:{data:HubData;z
   const destination=allowed.find(entry=>entry.key===view)
   const activeView=destination?.key
   const title=en?'Academy':'Academia'
-  const description=host?(en?'Educational resources and community feedback.':'Recursos educativos y encuestas de la comunidad.'):(en?'Workshops, resources and projects for your growth.':'Talleres, recursos y proyectos para seguir creciendo.')
+  const description=admin?(en?'Manage workshops, projects, resources and student feedback.':'Gestiona talleres, proyectos, recursos y retroalimentación.'):host?(en?'Educational resources and community feedback.':'Recursos educativos y encuestas de la comunidad.'):(en?'Workshops, resources and projects for your growth.':'Talleres, recursos y proyectos para seguir creciendo.')
   return <div className="academy-shell">
     {destination ? <div className="academy-back">
       <button className="secondary-button" onClick={()=>onView('')}><ChevronLeft size={17} aria-hidden="true"/>{en?'Academy':'Academia'}</button>
       </div>:<header className="academy-hero">
         <div><span className="academy-eyebrow"><Sparkles size={17} aria-hidden="true"/> CODED Stars</span><h1>{title}</h1><p>{description}</p></div>
-        <div className="academy-hero-image"><Image src="/photos/tokyo-akihabara-v1.jpg" alt="" fill sizes="(max-width:650px) 0px, 460px"/></div>
+        <div className="academy-hero-image"><Image src="/photos/tokyo-akihabara-v1.jpg" alt="" fill sizes="(max-width:760px) 1px, 460px"/><a className="academy-credit" href="/photo-credits">{en?'Reference photo':'Foto de referencia'}</a></div>
       </header>}
     {!destination&&<>
       <div className="academy-module-grid">{allowed.filter(entry=>entry.key!=='Mentorías'||(demos&&!host)||admin).map(({key,en:english,desc,english:englishDesc,icon:Icon})=><button key={key} className="academy-module" onClick={()=>key==='Mentorías'&&!demos?onReview():onView(key)}>
         <span className="academy-module-icon"><Icon size={22} aria-hidden="true"/></span><strong>{en?english:key}</strong>
-        <span>{en?englishDesc:desc}</span><ArrowUpRight className="academy-module-arrow" size={18} aria-hidden="true"/>
+        <span>{admin?({Talleres:en?'Publish and manage registrations.':'Publica y gestiona inscripciones.',Recursos:en?'Review and organize the library.':'Revisa y organiza la biblioteca.',Proyectos:en?'Supervise teams and deliverables.':'Supervisa equipos y entregables.',Generaciones:en?'Manage cohorts and membership.':'Gestiona generaciones y membresías.',Encuestas:en?'Publish surveys and review results.':'Publica y consulta resultados.','Mentorías':en?englishDesc:desc}[key]):en?englishDesc:desc}</span><ArrowUpRight className="academy-module-arrow" size={18} aria-hidden="true"/>
       </button>)}</div>
       {admin&&<ShareHub/>}
     </>}

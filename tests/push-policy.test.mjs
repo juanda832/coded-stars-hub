@@ -72,3 +72,19 @@ test('service worker discards revoked bindings and renders static copy only',asy
   assert.doesNotMatch(JSON.stringify(notifications),/PRIVATE-X|private\.example|binding-of-the-current/)
   assert.match(JSON.stringify(notifications),/Open the Hub/)
 })
+
+test('a push being displayed cannot survive concurrent device revocation',async()=>{
+  const dispatchers=new Map(),closed=[]
+  let binding='old-binding'
+  const self={addEventListener:(type,fn)=>dispatchers.set(type,fn),registration:{
+    showNotification:async()=>{binding=undefined},
+    getNotifications:async({tag})=>[{tag,close:()=>closed.push(tag)}],
+  }}
+  const sandbox=vm.createContext({self,fixture:()=>binding})
+  vm.runInContext(await readFile(new URL('../public/hub-worker.js',import.meta.url),'utf8'),sandbox)
+  vm.runInContext('pushBinding = async () => fixture()',sandbox)
+  let complete
+  dispatchers.get('push')({data:{json:()=>({binding:'old-binding',tag:'c'.repeat(32),language:'es'})},waitUntil:p=>{complete=p}})
+  await complete
+  assert.deepEqual(closed,['hub-'+'c'.repeat(32)])
+})

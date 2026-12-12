@@ -81,7 +81,9 @@ export async function pushDeviceAction(user: User, body: Record<string, unknown>
     return {active:true,binding:device.binding,preferences}
   }
   if (action === 'disable') {
-    if (device?.userId === user.id) await remove(devices,id)
+    // A failed/obsolete bind may clean up exactly the server association it
+    // created, never a newer one registered while the request was in flight.
+    if (device?.userId === user.id && (body.binding===undefined||body.binding===device.binding)) await remove(devices,id)
     return {active:false}
   }
   if (action === 'preferences') {

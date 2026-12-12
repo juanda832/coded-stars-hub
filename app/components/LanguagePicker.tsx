@@ -17,7 +17,7 @@ export default function LanguagePicker() {
     window.location.reload()
   }
 
-  return <button type="button" className="ui-language-picker" onClick={changeLanguage} aria-label={label} title={label}>
+  return <button type="button" className="ui-language-picker" onClick={changeLanguage} aria-label={next.toUpperCase()+' · '+label} title={label}>
     <Languages size={17} aria-hidden="true"/>
     <span lang={next}>{next.toUpperCase()}</span>
   </button>

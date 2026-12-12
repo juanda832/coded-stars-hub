@@ -45,3 +45,37 @@ export function readRoute(hash:string,role:Role) {
  if(section==='Academia'&&role==='host'&&!['Recursos','Encuestas'].includes(view))view=''
  return {section,view}
 }
+
+/** Group only the existing authorized routes. Labels are headings, not competing
+ * destination pages, so bookmarks and old links continue to resolve. */
+export type HubNavGroup = {id:string;heading?:[string,string];sections:string[];collapse?:boolean;defaultOpen?:boolean}
+export function hubNavGroups(role:Role,{reviewing=false,demoRecords=false}={}):HubNavGroup[]{
+ const overview={id:'overview',sections:['Inicio','Mensajes']}
+ const account=['Mi cuenta','Asistente','Revisión beta',...(demoRecords&&role==='star'?['Constancias de demostración']:[])]
+ if(role==='star')return [
+  overview,
+  {id:'participation',heading:['Participar','Participate'],sections:['Reuniones','Mis solicitudes','Preparación','Mi experiencia'],collapse:true,defaultOpen:true},
+  {id:'learning',sections:['Academia','Mi trayectoria']},
+  {id:'community',heading:['Comunidad','Community'],sections:['Oportunidades','Publicaciones'],collapse:true},
+  {id:'account',heading:['Cuenta y ayuda','Account and help'],sections:account,collapse:true},
+ ]
+ if(role==='host')return [
+  overview,
+  {id:'meetings',heading:['Mis JDP','My JDPs'],sections:['Reuniones','Participante','Resultados'],collapse:true,defaultOpen:true},
+  {id:'learning',sections:['Academia']},
+  {id:'community',heading:['Comunidad','Community'],sections:['Oportunidades','Publicaciones'],collapse:true},
+  {id:'account',heading:['Cuenta y ayuda','Account and help'],sections:account,collapse:true},
+ ]
+ return [
+  overview,
+  {id:'coordination',heading:['Coordinar JDP','Coordinate JDPs'],sections:['Reuniones','Solicitudes','Seguimiento'],collapse:true,defaultOpen:true},
+  {id:'learning',sections:['Academia']},
+  {id:'community',heading:['Comunidad','Community'],sections:['Oportunidades','Publicaciones'],collapse:true},
+  {id:'management',heading:['Gestión y resultados','Management and outcomes'],sections:['Estadísticas','Revisar trayectoria',...(!reviewing?['Cuentas']:[]),'Revisión beta',...(demoRecords?['Constancias de demostración']:[])],collapse:true,defaultOpen:!reviewing},
+  {id:'account',heading:['Cuenta y ayuda','Account and help'],sections:['Mi cuenta','Asistente'],collapse:true},
+ ]
+}
+export function academySearchViews(role:Role,demoRecords:boolean):string[]{
+ if(role==='host')return ['Recursos','Encuestas']
+ return ['Talleres','Proyectos','Recursos','Generaciones','Encuestas',...(demoRecords||role==='admin'?['Mentorías']:[])]
+}

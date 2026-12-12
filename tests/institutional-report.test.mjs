@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { reportPeriod, summarizeJdp, institutionalCsv } from '../lib/institutional-report.ts'
+import { reportPeriod, summarizeJdp, institutionalCsv, pilotMeasures } from '../lib/institutional-report.ts'
 
 test('period bounds are inclusive by date, reject invalid dates and overlong ranges',()=>{
   assert.equal(reportPeriod('2026-12-01','2026-12-31').end,'2027-01-01T00:00:00.000Z')
@@ -43,4 +43,10 @@ test('elapsed JDP with a report counts without forcing closed status',()=>{
  assert.equal(value.reportable,1)
  assert.equal(value.held,1)
  assert.equal(value.upcoming,0)
+})
+
+test('pilot aggregates distinguish recorded applicant participation from testimony and do not infer analytics',()=>{
+ const result=pilotMeasures({uniqueApplicants:4,confirmations:2,reportedTestimony:1},3,2,0)
+ assert.deepEqual(result,{applicants:4,confirmations:2,testimonies:1,workshopAttendance:3,projectParticipants:2,reportedErrors:0})
+ assert.equal('activeUsers' in result,false)
 })

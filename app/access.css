@@ -1,0 +1,43 @@
+/* Dedicated access screen: no agenda, portfolio, academy or admin stylesheet. */
+.access-review{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100dvh;background:#fff}
+.access-review .access-story{display:flex;min-width:0;flex-direction:column;justify-content:space-between;gap:32px;padding:clamp(28px,4vw,58px);background:#30204b;color:#fff;overflow:hidden}
+.access-review .brand{display:inline-flex;align-items:flex-start;flex-direction:column;gap:6px;width:fit-content}
+.access-review .brand img{display:block;width:132px;height:auto;max-width:100%}
+.access-review .hub-wordmark{font-size:10px;letter-spacing:.19em;font-weight:750;text-transform:uppercase;color:#3e2c52;line-height:1.2}
+.access-review .brand-dot{display:inline-block;width:6px;height:6px;background:#762ce1;border-radius:50%;margin-inline:6px 1px;vertical-align:middle}
+.access-review .access-story>.brand{padding:13px 18px;background:#fff;border-radius:11px}
+.access-review .access-story-copy{max-width:720px;margin:auto 0}
+.access-review .access-display-title{font-family:'Plus Jakarta Sans','DM Sans',sans-serif;max-width:650px;font-size:clamp(40px,4.7vw,70px);font-weight:750;line-height:1.13;letter-spacing:-.05em;margin:0 0 16px;color:#fff}
+.access-review .access-story-copy>p:not(.access-display-title){max-width:520px;color:#e7dced;font-size:clamp(14px,1.25vw,18px);line-height:1.65;margin:0 0 28px}
+.access-review .access-community-art{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;width:100%;height:clamp(180px,28vw,330px);border-radius:14px;overflow:hidden}
+.access-review .destination-photo-panel{position:relative;min-width:0;overflow:hidden;background:#452f61}
+.access-review .destination-photo-panel>img{width:100%;height:100%;object-fit:cover;display:block}
+.access-review .destination-photo-panel>span{position:absolute;bottom:8px;left:8px;right:8px;width:fit-content;max-width:calc(100% - 16px);padding:5px 7px;background:#1d1833da;color:#fff;font-size:10px;font-weight:650;border-radius:6px;overflow-wrap:anywhere}
+.access-review .access-footnote{font-size:12px;color:#e7dced;margin:0;line-height:1.5}
+.access-review .access-form-side{display:flex;align-items:center;justify-content:center;min-width:0;padding:60px clamp(24px,5vw,74px) 36px;background:#fff}
+.access-review .personal-access-card{width:min(100%,410px)}
+.access-review .access-mobile-brand{display:none}
+.access-review .personal-access-card>h1{font-family:'Plus Jakarta Sans','DM Sans',sans-serif;font-size:clamp(28px,3vw,36px);font-weight:750;letter-spacing:-.045em;line-height:1.2;margin:0 0 12px;color:#2f1d40}
+.access-review .personal-access-card>p{font-size:14px;line-height:1.6;color:#594867;margin:0 0 24px}
+.access-review .personal-access-root,.access-review .personal-access-box{width:100%!important;max-width:100%!important}
+.access-review .cl-cardBox{box-shadow:0 8px 24px #25163214!important;border:1px solid #e6e0ed}
+.access-review .access-widget-loading{min-height:152px;border-radius:14px;background:#f6f3f9;color:#594867;display:grid;place-items:center;font-size:14px;padding:16px;text-align:center}
+.access-review .sign-in-help{margin-top:16px;border-top:1px solid #e7e0ed;padding-top:4px;color:#4f3867}
+.access-review .sign-in-help summary{min-height:44px;align-content:center;padding-block:11px;font-size:13px;font-weight:700}
+.access-review .sign-in-help p{font-size:13px;color:#594867;line-height:1.65;margin:0 0 12px}
+.access-review .personal-access-card>.access-privacy{margin:18px 0 0;padding-top:15px;border-top:1px solid #eae3f0;font-size:12px;line-height:1.55;color:#695779}
+.access-review :is(.primary,.secondary){display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;padding:10px 15px;font-weight:650;text-decoration:none;text-align:center;line-height:1.5}
+.access-review .primary{background:#6600c8;border:1px solid #6600c8;color:white}
+.access-review .secondary{background:white;color:#48236f;border:1px solid #ddd2eb;margin-top:12px}
+.access-review .full{width:100%}
+@media(max-width:760px){
+ .access-review{display:block;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+ .access-review .access-story{display:none}
+ .access-review .access-form-side{padding:68px max(20px,env(safe-area-inset-right,0px)) 28px max(20px,env(safe-area-inset-left,0px));min-height:100dvh;align-items:flex-start}
+ .access-review .access-mobile-brand{display:block;margin-bottom:22px}
+ .access-review .access-mobile-brand .brand img{width:120px}
+ .access-review .personal-access-card>h1{font-size:28px}
+ .access-review .personal-access-card>p{font-size:13px;margin-bottom:18px}
+ .access-review .personal-access-card>.access-privacy{font-size:12px}
+}
+@media(max-width:360px){.access-review .access-form-side{padding-inline:14px}}

@@ -23,3 +23,7 @@ Los cambios de JDP reúnen y envían los avisos después de guardar la operació
 ## Pruebas aisladas
 
 `pnpm test` cubre validación de URL, filtros, horarios y la respuesta del worker ante una asociación incorrecta. Ejecuta `pnpm exec node --conditions=react-server --import tsx tests/push-storage.integration.ts` para probar aislamiento por cuenta, cifrado VAPID, preferencias, carrera de reclamos, recordatorios, bajas y respuesta 410 con una base SQLite nueva y un transporte interceptado. Una prueba del proveedor y la notificación del sistema operativo requiere identidades y dispositivos autorizados.
+
+## Consolidación de diciembre de 2026
+
+Las preferencias iniciales se limitan a reuniones y mensajes; el resto se elige de forma voluntaria. El worker mantiene una revisión (epoch) de la asociación de dispositivo; una pestaña antigua no puede volver a establecer una asociación invalidada por otra. Las operaciones con dispositivo tienen plazo de espera, y la interfaz distingue la supresión local de la revocación remota, sin prometer eliminación que no haya podido verificar. No se activa un ejecutor. Consulta [las alternativas y el procedimiento de recuperación](SEGURIDAD-RECUPERACION.md#recordatorios-alternativas-sin-contratos-nuevos).

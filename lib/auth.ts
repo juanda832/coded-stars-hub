@@ -24,8 +24,16 @@ export async function currentUser(ignoreReview=false): Promise<User | null> {
   const {auth,currentUser:clerkUser}=await import('@clerk/nextjs/server')
   const session=await auth()
   if(!session.isAuthenticated)return null
-  const user=resolvePersonalUser(await clerkUser(),await directoryUsers())
+  const [identity,directory]=await Promise.all([clerkUser(),directoryUsers()])
+  const user=resolvePersonalUser(identity,directory)
   if(user)await recordAccountVisit(user.id)
   return reviewedUser(user,ignoreReview)
  }
- const raw=(await cookies()).get('coded_session')?.value; if (!raw) return null; const [id, expiry, sig]=raw.split('.'); if (!id || !expiry || !sig || Number(expiry)<Date.now()) return null; const expected=Buffer.from(sign(`${id}.${expiry}`),'hex'); const actual=Buffer.from(sig,'hex'); if (expected.length!==actual.length || !timingSafeEqual(expected,actual)) return null; return reviewedUser((await directoryUsers()).find(u=>u.id===id) ?? null,ignoreReview) }
+ const raw=(await cookies()).get('coded_session')?.value
+ if(!raw)return null
+ const [id,expiry,sig,...extra]=raw.split('.'),expires=Number(expiry)
+ if(!id||extra.length||!/^[0-9]+$/.test(expiry||'')||!Number.isSafeInteger(expires)||expires<=Date.now()||!/^[a-f0-9]{64}$/.test(sig||''))return null
+ const expected=Buffer.from(sign(`${id}.${expiry}`),'hex'),actual=Buffer.from(sig,'hex')
+ if(!timingSafeEqual(expected,actual))return null
+ return reviewedUser((await directoryUsers()).find(u=>u.id===id)??null,ignoreReview)
+}

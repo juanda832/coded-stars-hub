@@ -2,6 +2,7 @@
 import { useContext, useEffect, useRef, useState, type FormEvent } from 'react'
 import { BookOpen, Bookmark, ExternalLink, Plus, Search, Sparkles } from 'lucide-react'
 import type { HubData } from '@/lib/types'
+import { matchesAcademySearch } from '@/lib/academy-ui'
 import { resourceCategories, resourceLevels, resourceTypes, resourceLanguages, resourceOrigins, resourceCosts, orderedResources, type AcademicResource } from '@/lib/resources'
 import { LanguageContext } from './LanguagePicker'
 import Dialog from './Dialog'
@@ -30,7 +31,8 @@ function safeError(error:unknown,t:T){
 }
 
 function ResourceEditor({item,t,busy,error,stale,onRefresh,onClose,onSave}:{item:AcademicResource|null;t:T;busy:boolean;error:string;stale:boolean;onRefresh:()=>void;onClose:()=>void;onSave:(payload:Record<string,unknown>)=>void}){
- const fields=(key:string,label:string,defaultValue='',type='text',required=false)=> <label>{label}<input name={key} type={type} defaultValue={defaultValue} required={required}/></label>
+ const limits:Record<string,number>={title:140,englishTitle:140,organization:130,costNote:300,englishCostNote:300,link:1200,source:1200}
+ const fields=(key:string,label:string,defaultValue='',type='text',required=false)=> <label>{label}<input name={key} type={type} defaultValue={defaultValue} required={required} maxLength={limits[key]}/></label>
  const options=(key:string,title:string,values:readonly string[],value?:string)=><label>{title}<select name={key} defaultValue={value??values[0]}>{values.map(option=><option key={option} value={option}>{label(option,t)}</option>)}</select></label>
  function submit(event:FormEvent<HTMLFormElement>){
   event.preventDefault()
@@ -42,9 +44,7 @@ function ResourceEditor({item,t,busy,error,stale,onRefresh,onClose,onSave}:{item
  <form className="academy-form" onSubmit={submit}>
   <div className="academy-fields">
    {fields('title',t('Título','Title'),item?.title,'text',true)}
-   {fields('englishTitle',t('Título en inglés (opcional)','English title (optional)'),item?.englishTitle)}
    <label>{t('Descripción','Description')}<textarea name="description" defaultValue={item?.description} maxLength={700}/></label>
-   <label>{t('Descripción en inglés (opcional)','English description (optional)')}<textarea name="englishDescription" defaultValue={item?.englishDescription} maxLength={700}/></label>
    {fields('organization',t('Organización autora','Publishing organization'),item?.organization)}
    {options('origin',t('Origen','Origin'),resourceOrigins,item?.origin)}
    {options('category',t('Categoría','Category'),resourceCategories,item?.category)}
@@ -53,10 +53,14 @@ function ResourceEditor({item,t,busy,error,stale,onRefresh,onClose,onSave}:{item
    {options('language',t('Idioma del recurso','Resource language'),resourceLanguages,item?.language)}
    {options('cost',t('Costo','Cost'),resourceCosts,item?.cost)}
    {fields('costNote',t('Condiciones o costos','Cost or access conditions'),item?.costNote)}
-   {fields('englishCostNote',t('Condiciones en inglés (opcional)','English conditions (optional)'),item?.englishCostNote)}
    {fields('link',t('Enlace al recurso','Resource link'),item?.link)}
    {fields('source',t('Fuente original','Original source'),item?.source)}
   </div>
+  <details className="academy-form-details"><summary>{t('Traducciones opcionales','Optional translations')}</summary><div className="academy-fields">
+   {fields('englishTitle',t('Título en inglés (opcional)','English title (optional)'),item?.englishTitle)}
+   <label>{t('Descripción en inglés (opcional)','English description (optional)')}<textarea name="englishDescription" defaultValue={item?.englishDescription} maxLength={700}/></label>
+   {fields('englishCostNote',t('Condiciones en inglés (opcional)','English conditions (optional)'),item?.englishCostNote)}
+  </div></details>
   <label className="academy-check"><input type="checkbox" name="featured" defaultChecked={item?.featured}/> {t('Destacar recurso','Feature resource')}</label>
   <div className="academy-review">
    <h3>{t('Revisión editorial','Editorial review')}</h3>
@@ -76,7 +80,7 @@ export default function Resources({data}:{data:HubData}){
  scopeRef.current=scope
  const [loadedScope,setLoadedScope]=useState(''),[page,setPage]=useState(1)
  const [items,setItems]=useState<AcademicResource[]>([]),[favorites,setFavorites]=useState<string[]>([])
- const [query,setQuery]=useState(''),[category,setCategory]=useState(''),[level,setLevel]=useState(''),[status,setStatus]=useState('published'),[savedOnly,setSavedOnly]=useState(false)
+ const [query,setQuery]=useState(''),[category,setCategory]=useState(''),[level,setLevel]=useState(''),[resourceLanguage,setResourceLanguage]=useState(''),[freeOnly,setFreeOnly]=useState(false),[status,setStatus]=useState('published'),[savedOnly,setSavedOnly]=useState(false)
  const [loading,setLoading]=useState(true),[error,setError]=useState(''),[busy,setBusy]=useState(false),[toast,setToast]=useState('')
  const [editor,setEditor]=useState<AcademicResource|'new'|null>(null),[archiving,setArchiving]=useState<AcademicResource|null>(null),[reload,setReload]=useState(0)
  useEffect(()=>{
@@ -98,30 +102,35 @@ export default function Resources({data}:{data:HubData}){
    if(scopeRef.current!==scope)return
    if(!res.ok){throw new Error(result.error)}
    if(result.favorite){const f=result.favorite;setFavorites(current=>f.active?[...new Set([...current,f.id])]:current.filter(id=>id!==f.id))}
-   else{const value:AcademicResource=result.item;setItems(current=>orderedResources([...current.filter(x=>x.id!==value.id),value]));setPage(1);setStatus(value.status);setCategory('');setLevel('');setQuery('');setSavedOnly(false);setEditor(null);setArchiving(null);setToast(t('Recurso guardado.','Resource saved.'))}
+   else{const value:AcademicResource=result.item;setItems(current=>orderedResources([...current.filter(x=>x.id!==value.id),value]));setPage(1);setStatus(value.status);setCategory('');setLevel('');setResourceLanguage('');setFreeOnly(false);setQuery('');setSavedOnly(false);setEditor(null);setArchiving(null);setToast(t('Recurso guardado.','Resource saved.'))}
   }catch(e){if(scopeRef.current===scope)setError(e instanceof Error?e.message:'unavailable')}finally{if(scopeRef.current===scope)setBusy(false)}
  }
- const text=query.trim().toLocaleLowerCase()
- const visible=(loadedScope===scope?items:[]).filter(item=>(!category||item.category===category)&&(!level||item.level===level||item.level==='all')&&(!admin||!status||item.status===status)&&(!savedOnly||favorites.includes(item.id))&&(!text||[item.title,item.englishTitle,item.description,item.englishDescription,item.organization,label(item.category,t)].join(' ').toLocaleLowerCase().includes(text)))
+ const resetFilters=()=>{setPage(1);setCategory('');setLevel('');setResourceLanguage('');setFreeOnly(false);setQuery('');setStatus(admin?'':'published');setSavedOnly(false)}
+ const hasFilters=Boolean(query.trim()||category||level||resourceLanguage||freeOnly||savedOnly||(admin&&status!=='published'&&status!==''))
+ const visible=(loadedScope===scope?items:[]).filter(item=>(!category||item.category===category)&&(!level||item.level===level||item.level==='all')&&(!resourceLanguage||item.language===resourceLanguage||((resourceLanguage==='es'||resourceLanguage==='en')&&item.language==='multiple'))&&(!freeOnly||item.cost==='free')&&(!admin||!status||item.status===status)&&(!savedOnly||favorites.includes(item.id))&&matchesAcademySearch(query,[item.title,item.englishTitle,item.description,item.englishDescription,item.organization,...(labels[item.category]??[])]))
  const pageSize=12,pageCount=Math.max(1,Math.ceil(visible.length/pageSize)),currentPage=Math.min(page,pageCount),pageStart=(currentPage-1)*pageSize
  const pageItems=visible.slice(pageStart,pageStart+pageSize)
  useEffect(()=>{if(page>pageCount)setPage(pageCount)},[page,pageCount])
  const close=()=>{if(!busy){setEditor(null);setArchiving(null);setError('')}}
  const openLink=(href:string)=>href.startsWith('/#')?{}:{target:'_blank',rel:'noopener noreferrer'}
- return <section className="academy-module" aria-labelledby="resources-title">
-  <header className="academy-header"><div><span className="academy-eyebrow"><BookOpen size={16}/> {t('Aprende a tu ritmo','Learn at your own pace')}</span><h1 id="resources-title">{t('Biblioteca académica','Academic library')}</h1><p>{t('Explora materiales seleccionados para desarrollar habilidades, preparar tus testimonios y seguir aprendiendo. Los recursos externos pertenecen a sus organizaciones, no a CODED.','Explore selected materials to build your skills, prepare your testimony and keep learning. External resources belong to their organizations, not CODED.')}</p></div>{admin&&<button className="primary" disabled={loading||loadedScope!==scope} onClick={()=>{setEditor('new');setError('')}}><Plus size={18}/> {t('Agregar recurso','Add resource')}</button>}</header>
+ return <section className="academy-page" aria-labelledby="resources-title">
+  <header className="academy-header"><div><span className="academy-eyebrow"><BookOpen size={16}/> {t('Aprende a tu ritmo','Learn at your own pace')}</span><h1 id="resources-title">{t('Biblioteca académica','Academic library')}</h1><p>{t('Aprende a tu ritmo con materiales del Hub y fuentes externas revisadas.','Learn at your own pace with Hub materials and reviewed external sources.')}</p></div>{admin&&<button className="primary" disabled={loading||loadedScope!==scope} onClick={()=>{setEditor('new');setError('')}}><Plus size={18}/> {t('Agregar recurso','Add resource')}</button>}</header>
   <div className="academy-filters">
    <label className="academy-search"><Search size={17}/><span className="academy-visually-hidden">{t('Buscar recursos','Search resources')}</span><input placeholder={t('Busca un tema o recurso','Search for a topic or resource')} value={query} onChange={e=>{setPage(1);setQuery(e.target.value)}}/></label>
    <label><span>{t('Categoría','Category')}</span><select value={category} onChange={e=>{setPage(1);setCategory(e.target.value)}}><option value="">{t('Todas','All categories')}</option>{resourceCategories.map(value=><option key={value} value={value}>{label(value,t)}</option>)}</select></label>
    <label><span>{t('Nivel','Level')}</span><select value={level} onChange={e=>{setPage(1);setLevel(e.target.value)}}><option value="">{t('Cualquiera','Any level')}</option>{resourceLevels.filter(x=>x!=='all').map(value=><option key={value} value={value}>{label(value,t)}</option>)}</select></label>
+   <label><span>{t('Idioma del recurso','Resource language')}</span><select value={resourceLanguage} onChange={e=>{setPage(1);setResourceLanguage(e.target.value)}}><option value="">{t('Todos los idiomas','Any language')}</option>{resourceLanguages.map(value=><option key={value} value={value}>{label(value,t)}</option>)}</select></label>
    {admin&&<label><span>{t('Estado','Status')}</span><select value={status} onChange={e=>{setPage(1);setStatus(e.target.value)}}><option value="">{t('Todos','All')}</option>{['published','draft','archived'].map(x=><option key={x} value={x}>{label(x,t)}</option>)}</select></label>}
+   <button className="secondary-button" type="button" aria-pressed={freeOnly} onClick={()=>{setPage(1);setFreeOnly(value=>!value)}}>{t('Solo acceso gratuito','Free access only')}</button>
    <button className="secondary-button" aria-pressed={savedOnly} onClick={()=>{setPage(1);setSavedOnly(x=>!x)}}><Bookmark size={16} fill={savedOnly?'currentColor':'none'}/>{t('Mis guardados','My saved resources')}</button>
   </div>
+  <p className="academy-sources-note">{t('Los recursos externos pertenecen a sus organizaciones; no implican alianzas con CODED.','External resources belong to their publishers; they do not imply partnerships with CODED.')}</p>
   {toast&&<p role="status" className="academy-success">{toast}</p>}
   {error&&!editor&&!archiving&&<p role="alert" className="academy-error">{safeError(new Error(error),t)} <button className="text-link" onClick={()=>setReload(x=>x+1)}>{t('Reintentar','Retry')}</button></p>}
-  {loading?<p role="status">{t('Cargando biblioteca…','Loading library…')}</p>:visible.length===0?<div className="academy-empty"><BookOpen size={28}/><h2>{t('No hay recursos para esta búsqueda','No resources match your search')}</h2><p>{t('Cambia los filtros o consulta la biblioteca completa.','Change the filters or browse the full library.')}</p><button className="secondary-button" onClick={()=>{setPage(1);setCategory('');setLevel('');setQuery('');setStatus('');setSavedOnly(false)}}>{t('Ver todos','View all')}</button></div>:<><div className="academy-grid" id="resources-cards">
+  {!loading&&loadedScope===scope&&<div className="academy-results-bar"><p role="status">{visible.length===1?t('1 recurso','1 resource'):visible.length+' '+t('recursos','resources')}</p>{hasFilters&&<button type="button" className="text-link" onClick={resetFilters}>{t('Limpiar filtros','Clear filters')}</button>}</div>}
+  {loading?<p role="status">{t('Cargando biblioteca…','Loading library…')}</p>:loadedScope!==scope?null:visible.length===0?<div className="academy-empty"><BookOpen size={28}/><h2>{t('No hay recursos para esta búsqueda','No resources match your search')}</h2><p>{t('Cambia los filtros o consulta la biblioteca completa.','Change the filters or browse the full library.')}</p><button className="secondary-button" onClick={resetFilters}>{t('Ver todos','View all')}</button></div>:<><div className="academy-grid" id="resources-cards">
    {pageItems.map(item=><article key={item.id} className="academy-card">
-    <div className="academy-card-top"><div className="academy-badges"><span>{label(item.category,t)}</span><span>{label(item.origin,t)}</span>{item.featured&&<span><Sparkles size={13}/>{t('Destacado','Featured')}</span>}{admin?<span>{label(item.status,t)}</span>:<span>{t('Fuente revisada','Source reviewed')}</span>}</div>{item.status==='published'&&<button disabled={busy} className="academy-bookmark" aria-label={favorites.includes(item.id)?t('Quitar de guardados','Remove from saved'):t('Guardar recurso','Save resource')} title={favorites.includes(item.id)?t('Quitar de guardados','Remove from saved'):t('Guardar recurso','Save resource')} aria-pressed={favorites.includes(item.id)} onClick={()=>void mutate({action:'favorite',id:item.id,active:!favorites.includes(item.id)})}><Bookmark size={20} fill={favorites.includes(item.id)?'currentColor':'none'}/></button>}</div>
+    <div className="academy-card-top"><div className="academy-badges"><span>{label(item.category,t)}</span><span>{label(item.origin,t)}</span>{item.featured&&<span><Sparkles size={13}/>{t('Destacado','Featured')}</span>}{admin?<span>{label(item.status,t)}</span>:<span>{t('Fuente revisada','Source reviewed')}</span>}</div>{item.status==='published'&&<button disabled={busy} className="academy-bookmark" aria-label={(favorites.includes(item.id)?t('Quitar de guardados','Remove from saved'):t('Guardar recurso','Save resource'))+': '+(language==='en'?item.englishTitle||item.title:item.title)} title={favorites.includes(item.id)?t('Quitar de guardados','Remove from saved'):t('Guardar recurso','Save resource')} aria-pressed={favorites.includes(item.id)} onClick={()=>void mutate({action:'favorite',id:item.id,active:!favorites.includes(item.id)})}><Bookmark size={20} fill={favorites.includes(item.id)?'currentColor':'none'}/></button>}</div>
     <h2>{language==='en'?item.englishTitle||item.title:item.title}</h2>
     <p className="academy-source-name">{item.organization}</p>
     <p>{language==='en'?item.englishDescription||item.description:item.description}</p>
@@ -129,7 +138,7 @@ export default function Resources({data}:{data:HubData}){
     {(item.costNote||item.englishCostNote)&&<p className="academy-note">{language==='en'?item.englishCostNote||item.costNote:item.costNote}</p>}
     <div className="academy-actions">
      {item.status==='published'&&<a className="primary" href={item.link} {...openLink(item.link)}>{t('Abrir recurso','Open resource')} <ExternalLink size={15}/></a>}
-     {item.source&&<a className="text-link" href={item.source} {...openLink(item.source)}>{t('Fuente original','Original source')} <ExternalLink size={14}/></a>}
+     {item.source&&item.source!==item.link&&<a className="text-link" href={item.source} {...openLink(item.source)}>{t('Fuente original','Original source')} <ExternalLink size={14}/></a>}
      {admin&&<button className="secondary-button" onClick={()=>{setError('');setEditor(item)}}>{t('Editar','Edit')}</button>}
      {admin&&item.status!=='archived'&&<button className="text-link" onClick={()=>{setError('');setArchiving(item)}}>{t('Archivar','Archive')}</button>}
     </div>

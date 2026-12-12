@@ -46,3 +46,13 @@ Next.js sirve React y las rutas que aplican permisos. Clerk verifica la identida
 - En cada revisión mensual, miren errores de acceso, latencia, volumen de avisos, cuentas pausadas, dependencias y consumo de proveedores. Retiren accesos de personas que ya no colaboran según el procedimiento aprobado. Mantengan al menos dos personas capaces de validar un despliegue y una restauración.
 
 [Requisitos de producción](../PRODUCCION.md) · [Proceso JDP](../PROCESO-JDP.md)
+
+## Consolidación de diciembre de 2026
+
+- `lib/navigation.ts` es la fuente de grupos, rutas y vistas autorizadas; `HubMenu` y `QuickFind` usan las mismas decisiones de rol. Las rutas hash previas se preservan.
+- `lib/home-context.ts`, `lib/home-context-store.ts` y `app/api/home-context` generan una proyección de Inicio pequeña y autorizada. La preferencia voluntaria de guía/intereses se limita a cuenta, rol y espacio en navegador (`lib/home-preferences.ts`); no es un nuevo registro de seguimiento.
+- Los módulos cargados bajo demanda se concentran en `app/page.tsx`; `app/workspace-style.ts` separa los estilos del espacio autenticado de `app/access.css` y `app/core.css`. `app/excellence-shared.css` centraliza mejoras transversales de legibilidad, foco y áreas seguras. Evita volver a importar todos los estilos en `app/layout.tsx`.
+- `withStoreRead` y `withDatabase(...,{readOnly:true})` permiten instantáneas coherentes sin el bloqueo exclusivo de escritura; `hub-data.ts` reutiliza directorio y agrupa aplicaciones/reportes. Las primeras lecturas de un ejemplo se inicializan dentro de la transacción de escritura previa.
+- `lib/review-tour.ts` y `lib/education-tour-store.ts` preparan guías y ejemplos educativos solo en schemas QA/revisor. No reutilizar para dar de alta talleres reales.
+- `lib/institutional-report.ts` define indicadores piloto a partir de agregados existentes, sin telemetría. `public/hub-worker.js` y `lib/push-client.ts` fijan la asociación de cuenta del dispositivo; mantener pruebas de dos pestañas y logout.
+- Ver [runbook de seguridad, recuperación y soporte](SEGURIDAD-RECUPERACION.md) y [defensa técnica](DEFENSA-JUAN-DANIEL.md).

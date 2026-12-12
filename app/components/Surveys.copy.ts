@@ -5,6 +5,7 @@ const copy = {
   subheading: ['Escucha a la comunidad y recoge información útil para próximas actividades.', 'Listen to the community and collect useful information for upcoming activities.'],
   starIntro: ['Comparte tu opinión y ayuda a mejorar la experiencia del Hub.', 'Share your feedback and help improve the Hub experience.'],
   create: ['Nueva encuesta', 'New survey'], refresh: ['Actualizar', 'Refresh'], loading: ['Cargando encuestas…', 'Loading surveys…'],
+  search: ['Buscar encuestas','Search surveys'], searchHint:['Tema o título','Topic or title'],filterStatus:['Estado','Status'],anyStatus:['Todos los estados','All statuses'],clearFilters:['Limpiar filtros','Clear filters'],noMatches:['No hay encuestas que coincidan con los filtros.','No surveys match the filters.'],emptyStar:['Cuando se publique una encuesta para tu perfil, podrás responderla aquí.','When a survey is published for your role, you can answer it here.'],oneQuestion:['pregunta','question'],manyQuestions:['preguntas','questions'],offline:['Sin conexión. No se enviaron los cambios.','Offline. No changes were sent.'],
   previous: ['Anterior', 'Previous'], next: ['Siguiente', 'Next'], of: ['de', 'of'], pagination: ['Páginas de encuestas', 'Survey pages'],
   empty: ['Por ahora no hay encuestas disponibles.', 'No surveys are available yet.'],
   emptyAdmin: ['Crea una encuesta para conocer los intereses y experiencias de la comunidad.', 'Create a survey to learn about community interests and experiences.'],

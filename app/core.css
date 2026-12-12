@@ -1,0 +1,20 @@
+@import './fonts.css';
+/* Tiny shared first-paint layer. Workspace CSS is loaded only on its own route. */
+:root{--ink:#24172f;--muted:#66556f;--purple:#6600c8;--line:#e2daeb;--bg:#f5f3fa;--card:#fff}
+*,*::before,*::after{box-sizing:border-box}
+html{min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.55}
+button,input,textarea,select{font:inherit}
+button,summary{cursor:pointer} button:disabled{cursor:not-allowed}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #5b2ca2;outline-offset:3px}
+.ui-language-picker{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;padding:0 10px;background:#fff;color:#30213e;border:1px solid #e2daeb;border-radius:11px;font-size:12px;font-weight:700}
+.access-page-language{position:fixed;z-index:20;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px))}
+body:has(.shell) .access-page-language{display:none}
+.loading{min-height:100dvh;display:grid;justify-items:center;align-content:center;gap:16px;color:var(--muted);background:#f6f4fa}
+.loading .brand{display:grid;gap:6px;justify-items:center}
+.loading .brand img{width:146px;height:auto;display:block}
+.loading .hub-wordmark{font-size:10px;letter-spacing:.22em;font-weight:800;text-transform:uppercase}
+.loading-orbit{width:28px;height:28px;border:3px solid #e8ddef;border-top-color:#6d28b5;border-radius:50%;animation:hub-core-spin .8s linear infinite}
+@keyframes hub-core-spin{to{transform:rotate(360deg)}}
+@media(max-width:480px){.access-page-language .ui-language-picker svg{display:none}}
+@media(prefers-reduced-motion:reduce){.loading-orbit{animation:none}html:focus-within{scroll-behavior:auto}}

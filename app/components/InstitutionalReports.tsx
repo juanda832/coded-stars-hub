@@ -16,8 +16,16 @@ const activityNames:Record<string,Copy>={
   ai:['Inteligencia artificial','Artificial intelligence'],programming:['Programación','Programming'],robotics:['Robótica','Robotics'],finance:['Finanzas','Finance'],entrepreneurship:['Emprendimiento','Entrepreneurship'],leadership:['Liderazgo','Leadership'],communication:['Comunicación','Communication'],presentation:['Presentaciones','Presentation skills'],academic:['Orientación académica','Academic guidance'],steam:['STEAM','STEAM'],international:['Internacional','International'],other:['Otras','Other']
 }
 function reportSections(report: Report):ReportSection[]{
-  const {jdp:j,activities:a,community:c,resources:r,projects:p,surveys:s,mentoring:m}=report
+  const {jdp:j,activities:a,community:c,resources:r,projects:p,surveys:s,mentoring:m,pilot}=report
   return [
+    {title:['Uso y valor del piloto','Pilot use and value'],items:[
+      metric(['Stars distintos con solicitud','Unique Stars who applied'],pilot.applicants,undefined,['Uso: candidatos registrados en JDP de la cohorte; no usuarios activos totales.','Use: applicants recorded in the JDP cohort; not total active users.']),
+      metric(['Confirmaciones vigentes de JDP','Current JDP confirmations'],pilot.confirmations),
+      metric(['Testimonios reportados','Reported testimonies'],pilot.testimonies,undefined,['Valor: resultado reportado por un Star asignado; no implica que todas las JDP se hayan realizado.','Value: outcome reported by an assigned Star; does not imply that all JDPs were held.']),
+      metric(['Asistencias registradas a talleres','Recorded workshop attendance'],pilot.workshopAttendance),
+      metric(['Participantes en proyectos activos','Participants in active projects'],pilot.projectParticipants,undefined,['Stock al consultar; no es participación única en el período.','Current stock; not unique participation during the period.']),
+      metric(['Errores reportados voluntariamente','Voluntarily reported errors'],pilot.reportedErrors,undefined,['Aportes de Revisión beta dentro del período. Cero no prueba ausencia de fallos.','Feedback submitted during the period. Zero does not prove absence of errors.']),
+    ]},
     {title:['Operaciones JDP','JDP operations'],items:[
       metric(['JDP en el período','JDPs in period'],j.planned),
       metric(['Programadas o en vivo','Scheduled or live'],j.upcoming),
@@ -86,7 +94,7 @@ export default function InstitutionalReports(){
   const [busy,setBusy]=useState(false)
   const [error,setError]=useState('')
   const sections=report?reportSections(report):[]
-  const caveat=t('JDP por fecha programada. Las respuestas afirmativas y los datos pendientes se cuentan por separado. Las cifras de catálogo reflejan su estado actual.','JDPs by scheduled date. Affirmative responses and missing information are counted separately. Catalog figures reflect current status.')
+  const caveat=t('JDP por fecha programada. Las respuestas afirmativas y los datos pendientes se cuentan por separado. Las cifras de catálogo reflejan su estado actual. Sin rastreo de clics, tiempos activos o abandonos.','JDPs by scheduled date. Affirmative responses and missing information are counted separately. Catalog figures reflect current status. No click tracking, active time or abandonment measurement.')
   async function load(event:React.FormEvent){
     event.preventDefault()
     setBusy(true)

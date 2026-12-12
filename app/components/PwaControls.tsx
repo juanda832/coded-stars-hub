@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Download, RefreshCw } from 'lucide-react'
-import { uiText } from '@/lib/ui-language'
+import { uiLanguage, uiText } from '@/lib/ui-language'
 
 type InstallEvent = Event & { prompt(): Promise<unknown>; userChoice: Promise<{ outcome: string }> }
 
@@ -45,6 +45,8 @@ export default function PwaControls() {
   const [updating, setUpdating] = useState(false)
   const [ios, setIos] = useState(false)
   const [macSafari, setMacSafari] = useState(false)
+  const [feedback,setFeedback]=useState<'install'|'update'>()
+  const updateCleanup=useRef<(()=>void)|undefined>(undefined)
 
   useEffect(() => {
     const standalone = window.matchMedia('(display-mode: standalone)')
@@ -60,27 +62,37 @@ export default function PwaControls() {
     return () => {
       window.removeEventListener(changed, refresh)
       standalone.removeEventListener('change', refresh)
+      updateCleanup.current?.()
     }
   }, [])
 
   async function install() {
     const event = installEvent
     if (!event) return
-    await event.prompt()
-    const choice = await event.userChoice
-    if (choice.outcome === 'accepted') installedHere = true
-    installEvent = undefined
-    signal()
+    setFeedback(undefined)
+    try{
+      await event.prompt()
+      const choice = await event.userChoice
+      if (choice.outcome === 'accepted') installedHere = true
+    }catch{setFeedback('install')}
+    finally{installEvent = undefined;signal()}
   }
 
   function update() {
     const waiting = hubRegistration?.waiting
     if (!waiting) return
+    setFeedback(undefined)
     setUpdating(true)
-    navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload(), {once:true})
-    waiting.postMessage({type:'ACTIVATE_HUB_UPDATE'})
+    const onController=()=>{cleanup();window.location.reload()}
+    const fail=()=>{cleanup();setUpdating(false);setFeedback('update')}
+    const timer=window.setTimeout(fail,8000)
+    const cleanup=()=>{window.clearTimeout(timer);navigator.serviceWorker.removeEventListener('controllerchange',onController);updateCleanup.current=undefined}
+    updateCleanup.current=cleanup
+    navigator.serviceWorker.addEventListener('controllerchange',onController,{once:true})
+    try{waiting.postMessage({type:'ACTIVATE_HUB_UPDATE'})}catch{fail()}
   }
 
+  const english=uiLanguage()==='en'
   return <section className="account-profile-form" aria-label={uiText('Aplicación del Hub')}>
     <h2>{uiText('Aplicación del Hub')}</h2>
     {installed ? <p>{uiText('El Hub está instalado en este dispositivo.')}</p> : <>
@@ -93,5 +105,8 @@ export default function PwaControls() {
     {hubRegistration?.waiting && <p><button type="button" className="secondary-button" disabled={updating} onClick={update}>
       <RefreshCw size={17} aria-hidden="true"/> {uiText('Actualizar el Hub')}
     </button> {uiText('Guarda tu trabajo antes de actualizar.')}</p>}
+    {feedback&&<p role="status">{feedback==='install'
+      ? english?'The installation prompt could not open. Use your browser menu and try again.':'No pudimos abrir el aviso de instalación. Usa el menú del navegador y vuelve a intentar.'
+      : english?'The update could not be confirmed. Save your work and reopen the Hub.':'No pudimos confirmar la actualización. Guarda tu trabajo y vuelve a abrir el Hub.'}</p>}
   </section>
 }

@@ -39,3 +39,20 @@ Propuesta de éxito para acordar antes de empezar. Una persona de cada perfil co
 Pausen el uso con datos reales ante acceso indebido, exposición de un enlace o datos personales, pérdida de registros o confirmaciones que no puedan reconciliarse. Para ese período, utilicen el calendario y canal habitual, registren el incidente en el canal aprobado y reanuden solo después de comprobar la corrección. Cierren con una decisión documentada y una persona responsable de cada acuerdo.
 
 [Lista para producción](../PRODUCCION.md) · [Guía por perfil](../GUIA-EQUIPO.md)
+
+## Medición mínima del piloto
+
+Estadísticas → Informe por período → Evaluación de participación muestra seis agregados derivados de registros operativos existentes. No se añadió seguimiento de páginas, clics, conversaciones, identificadores de publicidad, perfiles psicológicos ni eventos de menores. El intervalo lo elige coordinación (máximo 366 días, fechas inclusivas UTC). El informe es privado de administración, exportable y no identifica estudiantes individualmente.
+
+| Indicador | Definición y uso |
+| --- | --- |
+| Stars que solicitaron | Personas distintas con solicitud en la cohorte de JDP iniciadas en el período, independientemente del estado actual. Señala alcance, no recurrencia. |
+| Confirmaciones | Confirmaciones vigentes en esa cohorte. No es participación efectiva; separar desistimientos y no selección. |
+| Testimonios | Respuestas efectivas informadas por el Star; no deducir turno ni testimonio del horario. |
+| Asistencia a talleres | Registros de asistencia de actividades terminadas en la cohorte temporal; los no registrados no son ausencias. |
+| Participación en proyectos | Miembros autorizados distintos de proyectos activos en el momento de consulta: stock, no reconstrucción histórica. |
+| Errores reportados | Aportes en Revisión beta identificados como error y creados durante el período. No equivale al total de fallos. |
+
+Para saber **valor** (no solo uso), durante la fase ficticia acuerden cinco tareas representativas y cronometren voluntariamente tiempo hasta completar sin ayuda, con un observador y un formulario de datos mínimos. Comparar con el método previo usando tareas equivalentes; informar número de casos y mediana/rango, nunca porcentajes sin denominador. Registrar dónde se abandona una tarea en la sesión supervisada, sin captar pulsaciones ni texto; los datos individuales no se publican.
+
+Antes del piloto real, pedir autorización y definir retención y encargado. Propuesta: una semana de ensayo con datos ficticios y luego hasta tres semanas de piloto acotado solo si están aprobados dominio, acceso, privacidad y soporte. Revisar al final si las JDP resultan más claras, si el Star encuentra información sin preguntar y cuánto trabajo nuevo exige al staff. Pausar si aparece un P0. Estos son objetivos y no resultados; no se ha medido adopción de estudiantes reales.

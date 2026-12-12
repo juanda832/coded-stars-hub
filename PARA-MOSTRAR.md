@@ -24,3 +24,5 @@ Si falla la conexión durante la presentación, muestra la guía y retoma el rec
 5. **Minutos 8:30–10.** Pide autorización para el alcance del piloto. Define quién decide, qué datos pueden usarse, quién da soporte y cuándo el equipo revisará los resultados.
 
 Para volver al espacio compartido, pulsa **Volver a mi cuenta**. [Preguntas para Eduardo](docs/PREGUNTAS-EDUARDO.md) · [Propuesta de piloto](docs/PILOTO-INSTITUCIONAL.md)
+
+Para mostrar la versión consolidada de diciembre, abre **Revisión beta → Abrir recorrido Star** (3 min) o **Abrir recorrido institucional** (5 min) desde coordinación, además de ambos casos operativos. Ver [guía y tiempos](docs/GUIA-EXCELENCIA.md#tres-demostraciones-para-eduardo) y [guía técnica personal](docs/DEFENSA-JUAN-DANIEL.md).

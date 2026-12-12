@@ -81,3 +81,20 @@ export function institutionalCsv(headers: string[], rows: (string|number|null)[]
   }
   return '\ufeff'+[headers,...rows].map(row=>row.map(cell).join(',')).join('\r\n')
 }
+
+/** Pilot measures reuse operational outcomes; no new analytics, individual tracking or inferred activity. */
+export function pilotMeasures(
+  jdp:Pick<JdpReport,'uniqueApplicants'|'confirmations'|'reportedTestimony'>,
+  workshopAttendance:number,
+  projectParticipants:number,
+  reportedErrors:number,
+) {
+  return {
+    applicants:jdp.uniqueApplicants,
+    confirmations:jdp.confirmations,
+    testimonies:jdp.reportedTestimony,
+    workshopAttendance,
+    projectParticipants,
+    reportedErrors,
+  }
+}

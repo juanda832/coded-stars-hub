@@ -57,3 +57,10 @@
 @media(max-width:540px){.ecosystem-heading{align-items:stretch}.ecosystem-heading .ecosystem-primary,.ecosystem-actions .ecosystem-primary,.ecosystem-actions .ecosystem-secondary{flex:1 1 auto}.ecosystem-card{padding:15px}.ecosystem-fields{grid-template-columns:minmax(0,1fr)}.ecosystem-toolbar label{flex:1 1 auto}.ecosystem-dialog{max-width:calc(100vw - 16px)}}
 .ecosystem-subheading{font-size:1.1rem;margin:0 0 12px}.ecosystem-hint{color:var(--muted,#70667b);font-size:.82rem;margin:8px 0;line-height:1.45}
 .ecosystem-editor-details{border:1px solid var(--border,#e4dcec);border-radius:12px;padding:12px}.ecosystem-editor-details summary{cursor:pointer;font-size:.85rem;font-weight:650}.ecosystem-editor-details .ecosystem-form{margin-bottom:0}.ecosystem-ratings button{min-width:44px;font-size:1rem}.ecosystem-ratings button[aria-pressed=true]{background:#7139c4;color:#fff}
+.ecosystem-toolbar{align-items:flex-end}
+.ecosystem-toolbar input[type=search]{width:100%;min-width:0;min-height:44px;border:1px solid var(--border,#e4dcec);border-radius:11px;padding:10px 12px;background:var(--surface,#fff);color:inherit}
+.ecosystem-toolbar .ecosystem-search{flex:1 1 230px;min-width:0}
+.ecosystem-toolbar select,.ecosystem-form :is(input,select,textarea),.ecosystem-inline select,.ecosystem-primary,.ecosystem-secondary{min-height:44px}
+.ecosystem-eyebrow,.ecosystem-hint,.ecosystem-meta li,.ecosystem-capacity{color:#58476b}
+.ecosystem-toolbar :focus-visible,.ecosystem-actions :focus-visible,.ecosystem-dialog :focus-visible{outline:3px solid #7143b5;outline-offset:2px}
+@media(max-width:540px){.ecosystem-toolbar .ecosystem-search{flex-basis:100%}.ecosystem-toolbar .ecosystem-secondary{flex:1 0 100%}}

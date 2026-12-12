@@ -50,3 +50,25 @@ La selección actual cubre parques, Centro Espacial Kennedy, museos, arquitectur
 La beta puede mostrar el producto y repetir el flujo completo con datos ficticios. La adopción institucional depende de confirmar que el flujo ahorra o aclara trabajo a coordinación y facilita que los Stars se ofrezcan, junto con la aprobación del dominio, identidad, privacidad, recuperación y soporte. Sería prematuro estimar participación o tiempo ahorrado antes del piloto.
 
 [Presentación](../PARA-MOSTRAR.md) · [Piloto](PILOTO-INSTITUCIONAL.md) · [Producción](../PRODUCCION.md) · [Mantenimiento](MANTENIMIENTO.md)
+
+## Operación Excelencia · 12 de diciembre de 2026
+
+Base de comparación: `5f75ad1d4a919642538165b581a7c43b90f58aa1`. Se recorrieron 127 vistas autenticadas antes y otras 127 después en Chrome de escritorio y perfiles simulados de diferentes anchos. Perspectivas: Star nuevo, Star experimentado, Isa, Ela, anfitriones, propietario y responsable institucional dentro de revisión. No se usaron cuentas reales de estudiantes ni se enviaron mensajes. Las capturas de la ficha de acceso público se obtuvieron sin entrar a cuentas privadas.
+
+| Hallazgo | Corrección comprobable |
+| --- | --- |
+| Menú largo: tareas secundarias competían con la agenda | Grupos por perfil, rutas compatibles, búsqueda global incluyendo submódulos; teclado, divulgación de grupos y acceso móvil. |
+| Inicio dependía de si había JDP, escasa visibilidad de compromisos académicos | JDP confirmada primero; estados pendientes y novedades, proyección de talleres/proyectos/oportunidades/recursos, preferencias locales voluntarias; tareas académicas de coordinación solo cuando hay datos. |
+| Incorporación dispersa | Guía breve por rol, omitir y retomar en Ayuda/Mi cuenta, videos tutoriales reutilizados. No pedir notificaciones en login. |
+| Colisión de tarjetas y formularios a 320 px; información repetida | Filtros claros, traducciones opcionales plegables, composición de Academia y tarjetas adaptadas. |
+| Contraste/etiquetas | Nueva legibilidad en acceso, controles compartidos, nombres accesibles coincidentes con lo visible. En 92 vistas auditadas con axe se registraron 115 violaciones por página en la base y 3 tras primera integración; se corrigieron las dos causas de los tres avisos, con comprobaciones dirigidas. No es una certificación WCAG. |
+| Carga innecesaria del acceso | Separación CSS de acceso/espacio privado, módulos secundarios bajo demanda, imágenes dimensionadas; no cachear datos privados. |
+| Consultas repetidas y bloqueo en lecturas | Reutilizar directorio, indexar registros de historial y lecturas coherentes de solo lectura sin bloqueo exclusivo en vistas. Prueba real de concurrencia PostgreSQL (24 comprobaciones) y recuperación de cinco tablas en esquema QA separado. |
+| Asociación push tras revocación en otra pestaña | Epoch y binding opaco; rechazo de asociación vieja, plazo de espera, comprobación adicional si cierre de sesión ocurre durante visualización. Push remoto desactivado. |
+| Material institucional disperso | Tres recorridos guiados, demostraciones etiquetadas, registro agregado de piloto, guía por rol, runbook y defensa técnica. |
+
+La auditoría de 127 vistas cubrió las rutas relevantes de agenda, solicitudes, preparación, experiencia, publicaciones, oportunidades, trayectoria, cuentas, mensajes, Academia y administración; 92 vistas recibieron el chequeo axe. Se añadieron 10 casos unitarios a la base de 289. Se ejecutaron 21 suites HTTP y un recorrido UI de 32 comprobaciones (navegadores locales, datos ficticios); resultados de una muestra, no de personas reales. La comparación de latencia de consulta directa a Neon con la misma pequeña fixture (tres repeticiones/rol) fue: Star 4.616 → 4.662 ms de mediana (sin mejora concluyente); coordinación 3.671 → 3.337 ms (aprox. 9%). Mide red desde el equipo de QA, no tiempos de Vercel ni tráfico real. El cambio busca reducir bloqueo y crecimiento combinatorio; no se promete una mejora universal.
+
+**Principios usados, sin copiar interfaces:** jerarquía y legibilidad del [HIG de Apple](https://developer.apple.com/design/human-interface-guidelines/layout); herramientas claras y menos trabajo accesorio según [Linear Method](https://linear.app/method/introduction); agrupación plegable y búsqueda según [Notion](https://www.notion.com/help/guides/navigating-with-the-sidebar); confianza y evaluación de accesibilidad como práctica de [Airbnb](https://www.airbnb.ca/help/article/3928); navegación consistente respetando finalidad según [Duolingo](https://blog.duolingo.com/core-tabs-redesign/). Para Stars se privilegia autonomía, competencia y contribución real: no rachas, recompensas ni presión artificial. Estas referencias no son colaboraciones ni marcas incorporadas.
+
+[Guía de revisión](GUIA-EXCELENCIA.md) · [Defensa técnica](DEFENSA-JUAN-DANIEL.md) · [Seguridad, respaldo y soporte](SEGURIDAD-RECUPERACION.md).

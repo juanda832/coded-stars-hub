@@ -1,0 +1,72 @@
+/* Compact grouped navigation and contextual priorities. Uses existing brand tokens. */
+.hub-structured-nav{display:flex;flex-direction:column;gap:5px;min-width:0}
+.hub-nav-flat,.hub-nav-children{display:grid;gap:4px;min-width:0}
+.hub-nav-group{margin:3px 0;min-width:0}
+.hub-nav-group>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;color:#5b496a;font-size:12px;font-weight:750;cursor:pointer;border-radius:8px}
+.hub-nav-group>summary::-webkit-details-marker{display:none}
+.hub-nav-group>summary>span{flex:1;min-width:0}
+.hub-nav-group>summary>svg{flex-shrink:0;transition:transform .14s ease}
+.hub-nav-group[open]>summary>svg{transform:rotate(180deg)}
+.hub-nav-group>summary:hover,.hub-nav-group.current>summary{background:#f4effb;color:#532386}
+.hub-nav-children>.nav-item{padding-left:22px}
+.hub-structured-nav .nav-item{min-height:44px;margin:0;white-space:normal;line-height:1.3;overflow-wrap:anywhere}
+.hub-structured-nav .nav-item>span{min-width:0}
+.hub-nav-group .sidebar-badge{min-width:21px;flex-shrink:0}
+.mobile-bottom-nav>button:not(.active){color:#67576f!important}
+.mobile-bottom-nav>button.active{color:#592599!important}
+.mobile-bottom-nav>button>span:last-child{font-size:10px;font-weight:650;line-height:1.2}
+.hub-quick-start,.hub-home-context,.staff-academy-context{background:#fff;border:1px solid #e1daeb;border-radius:16px;padding:clamp(15px,2.5vw,24px);margin:18px 0;min-width:0}
+.hub-quick-start>header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.hub-quick-start>header>div:not(.hub-guide-actions){flex:1;min-width:min(100%,172px)}
+.hub-guide-icon{width:43px;height:43px;display:grid;place-items:center;background:#efe5fa;border-radius:12px;color:#5b2d98;flex-shrink:0}
+.hub-quick-start h2,.hub-home-context h2,.staff-academy-context h2{font-size:clamp(18px,2vw,23px);font-weight:750;color:#312044;margin:0;line-height:1.35}
+.hub-quick-start p,.hub-context-status{font-size:13px;color:#655574;line-height:1.65;margin:5px 0}
+.hub-guide-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hub-guide-actions :is(button,a){min-height:44px}
+.hub-guide-step{border-top:1px solid #e8e0ef;margin-top:16px;padding-top:17px}
+.hub-guide-step h3{font-size:17px;color:#3d2653;margin-block:15px 6px}
+.hub-guide-progress{display:flex;justify-content:space-between;gap:8px;color:#665574;font-size:12px;font-weight:650}
+.hub-guide-step progress{width:100%;height:8px;accent-color:#6732b2;display:block;margin:8px 0;background:#eee8f5;border-radius:999px}
+.hub-guide-destinations{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin:13px 0}
+.hub-guide-destinations>.hub-tutorial{width:min(100%,520px);min-width:0;margin:0}
+.hub-guide-pagination{margin-top:12px;justify-content:space-between}
+.hub-guide-step>small{display:block;color:#695a76;font-size:12px;margin-top:10px}
+.hub-home-context>header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:13px}
+.hub-home-context>header p{font-size:13px;color:#695c77;margin:4px 0}
+.hub-discovery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:11px}
+.hub-discovery-card{min-width:0;background:#f9f7fc;border:1px solid #e5deef;border-radius:12px;padding:15px;display:flex;flex-direction:column;gap:8px}
+.hub-discovery-card.is-commitment{border-inline-start:3px solid #6b34b2;background:#fbf9ff}
+.hub-discovery-type{display:flex;gap:7px;align-items:center;color:#684398;font-size:12px;font-weight:700}
+.hub-discovery-card h3{font-size:16px;line-height:1.4;color:#38254a;overflow-wrap:anywhere;margin:0}
+.hub-discovery-card p,.hub-discovery-card small{font-size:12px;color:#655574;line-height:1.5;margin:0}
+.hub-match{display:flex;gap:4px;align-items:flex-start;color:#3e644b!important}
+.hub-discovery-card button{margin-top:auto;min-height:44px;text-align:left;justify-content:flex-start;font-size:13px}
+.hub-interest-panel{margin-top:14px;border-top:1px solid #e6dfee;padding-top:8px}
+.hub-interest-panel summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;color:#4f3370;cursor:pointer}
+.hub-interest-panel summary::-webkit-details-marker{display:none}
+.hub-interest-panel summary>b{flex:1}
+.hub-interest-panel summary>span{font-size:12px;color:#695b77}
+.hub-interest-panel p{font-size:12px;color:#60536f;line-height:1.6}
+.hub-interest-choices{display:flex;flex-wrap:wrap;gap:7px}
+.hub-interest-choices button{min-height:44px;font-size:12px}
+.hub-interest-choices button[aria-pressed="true"]{background:#ece1ff;border-color:#996ad2;color:#4d2286}
+.staff-academy-list{display:grid;gap:9px}
+.staff-academy-list button{display:flex;gap:12px;align-items:center;text-align:left;color:#46315d;background:#f7f4fb;border:1px solid #e5deef;border-radius:10px;padding:11px 14px;min-height:50px;min-width:0}
+.staff-academy-list button>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.staff-academy-list button>strong{font-size:24px;color:#5c2c99;line-height:1.1}
+.staff-academy-list small{display:block;color:#665574;margin-top:5px}
+.hub-clear-tasks,.home-agenda-calm{display:flex;align-items:center;gap:10px;padding:12px;background:#f3f8f5;border:1px solid #d6e8dc;color:#365e46;border-radius:12px;margin:14px 0;font-size:13px}
+.home-agenda-calm{background:#f7f4fb;border-color:#e6dfed;color:#5f4c70;flex-wrap:wrap}
+.home-agenda-calm>.text-link{margin-left:auto;min-height:44px}
+@media(max-width:760px){
+ .hub-structured-nav{gap:4px}
+ .hub-quick-start,.hub-home-context,.staff-academy-context{padding:14px;margin:14px 0}
+ .hub-quick-start>header{gap:9px}
+ .hub-guide-actions{width:100%}
+ .hub-guide-pagination{display:grid;grid-template-columns:1fr 1fr}
+ .hub-guide-pagination>.text-link{grid-row:2;grid-column:1/-1}
+ .hub-discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .hub-discovery-card{padding:12px}
+}
+@media(max-width:360px){.hub-discovery-grid{grid-template-columns:minmax(0,1fr)}.mobile-bottom-nav>button>span:last-child{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.hub-nav-group>summary>svg{transition:none}}

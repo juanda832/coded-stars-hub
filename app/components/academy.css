@@ -8,7 +8,7 @@
 .academy-hero-image img{object-fit:cover}
 .academy-hero-image::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#28164289,transparent 60%);pointer-events:none}
 .academy-module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
-.academy-module{display:grid;gap:9px;position:relative;align-content:start;text-align:left;min-width:0;border:1px solid #ded4e7;border-radius:16px;background:var(--card,#fff);color:#322440;padding:18px}
+.academy-module{display:grid;gap:9px;position:relative;align-content:start;text-align:left;min-width:0;border:1px solid #ded4e7;border-radius:16px;background:#fff;color:#322440;padding:18px}
 .academy-module-icon{display:grid;place-items:center;background:#ecddfb;color:#582597;width:45px;height:45px;border-radius:13px}
 .academy-module strong{font:700 17px/1.3 'Plus Jakarta Sans',sans-serif;overflow-wrap:anywhere}
 .academy-module>span:last-of-type{color:#655873;font-size:13px;line-height:1.6}
@@ -27,3 +27,9 @@
 @media(max-width:760px){.academy-module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.academy-hero{grid-template-columns:1fr}.academy-hero-image{display:none}.academy-hero{min-height:auto}.academy-module{padding:14px}.academy-module>span:last-of-type{font-size:12px}}
 @media(max-width:360px){.academy-module-grid{grid-template-columns:1fr}.academy-module{grid-template-columns:42px 1fr;column-gap:10px}.academy-module>span:last-of-type{grid-column:2}.academy-module-icon{grid-row:1/3;width:40px;height:40px}.academy-module strong{padding-right:15px}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.academy-module{transition:border-color .16s,box-shadow .16s}.academy-module:hover{border-color:#a78bc3;box-shadow:0 6px 15px #4d20680e}}
+
+.academy-credit{position:absolute;z-index:2;right:12px;bottom:12px;color:#fff;background:#251834e8;padding:8px 10px;border-radius:8px;font-size:.73rem;font-weight:650;text-decoration:underline}
+.academy-module-grid .academy-module:focus-visible{outline:3px solid #7143b5;outline-offset:3px}
+.academy-load{padding:20px 0;color:#58476b;font-size:.9rem}
+.academy-hero-image{min-width:0}
+@media(prefers-reduced-motion:reduce){.academy-module{transition:none}}

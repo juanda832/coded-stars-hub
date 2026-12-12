@@ -37,17 +37,30 @@ export async function withStore<T>(fn: () => Promise<T>,scope?:string): Promise<
         return fn();
     },scope);
 }
+// First access may still seed the fictional workspace, under the same write
+// lock as before. Every subsequent snapshot can use a coherent read-only
+// transaction. Never bypass the guard against mixing fictional and real data.
+export async function withStoreRead<T>(fn: () => Promise<T>,scope?:string): Promise<T> {
+    const read=await withDatabase(async()=>{
+        const marker=await queryOne("SELECT value FROM metadata WHERE key='seed-v3'");
+        if(!exampleWorkspace(currentDatabaseScope())&&marker?.value==='1')throw new WorkflowError('Este espacio contiene ejemplos. Selecciona una base vacía antes de continuar.',503);
+        return marker?{initialized:true as const,value:await fn()}:{initialized:false as const};
+    },scope,{readOnly:true});
+    return read.initialized?read.value:withStore(fn,scope);
+}
 export async function transaction<T>(fn: () => Promise<T>): Promise<T> { return withStore(fn); }
 export async function records<T>(collection: string): Promise<T[]> { return (await query('SELECT json FROM records WHERE collection=? ORDER BY rowid', collection)).map(row => JSON.parse(String(row.json)) as T); }
-export async function starProfiles(): Promise<StarProfile[]> {
+export async function starProfiles(knownDirectory?:User[]): Promise<StarProfile[]> {
     const changes = await records<SelfProfile & {
         userId: string;
     }>('star_profiles');
-    const directory = await directoryUsers(true);
+    const directory = knownDirectory??await directoryUsers(true);
+    const byUser=new Map(changes.map(change=>[change.userId,change]));
+    const sampleByUser=new Map(profiles.map(profile=>[profile.userId,profile]));
     return directory.filter(user => hasAssignedRole(user,'star')).map(user => {
-        const sample = profiles.find(profile => profile.userId === user.id);
+        const sample = sampleByUser.get(user.id);
         const seed = sample ? spanishCandidate(sample) : undefined;
-        return { userId:user.id, name:user.name, initials:user.initials, languages:[], programs:[], availability:'', experience:'', history:[], internalNotes:'', ...seed, ...changes.find(change => change.userId === user.id) };
+        return { userId:user.id, name:user.name, initials:user.initials, languages:[], programs:[], availability:'', experience:'', history:[], internalNotes:'', ...seed, ...byUser.get(user.id) };
     });
 }
 export async function updateOwnProfile(user: User, body: Record<string, unknown>) {

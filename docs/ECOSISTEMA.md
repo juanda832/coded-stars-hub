@@ -78,3 +78,5 @@ Verifica edad y términos del proveedor antes de crear cuentas externas. Isa y E
 No se han contratado servicios adicionales ni activado una API de pago. Se conserva el despliegue existente y las colecciones del Hub, sin introducir otra plataforma de datos. El uso futuro de hosting y base de datos depende de los límites del plan actual ([Vercel](https://vercel.com/pricing), [Neon](https://neon.com/pricing)); no se promete gratuidad ilimitada. No se requiere una compra para evaluar esta versión.
 
 Para reportar un problema, anota perfil ficticio, sección, acción, dispositivo/navegador y resultado esperado. Evita incluir datos privados en capturas.
+
+La revisión de diciembre consolidó los accesos de Academia en el menú y búsqueda global, hizo más seguros y compactos los filtros y formularios móviles, y agregó un recorrido institucional de ejemplo y un resumen de evaluación de participación. Consulta [guía de uso y recorridos](GUIA-EXCELENCIA.md) y [definiciones de medición](PILOTO-INSTITUCIONAL.md#medición-mínima-del-piloto).

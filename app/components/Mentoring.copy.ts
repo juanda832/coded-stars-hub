@@ -1,6 +1,7 @@
 import { uiLanguage } from '@/lib/ui-language'
 
 const copy = {
+  localTime:['Hora local de este dispositivo','Local time on this device'], offline:['Sin conexión. No se envió el cambio.','Offline. The change was not sent.'],
   heading:['Mentorías supervisadas','Supervised mentoring'],
   demo:['Demostración · pendiente de aprobación institucional','Demonstration · pending institutional approval'],
   intro:['Explora un posible recorrido con perfiles ficticios. Toda decisión corresponde a coordinación. No es un programa de mentorías activo.','Explore a possible workflow with fictional profiles. All decisions remain with coordination. This is not an active mentoring program.'],

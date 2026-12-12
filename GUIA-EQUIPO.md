@@ -122,3 +122,7 @@ Para evaluar un piloto autorizado, acuerden un período y comparen los mismos in
 | Fricción para solicitar | En pruebas observadas, minutos hasta enviar la primera solicitud y cantidad de participantes que necesitaron ayuda. |
 
 Una mejora candidata para después del piloto es identificar en qué paso se acumulan solicitudes o se pierden testimonios. Úsenla para decidir qué ajustar primero.
+
+## Guía actualizada de diciembre
+
+[Guía por perfil y tres recorridos institucionales](docs/GUIA-EXCELENCIA.md). Usa Inicio para ver la prioridad real, la lupa para encontrar una herramienta y Mi cuenta para retomar la guía voluntaria. No es necesario cambiar los roles personales ni la agenda de trabajo para evaluar la demo.

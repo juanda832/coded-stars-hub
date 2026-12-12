@@ -4,6 +4,9 @@ import {checkMutationRequest} from '@/lib/mutation-request'
 import {reviewRole} from '@/lib/review-policy'
 import {preparePresentationCase, preparePresentationWalkthrough, finishPresentationCase} from '@/lib/presentation-case'
 import {WorkflowError} from '@/lib/workflow-error'
+import {prepareEducationTour} from '@/lib/education-tour-store'
+import {permittedReviewTour} from '@/lib/review-tour'
+import type {Role} from '@/lib/types'
 export const runtime='nodejs'
 const headers={'Cache-Control':'no-store'}
 export async function POST(req:NextRequest){
@@ -23,6 +26,9 @@ export async function POST(req:NextRequest){
   if(body.prepareWalkthrough!==undefined&&(body.role!=='host'||body.prepareCase!==undefined||body.finishCase!==undefined||
       !['incident','success'].includes(String(body.prepareWalkthrough))))
    throw new WorkflowError('Elige un caso de demostración válido.')
+  if(body.prepareTour!==undefined&&(!permittedReviewTour(body.prepareTour,body.role as Role)||body.prepareCase!==undefined||body.finishCase!==undefined||body.prepareWalkthrough!==undefined))
+   throw new WorkflowError('Elige un recorrido guiado válido.')
+  if(body.prepareTour!==undefined)await prepareEducationTour(user)
   const presentation=body.prepareWalkthrough==='incident'||body.prepareWalkthrough==='success'
    ?await preparePresentationWalkthrough(user,body.prepareWalkthrough):undefined
   const meetingId=body.prepareCase?await preparePresentationCase(user)

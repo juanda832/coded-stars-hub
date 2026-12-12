@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { GraduationCap, CalendarClock, Plus, RefreshCw, ShieldCheck } from 'lucide-react'
 import { mentorAreas, mentorModalities, mentoringDurations, type Mentor,type MentoringRequestView,type MentoringView } from '@/lib/mentoring'
 import type { Role } from '@/lib/types'
+import { parseLocalMinute } from '@/lib/academy-ui'
 import { uiLanguage } from '@/lib/ui-language'
 import { mentoringText as t } from './Mentoring.copy'
 import Dialog from './Dialog'
@@ -44,8 +45,8 @@ function MentorDialog({form,save,busy,error,onClose}:{form:Form;save:Save;busy:b
       if (form.kind==='mentor') body={action:'mentor-save',id:mentor?.id,version:mentor?.version??0,area,modality,availability}
       else if (form.kind==='request') body={action:'request',mentorId:form.mentor.id,objective}
       else if (form.kind==='confirm'||form.kind==='reschedule') {
-        const date=new Date(startsAt)
-        if (!Number.isFinite(date.getTime())) {setDateError(t('invalid_mentor'));return}
+        const date=parseLocalMinute(startsAt)
+        if (!date) {setDateError(t('invalid_mentor'));return}
         body={action:form.kind,id:request?.id,version:request?.version,startsAt:date.toISOString(),durationMinutes,agenda}
       } else if (form.kind==='complete') body={action:'complete',id:request?.id,version:request?.version,result}
       else body={action:'evaluate',id:request?.id,version:request?.version,rating,comment}
@@ -59,7 +60,7 @@ function MentorDialog({form,save,busy,error,onClose}:{form:Form;save:Save;busy:b
       {form.kind==='request'&&<><p><strong>{t('requestTarget')} {mentorName(form.mentor)}</strong> · {t(form.mentor.area)}</p><label className="field-label">{t('objective')}<textarea className="input" placeholder={t('objectiveHint')} rows={4} minLength={3} maxLength={280} required value={objective} onChange={e=>setObjective(e.target.value)}/></label></>}
       {(form.kind==='confirm'||form.kind==='reschedule')&&<>
         <p>{t('objective')}: {request?.objective}</p>
-        <label className="field-label">{t('schedule')}<input className="input" type="datetime-local" value={startsAt} required onChange={e=>setStartsAt(e.target.value)}/></label>
+        <label className="field-label">{t('schedule')}<input className="input" type="datetime-local" value={startsAt} required onChange={e=>setStartsAt(e.target.value)}/></label><p className="mentoring-note">{t('localTime')} · {Intl.DateTimeFormat().resolvedOptions().timeZone}</p>
         <label className="field-label">{t('duration')}<select className="input" value={durationMinutes} onChange={e=>setDurationMinutes(Number(e.target.value))}>{mentoringDurations.map(value=><option key={value}>{value}</option>)}</select></label>
         <label className="field-label">{t('agenda')}<textarea className="input" required rows={4} minLength={3} maxLength={400} value={agenda} onChange={e=>setAgenda(e.target.value)}/></label><p className="mentoring-note">{t('noContact')}</p>
       </>}
@@ -90,12 +91,12 @@ export default function Mentoring({role}:{role:Role}) {
   const admin=role==='admin'
   const refresh=useCallback(async(signal?:AbortSignal)=>{
     setError('')
-    try{setView(await api(undefined,signal))}
+    try{const next=await api(undefined,signal);if(!signal?.aborted)setView(next)}
     catch(err){if(!signal?.aborted)setError(t(err instanceof Error?err.message:'unavailable'))}
   },[])
   useEffect(()=>{const c=new AbortController();void refresh(c.signal);return()=>c.abort()},[refresh])
   const save:Save=async body=>{
-    setBusy(true);setError('');setNotice('')
+    setError('');setNotice('');if(!navigator.onLine){setError(t('offline'));return false}setBusy(true)
     try{setView(await api(body));setNotice(t('saved'));return true}
     catch(err){setError(t(err instanceof Error?err.message:'unavailable'));return false}
     finally{setBusy(false)}
@@ -126,7 +127,7 @@ export default function Mentoring({role}:{role:Role}) {
       <div className="mentoring-grid">{view.requests.length===0&&<p>{t('emptyRequests')}</p>}{view.requests.slice(requestStart,requestStart+pageSize).map(row=><article key={row.id} className="mentoring-card">
         <span className="mentoring-tag">{t(row.status)}</span><h3>{mentorName(view.mentors.find(mentor=>mentor.id===row.mentorId))}{row.starName&&' · '+row.starName}</h3>
         <p><strong>{t('objective')}:</strong> {row.objective}</p>
-        {row.startsAt&&<p className="mentoring-date"><CalendarClock size={17}/>{dateLabel(row.startsAt)} · {row.durationMinutes} min</p>}
+        {row.startsAt&&<p className="mentoring-date"><CalendarClock size={17}/>{dateLabel(row.startsAt)} · {row.durationMinutes} min <small>{Intl.DateTimeFormat().resolvedOptions().timeZone}</small></p>}
         {row.agenda&&<p><strong>{t('agenda')}:</strong> {row.agenda}</p>}
         {row.result&&<p><strong>{t('result')}:</strong> {row.result}</p>}
         {row.evaluation&&<p><strong>{t('rating')}:</strong> {row.evaluation.rating}/5 {row.evaluation.comment&&' · '+row.evaluation.comment}</p>}

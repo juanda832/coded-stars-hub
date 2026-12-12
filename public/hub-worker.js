@@ -22,7 +22,7 @@ self.addEventListener('fetch', event => {
 })
 
 // Only an opaque, revocable device binding is persisted. No identity or payload is cached.
-function pushBinding(write, value) {
+function pushBinding(write, value, expectedEpoch, readEpoch = false) {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open('coded-hub-device-notifications', 1)
     request.onupgradeneeded = () => request.result.createObjectStore('preferences')
@@ -31,25 +31,57 @@ function pushBinding(write, value) {
       const db = request.result
       const transaction = db.transaction('preferences', write ? 'readwrite' : 'readonly')
       const store = transaction.objectStore('preferences')
-      const action = write ? (value ? store.put(value,'binding') : store.delete('binding')) : store.get('binding')
-      transaction.oncomplete = () => { db.close(); resolve(write ? true : action.result) }
+      let result
+      if (!write) {
+        const action=store.get(readEpoch?'epoch':'binding')
+        action.onsuccess=()=>{result=readEpoch?(Number.isSafeInteger(action.result)?action.result:0):action.result}
+      } else {
+        // The worker is shared by all tabs. An in-flight state request from
+        // an old account must not restore a binding after a revoke/switch.
+        const epoch=store.get('epoch')
+        epoch.onsuccess=()=>{
+          const current=Number.isSafeInteger(epoch.result)?epoch.result:0
+          if(value===null){
+            store.delete('binding');store.put(current+1,'epoch');result=true;return
+          }
+          if(expectedEpoch!==current){result=false;return}
+          const previous=store.get('binding')
+          previous.onsuccess=()=>{
+            if(previous.result!==value){store.put(value,'binding');store.put(current+1,'epoch')}
+            result=true
+          }
+        }
+      }
+      transaction.oncomplete = () => { db.close(); resolve(result) }
       transaction.onabort = () => { db.close(); reject(transaction.error) }
     }
   })
 }
 
 self.addEventListener('message', event => {
-  if (event.data?.type !== 'HUB_PUSH_BINDING' || !event.ports[0] || !event.source?.url?.startsWith(self.location.origin + '/')) return
+  if (!event.ports[0] || !event.source?.url?.startsWith(self.location.origin + '/')) return
+  const reply=event.ports[0]
+  if(event.data?.type==='HUB_PUSH_EPOCH'){
+    event.waitUntil(pushBinding(false,undefined,undefined,true).then(epoch=>reply.postMessage(epoch)).catch(()=>reply.postMessage(null)))
+    return
+  }
+  if(event.data?.type!=='HUB_PUSH_BINDING')return
   const binding = event.data.binding
   if (binding !== null && (typeof binding !== 'string' || !/^[0-9a-f-]{36}$/.test(binding))) return
-  const reply = event.ports[0]
-  event.waitUntil(pushBinding(true,binding).then(async () => {
-    if (!binding) {
-      for (const notification of await self.registration.getNotifications()) if (notification.tag.startsWith('hub-')) notification.close()
-    }
-    reply.postMessage(true)
+  // An older app may still clear a subscription, but it must update
+  // before restoring a binding without the worker's current epoch.
+  if(binding!==null&&!Number.isSafeInteger(event.data.epoch)){reply.postMessage(false);return}
+  event.waitUntil(pushBinding(true,binding,event.data.epoch).then(async ok => {
+    if(ok&&!binding)await closeHubNotifications()
+    reply.postMessage(ok===true)
   }).catch(() => reply.postMessage(false)))
 })
+
+async function closeHubNotifications() {
+  try{
+    for (const notification of await self.registration.getNotifications()) if (notification.tag.startsWith('hub-')) notification.close()
+  }catch{/* Local binding was already cleared. */}
+}
 
 self.addEventListener('push', event => {
   event.waitUntil((async () => {
@@ -63,11 +95,16 @@ self.addEventListener('push', event => {
       icon: '/brand/app-192.png',
       tag: 'hub-' + data.tag,
     })
+    // A logout can race between the initial read and the OS display. The
+    // new notice must not survive when that association was invalidated.
+    if(await pushBinding(false).catch(()=>undefined)!==binding){
+      try{for(const notification of await self.registration.getNotifications({tag:'hub-'+data.tag}))notification.close()}catch{}
+    }
   })())
 })
 
 self.addEventListener('pushsubscriptionchange', event => {
-  event.waitUntil(pushBinding(true,null).catch(() => {}))
+  event.waitUntil(pushBinding(true,null).then(closeHubNotifications).catch(() => {}))
 })
 
 self.addEventListener('notificationclick', event => {

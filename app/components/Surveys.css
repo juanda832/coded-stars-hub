@@ -34,3 +34,12 @@
 @media(max-width:620px){.survey-banner{padding:16px}.survey-card{padding:16px}.survey-fields{grid-template-columns:1fr}.survey-banner>.survey-actions{width:100%}}
 
 .survey-pagination {display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin:12px 0;color:inherit;font-size:.9rem}.survey-pagination button{min-height:44px}
+.survey-banner{gap:12px;padding:14px 0;border:0;border-bottom:1px solid #dcd2e7;background:transparent;border-radius:0}
+.survey-banner h1,.mentoring-banner h1{font-size:clamp(1.85rem,3vw,2.55rem);font-weight:750;line-height:1.15;letter-spacing:-.035em}
+.survey-banner>div:nth-child(2){flex-basis:min(75%,240px)}
+.survey-banner p,.survey-note{color:#58476b}
+.survey-filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:0 0 16px}
+.survey-filters label{display:grid;gap:5px;flex:1 1 155px;min-width:0;font-size:.85rem;font-weight:650}
+.survey-filters .input{width:100%;min-height:44px}
+.survey-page :focus-visible,.survey-dialog :focus-visible{outline:3px solid #7143b5;outline-offset:2px}
+@media(max-width:420px){.survey-banner{padding:10px 0}.survey-banner>.survey-actions{margin-top:0}.survey-mark{width:36px;height:36px;border-radius:10px}.survey-banner h1{font-size:1.75rem}}

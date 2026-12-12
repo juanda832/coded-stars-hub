@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { BarChart3, Check, ClipboardList, Plus, RefreshCw } from 'lucide-react'
 import { surveyCSV, surveyTopics, type SurveyAnswer, type SurveyQuestion, type SurveyView } from '@/lib/surveys'
 import type { Role } from '@/lib/types'
+import { matchesAcademySearch,parseLocalMinute } from '@/lib/academy-ui'
 import { uiLanguage } from '@/lib/ui-language'
 import { surveyText as t } from './Surveys.copy'
 import Dialog from './Dialog'
@@ -15,7 +16,7 @@ type QuestionDraft = Pick<SurveyQuestion, 'prompt' | 'kind'> & { choices: string
 
 async function request(body?: Record<string, unknown>, resultId?: string, signal?: AbortSignal): Promise<View> {
   const response = await fetch('/api/surveys' + (resultId ? '?results=' + encodeURIComponent(resultId) : ''), {
-    cache: 'no-store', signal,
+    cache: 'no-store', signal:signal??AbortSignal.timeout(15000),
     ...(body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}),
   })
   const data = await response.json()
@@ -46,8 +47,8 @@ function SurveyEditor({ survey, busy, error, save, onClose }: { survey?: SurveyV
   return <Dialog title={t(survey ? 'edit' : 'create')} onClose={onClose} className="survey-dialog">
     <form className="survey-form" onSubmit={async event => {
       event.preventDefault(); setFormError('')
-      const begin = new Date(opens), end = new Date(closes)
-      if (!Number.isFinite(begin.getTime()) || !Number.isFinite(end.getTime())) return setFormError(t('invalid_survey'))
+      const begin=parseLocalMinute(opens),end=parseLocalMinute(closes)
+      if(!begin||!end||end<=begin) return setFormError(t('invalid_survey'))
       const body = { action: 'save', id, version: survey?.version ?? 0, title, description, topic, audience, privacy, opensAt: begin.toISOString(), closesAt: end.toISOString(),
         questions: questions.map(q => ({ prompt: q.prompt, kind: q.kind, options: q.choices.split('\n').map(line => line.trim()).filter(Boolean) })) }
       if (await save(body)) onClose()
@@ -149,6 +150,7 @@ function Results({ survey, onClose }: { survey: SurveyView; onClose: () => void 
 export default function Surveys({ role }: { role: Role }) {
   const [items, setItems] = useState<SurveyView[] | null>(null)
   const [page,setPage] = useState(0)
+  const [query,setQuery] = useState(''),[phase,setPhase]=useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -156,16 +158,18 @@ export default function Surveys({ role }: { role: Role }) {
   const [ballot, setBallot] = useState<SurveyView | null>(null)
   const [results, setResults] = useState<SurveyView | null>(null)
   const admin = role === 'admin'
-  const pageSize = 12, count = items?.length ?? 0
+  const filtered=(items??[]).filter(item=>(!phase||(phase==='answered'?item.answered:item.phase===phase))&&matchesAcademySearch(query,[item.title,item.description,t(item.topic),...item.questions.map(q=>q.prompt)]))
+    .sort((a,b)=>Number(b.phase==='open'&&!b.answered)-Number(a.phase==='open'&&!a.answered))
+  const pageSize = 12, count=filtered.length
   const currentPage = Math.min(page,Math.max(0,Math.ceil(count/pageSize)-1))
   const start = currentPage*pageSize
   const refresh = useCallback(async (signal?: AbortSignal) => {
     setError('')
-    try { setItems((await request(undefined, undefined, signal)).items) } catch (err) { if (!signal?.aborted) setError(t(err instanceof Error ? err.message : 'unavailable')) }
+    try { const next=await request(undefined,undefined,signal);if(!signal?.aborted)setItems(next.items) } catch (err) { if (!signal?.aborted) setError(t(err instanceof Error ? err.message : 'unavailable')) }
   }, [])
   useEffect(() => { const controller = new AbortController(); void refresh(controller.signal); return () => controller.abort() }, [refresh])
   const save: Save = async (body, message = 'updated') => {
-    setBusy(true); setNotice(''); setError('')
+    setNotice('');setError('');if(!navigator.onLine){setError(t('offline'));return false}setBusy(true)
     try { setItems((await request(body)).items); setNotice(t(message)); return true }
     catch (err) { setError(t(err instanceof Error ? err.message : 'unavailable')); return false }
     finally { setBusy(false) }
@@ -187,13 +191,15 @@ export default function Surveys({ role }: { role: Role }) {
     {error && <p role="alert" className="survey-error">{error}</p>}
     {notice && <p role="status" className="survey-notice">{notice}</p>}
     {items === null && !error && <p role="status">{t('loading')}</p>}
-    {items?.length === 0 && <div className="survey-card"><h2>{t('empty')}</h2><p>{admin ? t('emptyAdmin') : t('starIntro')}</p></div>}
+    {items&&items.length>0&&<div className="survey-filters"><label>{t('search')}<input type="search" className="input" value={query} placeholder={t('searchHint')} onChange={e=>{setQuery(e.target.value);setPage(0)}}/></label><label>{t('filterStatus')}<select className="input" value={phase} onChange={e=>{setPhase(e.target.value);setPage(0)}}><option value="">{t('anyStatus')}</option>{(admin?['draft','upcoming','open','closed','archived']:['upcoming','open','answered','closed']).map(value=><option value={value} key={value}>{t(value==='answered'?'completed':value)}</option>)}</select></label>{(query||phase)&&<button type="button" className="secondary-button" onClick={()=>{setPage(0);setPhase('');setQuery('')}}>{t('clearFilters')}</button>}</div>}
+    {items&&items.length>0&&count===0&&<p className="survey-note" role="status">{t('noMatches')}</p>}
+    {items?.length === 0 && <div className="survey-card"><h2>{t('empty')}</h2><p>{admin ? t('emptyAdmin') : t('emptyStar')}</p></div>}
     {count>pageSize&&<nav className="survey-pagination" aria-label={t('pagination')}><button type="button" className="secondary-button" disabled={currentPage===0} onClick={()=>setPage(currentPage-1)}>{t('previous')}</button><span role="status" aria-live="polite">{start+1}–{Math.min(start+pageSize,count)} {t('of')} {count}</span><button type="button" className="secondary-button" disabled={start+pageSize>=count} onClick={()=>setPage(currentPage+1)}>{t('next')}</button></nav>}
-    <div className="survey-list">{items?.slice(start,start+pageSize).map(item => <article className="survey-card" key={item.id}>
+    <div className="survey-list">{filtered.slice(start,start+pageSize).map(item => <article className="survey-card" key={item.id}>
       <div className="survey-tags"><span>{t(item.phase)}</span><span>{t(item.topic)}</span><span>{t(item.audience)}</span>{item.answered && <span><Check size={14}/>{t('completed')}</span>}</div>
       <h2>{item.title}</h2><p>{item.description}</p>
-      <p className="survey-note">{t('opens')} · {showDate(item.opensAt)} · {t('closes')} · {showDate(item.closesAt)}</p>
-      <p className="survey-note">{t('privacy')} · {t(item.privacy)} · {item.questions.length} {t('question').toLowerCase()}{item.questions.length !== 1 ? 's' : ''}</p>
+      <p className="survey-note">{t('opens')} · {showDate(item.opensAt)} · {t('closes')} · {showDate(item.closesAt)} <span>({Intl.DateTimeFormat().resolvedOptions().timeZone})</span></p>
+      <p className="survey-note">{t('privacy')} · {t(item.privacy)} · {item.questions.length} {t(item.questions.length===1?'oneQuestion':'manyQuestions')}</p>
       {admin && item.result !== undefined && <p className="survey-note">{t('resultsPrivacy')}</p>}
       <div className="survey-actions">
         {admin ? <>

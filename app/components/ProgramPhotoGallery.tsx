@@ -11,7 +11,7 @@ export default function ProgramPhotoGallery({program}:{program:string}) {
  const photos=photosFor(program),[photoId,setPhotoId]=useState<string|null>(null)
  return <>
   <div className="destination-photo-grid editorial-photo-grid" aria-label={uiText("Fotos del programa")}>
-   {photos.slice(0,5).map((item,index)=><button key={item.id} className={'destination-gallery-photo'+(index===0?' gallery-lead':'')} aria-label={uiText("Ampliar foto:") + " "+uiText(item.title)} onClick={()=>setPhotoId(item.id)}>
+   {photos.slice(0,5).map((item,index)=><button key={item.id} className={'destination-gallery-photo'+(index===0?' gallery-lead':'')} aria-label={item.place + " · " + uiText("Ampliar foto:") + " "+uiText(item.title)} onClick={()=>setPhotoId(item.id)}>
     <Image src={item.src} width={item.width} height={item.height} alt="" sizes={index===0?'(max-width:700px) 100vw, 650px':'(max-width:700px) 45vw, 320px'} style={item.focus?{objectPosition:item.focus}:undefined}/>
     <span className="destination-photo-gradient"/><span className="destination-gallery-caption"><b>{item.place}</b></span><span className="destination-photo-expand"><Expand size={16}/></span>
    </button>)}

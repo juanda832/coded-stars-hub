@@ -1,0 +1,18 @@
+/* Shared legibility and control defaults; keep legacy module geometry intact. */
+:root{--hub-readable-muted:#66556f;--hub-focus:#5b2ca2}
+.professional-content .staff-card-assigned small{color:var(--hub-readable-muted);font-size:11px}
+.assigned-card-body .assigned-wait-note{color:var(--hub-readable-muted)}
+.professional-content .subtle-copy,.hub-insights .insight-empty p{color:var(--hub-readable-muted)}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:var(--hub-focus)}
+:where(.friendly-dialog,[role="dialog"]){overscroll-behavior:contain}
+@media (max-width:760px){
+ .topbar{padding-top:env(safe-area-inset-top,0px);height:calc(73px + env(safe-area-inset-top,0px));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+ .shell .professional-content{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+ .friendly-dialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-width:calc(100vw - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}
+ .friendly-dialog :is(input,textarea,select){font-size:16px}
+ .access-page{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+ .access-form-side{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}

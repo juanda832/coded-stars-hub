@@ -7,32 +7,10 @@ import LanguagePreference from './components/LanguagePreference'
 import { PwaBridge } from './components/PwaControls'
 import LanguagePicker from './components/LanguagePicker'
 import {personalAccessEnabled} from '@/lib/auth-mode'
-import './globals.css'
-import './theme.css'
-import './experience.css'
-import './journey.css'
-import './brand-theme.css'
-import './contribution.css'
-import './assistant.css'
-import './refinements.css'
-import './presentation.css'
-import './orlando.css'
-import './participation-studio.css'
-import './photography.css'
-import './agenda-refinement.css'
-import './application-preparation.css'
-import './communication-refinement.css'
-import './staff-refinement.css'
-import './review-presentation.css'
-import './invitation-photography.css'
-import './connection.css'
-import './accounts.css'
-import './beta-review.css'
-import './calendar.css'
-import './language.css'
+import './core.css'
 
 export const metadata = { title: 'CODED Stars Hub', manifest:'/manifest.webmanifest', appleWebApp:{capable:true,statusBarStyle:'default' as const}, icons: {icon:'/brand/coded-icon.png',apple:'/brand/apple-touch-icon.png'} }
-export const viewport = {themeColor:'#301b54'}
+export const viewport = {themeColor:'#301b54',viewportFit:'cover' as const}
 
 // These messages support first paint and the fallback before loading the workspace.
 const accessKeys = [

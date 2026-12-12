@@ -20,3 +20,12 @@
 .institutional-metric dt small{display:block;margin-top:3px}
 .institutional-cohorts>div{display:grid;gap:4px;border-bottom:1px solid #eee7f5;padding:10px 0;font-size:13px;overflow-wrap:anywhere}
 @media(max-width:760px){.institutional-grid{grid-template-columns:1fr}.institutional-section{padding:14px}.institutional-period label{min-width:110px}.institutional-period button{width:100%}}
+/* The overview inherits the same readable foreground and action style as period reports. */
+.hub-insights .insight-panel-heading p,.hub-insights .insight-bars span,.hub-insights .insight-caption,
+.hub-insights .response-coverage span,.hub-insights .response-coverage b>small,.hub-insights .response-coverage p,
+.hub-insights .insight-counters small,.hub-insights .insight-counters p,.hub-insights .reported-outcomes p{color:#58476b}
+.hub-insights .insight-bars span b,.hub-insights .outcome-numbers span{color:#50336e}
+.institutional-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.institutional-tabs button{min-height:44px}
+.institutional-tabs button[aria-pressed=true]{background:#eee5fa;border-color:#8a62c8;color:#482471;font-weight:750}
+.institutional-tabs button:focus-visible{outline:3px solid #7143b5;outline-offset:2px}

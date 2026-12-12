@@ -60,7 +60,10 @@ export async function withDatabase<T>(fn: () => Promise<T>,scope?:string, option
     const client = new Client({ connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: 15000, query_timeout: 20000 })
     try {
       await client.connect()
-      await client.query(options?.readOnly ? 'BEGIN READ ONLY' : 'BEGIN')
+      // A read-side snapshot needs a consistent view across all its SELECTs
+      // without taking the schema's exclusive workflow lock. Writes retain
+      // the existing transaction and advisory-lock semantics.
+      await client.query(options?.readOnly ? 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY' : 'BEGIN')
       await client.query("SET LOCAL lock_timeout = '10s'")
       await client.query("SET LOCAL statement_timeout = '15s'")
       const schema = databaseSchema(scope)
@@ -92,10 +95,11 @@ export async function withDatabase<T>(fn: () => Promise<T>,scope?:string, option
   try {
     db = localDatabase(scope)
     const database = db
-    database.exec('BEGIN IMMEDIATE')
+    database.exec(options?.readOnly ? 'BEGIN' : 'BEGIN IMMEDIATE')
     const result = await context.run({ scope:scope||'default', query: async (sql, values) => {
       const statement = database.prepare(sql)
       if (/^\s*SELECT\b/i.test(sql)) return { rows: statement.all(...values), changes: 0 }
+      if (options?.readOnly) throw new Error('Write inside read-only transaction')
       return { rows: [], changes: Number(statement.run(...values).changes) }
     } }, fn)
     database.exec('COMMIT')

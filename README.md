@@ -139,3 +139,10 @@ La cuenta configurada en `CODED_OWNER_EMAIL` conserva administración y permite 
 Las ediciones de reuniones, indicaciones y estados enviadas a `/api/action` requieren `expectedVersion`, obtenido del campo `editVersion` de la reunión (cero para registros anteriores sin ese campo). El servidor compara la versión bajo el mismo bloqueo transaccional del guardado. Una versión vieja o ausente devuelve 409 sin modificar la reunión ni emitir avisos; una versión malformada devuelve 400. El contador se guarda en el JSON existente, sin una migración destructiva, y es independiente de la revisión del calendario. Los formularios conservan el texto pendiente y permiten revisar/cargar la versión actual. `tests/meeting-collaboration.integration.py` cubre dos ediciones simultáneas, cambios del anfitrión, estados, permisos y registros anteriores.
 
 Administración consulta la información compartida de coordinación; el modo Star muestra el perfil y las solicitudes propias y mantiene privados los enlaces hasta la confirmación. Los calendarios privados se separan por persona y rol. `tests/account-roles.test.mjs` y `tests/owner-roles.integration.py` comprueban los cambios, los intentos de elevación de permisos, el guardado compartido y la participación con identidad propia. Las pruebas usan exclusivamente identidades ficticias y almacenamiento desechable.
+
+### Operación Excelencia · diciembre de 2026
+
+- [Guía de revisión por roles y recorridos](docs/GUIA-EXCELENCIA.md)
+- [Preparación técnica de Juan Daniel](docs/DEFENSA-JUAN-DANIEL.md)
+- [Seguridad, restauración y soporte](docs/SEGURIDAD-RECUPERACION.md)
+- [Piloto y definiciones de métricas](docs/PILOTO-INSTITUCIONAL.md)
