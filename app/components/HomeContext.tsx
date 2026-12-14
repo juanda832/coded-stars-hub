@@ -1,4 +1,5 @@
 'use client'
+import {SectionPhoto} from './StarPhotography'
 import {workspaceFetch} from '@/lib/workspace-fetch'
 import {useCallback,useEffect,useState} from 'react'
 import {ArrowRight,BookOpen,CalendarDays,Check,ChevronDown,Compass,FolderKanban,RefreshCw,SlidersHorizontal} from 'lucide-react'
@@ -69,6 +70,7 @@ export function StarHomeContext({data,zone,onNavigate,highlight=false}:{data:Hub
  const {state,refresh}=useHomeContext(data)
  const items=state.data?.role==='star'?rankHomeItems(state.data.items,prefs.interests):[]
  return <section className={'hub-home-context '+(highlight?'hub-home-context-feature':'')} aria-labelledby="home-context-title">
+  {highlight&&<SectionPhoto scene="la-silla" focus="32% 29%" wide/>}
   <header className="hub-home-context-header"><div><span className="hub-section-kicker">{en?'YOUR DEVELOPMENT':'TU DESARROLLO'}</span><h2 id="home-context-title">{en?'Keep exploring':'Sigue explorando'}</h2>
    <p>{en?'Your commitments, workshops, projects and learning resources in one place.':'Tus compromisos, talleres, proyectos y recursos para aprender en un solo lugar.'}</p></div>
    <button type="button" className="secondary-button" onClick={()=>onNavigate('Academia')}><BookOpen size={17} aria-hidden="true"/>{en?'Academy':'Academia'}<ArrowRight size={16} aria-hidden="true"/></button>

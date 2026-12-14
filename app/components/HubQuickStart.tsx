@@ -1,4 +1,5 @@
 'use client'
+import {GuidePhoto} from './StarPhotography'
 import {ArrowLeft,ArrowRight,BookOpen,Check,Compass,GraduationCap} from 'lucide-react'
 import {uiLanguage,uiText} from '@/lib/ui-language'
 import type {HubData,Role} from '@/lib/types'
@@ -43,6 +44,7 @@ export default function HubQuickStart({data,onNavigate,always=false}:{data:HubDa
   {open&&<div className="hub-guide-step">
    <div className="hub-guide-progress" role="status"><span>{en?'Step':'Paso'} {position+1} / {items.length}</span><span>{en?'Go at your own pace':'A tu propio ritmo'}</span></div>
    <progress max={items.length} value={position+1} aria-label={en?'Tour position':'Posición en la guía'}/>
+   {data.user.role==='star'&&<GuidePhoto step={position}/>}
    <h3>{en?step.en:step.es}</h3><p>{en?step.detailEn:step.detailEs}</p>
    <div className="hub-guide-destinations">{step.section&&<button type="button" className="secondary-button" onClick={()=>{update({guide:'open',step:position});onNavigate(step.section!,step.view)}}><Compass size={16} aria-hidden="true"/>{en?'Open':'Abrir'} {uiText(step.section)}<ArrowRight size={15} aria-hidden="true"/></button>}{step.tutorial&&<HubTutorial id={step.tutorial}/>}</div>
    <div className="hub-guide-actions hub-guide-pagination"><button type="button" className="secondary-button" disabled={position===0} onClick={()=>update({step:position-1})}><ArrowLeft size={16} aria-hidden="true"/>{en?'Back':'Anterior'}</button>

@@ -221,3 +221,7 @@ body:has(.shell) .access-page-language { display: none; }
   .review-presentation .topbar .zone-select > svg { display:block; pointer-events:none; color:#614773; }
   .review-presentation .topbar .zone-select select { position:absolute; inset:0; height:100%; opacity:0; }
 }
+
+.photo-credits-page li[id] { scroll-margin-top: 24px; overflow-wrap: anywhere; }
+.photo-credits-page li[id]:target { background: #f5f0ff; box-shadow: 0 0 0 10px #f5f0ff; }
+.photo-credits-page li[id] p { margin: .4rem 0; }

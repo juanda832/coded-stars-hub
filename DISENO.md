@@ -13,7 +13,7 @@ Fondos cálidos, tarjetas blancas y violeta para las acciones principales. Fotog
 | Texto de apoyo | `#7C7183` |
 | Bordes | `#E3DCE7` |
 
-El logo mantiene el archivo original incorporado por solicitud del usuario. Las fuentes y licencias están en `BRAND_SOURCES.md` y `/photo-credits.html`.
+El logo mantiene el archivo original incorporado por solicitud del usuario. Las fuentes y licencias están en `BRAND_SOURCES.md` y `/photo-credits`.
 
 ## Textos
 
@@ -23,7 +23,11 @@ La ayuda local se abre desde Ayuda. No forma parte de la navegación principal d
 
 ## Fotografías
 
-Hay 24 fotografías de referencia: diez de Orlando, siete de Europa y siete de Tokio. La galería combina una fotografía principal con cuatro encuadres secundarios; el visor permite recorrer la colección completa. El inicio de administración y anfitriones incorpora tres tarjetas con acceso a las fotografías. No son fotos de participantes ni una confirmación de los itinerarios. Los archivos están en `public/photos`; autores, fuentes y licencias, en `lib/destination-photos.json`, `lib/orlando.ts` y `/photo-credits.html`.
+La colección reúne 59 fotografías de referencia. Los álbumes de Orlando, Europa y Tokio incluyen 17, 14 y 14 fotos, respectivamente. Otras 14 acompañan la Academia, la guía y el recorrido del Star. Son referencias externas y las actividades dependen de cada edición.
+
+El mosaico de Inicio carga por grupos de hasta cinco fotos al aproximarse a la sección. El visor permite recorrer el álbum con miniaturas y las teclas de dirección. Las portadas de las reuniones, el acceso y los paneles del equipo conservan su selección independiente.
+
+Los archivos están en `public/photos`. El registro de autores, fuentes y licencias está en `lib/destination-photos.json`, `lib/orlando.ts` y `lib/visual-photos.json`. La página bilingüe `/photo-credits` reúne los créditos. Los WebP de `public/photos/visual` conservan las condiciones de cada original, con reducción de tamaño, compresión y encuadre adaptable en pantalla.
 
 Los dos recursos generados anteriores se retiraron de `public/illustrations` y se conservaron fuera del proyecto en `work/retired-generated-art`. No se incluyen en el paquete fuente actualizado.
 

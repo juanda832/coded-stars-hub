@@ -1,4 +1,5 @@
 'use client'
+import {SectionPhoto} from './StarPhotography'
 import {workspaceFetch} from '@/lib/workspace-fetch'
 import { useContext, useEffect, useRef, useState, type FormEvent } from 'react'
 import { BookOpen, Bookmark, ExternalLink, Plus, Search, Sparkles } from 'lucide-react'
@@ -115,7 +116,7 @@ export default function Resources({data}:{data:HubData}){
  const close=()=>{if(!busy){setEditor(null);setArchiving(null);setError('')}}
  const openLink=(href:string)=>href.startsWith('/#')?{}:{target:'_blank',rel:'noopener noreferrer'}
  return <section className="academy-page" aria-labelledby="resources-title">
-  <header className="academy-header"><div><span className="academy-eyebrow"><BookOpen size={16}/> {t('Aprende a tu ritmo','Learn at your own pace')}</span><h1 id="resources-title">{t('Biblioteca académica','Academic library')}</h1><p>{t('Aprende a tu ritmo con materiales del Hub y fuentes externas revisadas.','Learn at your own pace with Hub materials and reviewed external sources.')}</p></div>{admin&&<button className="primary" disabled={loading||loadedScope!==scope} onClick={()=>{setEditor('new');setError('')}}><Plus size={18}/> {t('Agregar recurso','Add resource')}</button>}</header>
+  <header className={data.user.role==='star'?'academy-header illustrated-heading':'academy-header'}><div><span className="academy-eyebrow"><BookOpen size={16}/> {t('Aprende a tu ritmo','Learn at your own pace')}</span><h1 id="resources-title">{t('Biblioteca académica','Academic library')}</h1><p>{t('Aprende a tu ritmo con materiales del Hub y fuentes externas revisadas.','Learn at your own pace with Hub materials and reviewed external sources.')}</p></div>{data.user.role==='star'&&<SectionPhoto scene="hive" focus="50% 52%"/>}{admin&&<button className="primary" disabled={loading||loadedScope!==scope} onClick={()=>{setEditor('new');setError('')}}><Plus size={18}/> {t('Agregar recurso','Add resource')}</button>}</header>
   <div className="academy-filters">
    <label className="academy-search"><Search size={17}/><span className="academy-visually-hidden">{t('Buscar recursos','Search resources')}</span><input placeholder={t('Busca un tema o recurso','Search for a topic or resource')} value={query} onChange={e=>{setPage(1);setQuery(e.target.value)}}/></label>
    <label><span>{t('Categoría','Category')}</span><select value={category} onChange={e=>{setPage(1);setCategory(e.target.value)}}><option value="">{t('Todas','All categories')}</option>{resourceCategories.map(value=><option key={value} value={value}>{label(value,t)}</option>)}</select></label>

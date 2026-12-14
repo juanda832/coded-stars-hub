@@ -9,7 +9,7 @@ import type { Meeting } from '@/lib/types'
 import { isActiveMeeting } from '@/lib/meeting-utils'
 import { orlandoStoryTopics } from '@/lib/orlando'
 import { experienceFor, programExperiences, type ExperienceProgram } from '@/lib/program-experiences'
-import ProgramPhotoGallery from './ProgramPhotoGallery'
+import DeferredAlbum from './DeferredAlbum'
 
 export default function ExperienceSpotlight({meetings,videos,onMeeting,onExplore,onPreparation}:{meetings:Meeting[];videos:VideoPublication[];onMeeting:(meeting:Meeting)=>void;onExplore:()=>void;onPreparation:(program?:string)=>void}) {
   const [program,setProgram]=useState<ExperienceProgram>('Orlando'),[topicIndex,setTopicIndex]=useState(0)
@@ -20,7 +20,7 @@ export default function ExperienceSpotlight({meetings,videos,onMeeting,onExplore
     <div className="experience-programs" aria-label={uiText("Explorar experiencias por programa")}>{programExperiences.map(item=><button key={item.id} aria-pressed={program===item.id} aria-controls={id+'-content'} onClick={()=>{setProgram(item.id);setTopicIndex(0)}}>{uiText(item.label)}{program===item.id&&<Check size={14}/>}</button>)}</div>
     <div id={id+'-content'}>
       <VideoExperiences key={program} videos={videos.filter(post=>post.status==='published'&&post.video.program===program).slice(0,3)}/>
-      <ProgramPhotoGallery key={program+'-photos'} program={program}/>
+      <DeferredAlbum program={program}/>
     </div>
     <div className={'experience-content experience-editorial-copy experience-'+program.toLowerCase()}>
       <div className="experience-copy"><span className="eyebrow">{uiText(experience.edition)}</span><h3>{uiText(experience.headline)}</h3><p>{uiText(experience.description)}</p><div className="experience-themes" aria-label={uiText("Ideas de") + " "+experience.label}>{experience.themes.map((theme,index)=><button key={theme} aria-pressed={topicIndex===index} aria-controls={id+'-prompt'} onClick={()=>setTopicIndex(index)}>{uiText(theme)}</button>)}</div><p className="experience-prompt" id={id+'-prompt'} aria-live="polite"><Lightbulb size={18}/>{uiText(experience.prompts[topicIndex])}</p><button className="primary" onClick={()=>onPreparation(program)}>{uiText("Empezar mi historia") + " "}<ArrowRight size={16}/></button></div>

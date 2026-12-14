@@ -1,4 +1,5 @@
 'use client'
+import {SectionPhoto} from './StarPhotography'
 import {workspaceFetch} from '@/lib/workspace-fetch'
 
 import { useContext, useEffect, useState } from 'react'
@@ -144,10 +145,10 @@ export default function OpportunityCenter({data,onOpenMeeting,zone='America/New_
     <header className="community-opportunity-hero">
       <div><h1 id="community-opportunity-heading">{copy.title}</h1><p>{admin ? copy.managedIntro : copy.intro}</p>
       {admin && <button type="button" className="primary" onClick={()=>{setSaveError('');setEditor('new')}}><Plus size={18} aria-hidden="true"/> {copy.add}</button>}</div>
-      <div className="community-opportunity-hero-image">
+      {star ? <SectionPhoto scene="ontario" focus="50% 54%"/> : <div className="community-opportunity-hero-image">
         <Image src="/photos/europe-flight-gallery-v1.jpg" alt="" fill sizes="(max-width: 620px) 100vw, 460px"/>
         <a href="/photo-credits" className="community-opportunity-credit">{copy.picture}</a>
-      </div>
+      </div>}
     </header>
 
     <div className="community-opportunity-filters">

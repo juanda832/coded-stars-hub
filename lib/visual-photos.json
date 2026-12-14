@@ -1,0 +1,715 @@
+[
+  {
+    "id": "lake-eola",
+    "program": "Orlando",
+    "originalTitle": "Lake Eola Park in Orlando 02",
+    "src": "/photos/visual/lake-eola.webp",
+    "width": 1920,
+    "height": 1068,
+    "es": {
+      "title": "Lake Eola",
+      "caption": "Las luces del centro de Orlando se reflejan en el lago Eola."
+    },
+    "en": {
+      "title": "Lake Eola",
+      "caption": "Downtown Orlando lights reflected in Lake Eola."
+    },
+    "author": "Miosotis Jade",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_Eola_Park_in_Orlando_02.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "coaster",
+    "program": "Orlando",
+    "originalTitle": "Loop close-up with the launch tower behind, The Incredible Hulk Coaster, July 2006 - ThrillZing",
+    "src": "/photos/visual/coaster.webp",
+    "width": 1920,
+    "height": 1440,
+    "es": {
+      "title": "Islands of Adventure",
+      "caption": "El riel de la montaña rusa The Incredible Hulk Coaster se curva sobre Islands of Adventure."
+    },
+    "en": {
+      "title": "Islands of Adventure",
+      "caption": "The green track of The Incredible Hulk Coaster curves above Islands of Adventure."
+    },
+    "author": "ThrillZing.com",
+    "source": "https://commons.wikimedia.org/wiki/File:Loop_close-up_with_the_launch_tower_behind,_The_Incredible_Hulk_Coaster,_July_2006_-_ThrillZing.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "id": "rocket-garden",
+    "program": "Orlando",
+    "originalTitle": "Rocket Garden, Kennedy Space Center, Orlando, Florida (461692552)",
+    "src": "/photos/visual/rocket-garden.webp",
+    "width": 1920,
+    "height": 1454,
+    "es": {
+      "title": "Rocket Garden",
+      "caption": "Detalle de los motores en el Rocket Garden del Centro Espacial Kennedy."
+    },
+    "en": {
+      "title": "Rocket Garden",
+      "caption": "Engine detail at the Kennedy Space Center Rocket Garden."
+    },
+    "author": "yeowatzup",
+    "source": "https://commons.wikimedia.org/wiki/File:Rocket_Garden,_Kennedy_Space_Center,_Orlando,_Florida_(461692552).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "id": "lagoon",
+    "program": "Orlando",
+    "originalTitle": "Lagoon at Universal Studios Florida",
+    "src": "/photos/visual/lagoon.webp",
+    "width": 1920,
+    "height": 1440,
+    "es": {
+      "title": "Universal Studios",
+      "caption": "Las fachadas junto a la laguna de Universal Studios Florida."
+    },
+    "en": {
+      "title": "Universal Studios",
+      "caption": "Waterfront buildings along the lagoon at Universal Studios Florida."
+    },
+    "author": "Eliedion",
+    "source": "https://commons.wikimedia.org/wiki/File:Lagoon_at_Universal_Studios_Florida.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "artemis",
+    "program": "Orlando",
+    "originalTitle": "Artemis I Launch (NHQ202211160017)",
+    "src": "/photos/visual/artemis.webp",
+    "width": 1549,
+    "height": 1550,
+    "focus": "50% 44%",
+    "es": {
+      "title": "Artemis I",
+      "caption": "El cohete SLS despega con la nave Orion en la misión Artemis I."
+    },
+    "en": {
+      "title": "Artemis I",
+      "caption": "The SLS rocket lifts off with Orion on the Artemis I mission."
+    },
+    "author": "NASA / Joel Kowsky",
+    "source": "https://commons.wikimedia.org/wiki/File:Artemis_I_Launch_(NHQ202211160017).jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  {
+    "id": "kennedy",
+    "program": "Orlando",
+    "originalTitle": "NASA's SLS Rocket and Orion Spacecraft during sunrise Launch Pad 39B (KSC - SLS 03302026 Artemis II sunrise at the pad 4)",
+    "src": "/photos/visual/kennedy.webp",
+    "width": 1920,
+    "height": 1280,
+    "focus": "46% 22%",
+    "es": {
+      "title": "Centro Espacial Kennedy",
+      "caption": "Silueta del cohete SLS y la nave Orion desde la plataforma 39B."
+    },
+    "en": {
+      "title": "Kennedy Space Center",
+      "caption": "The SLS rocket and Orion spacecraft in silhouette at launch pad 39B."
+    },
+    "author": "NASA / Sam Lott",
+    "source": "https://commons.wikimedia.org/wiki/File:NASA%27s_SLS_Rocket_and_Orion_Spacecraft_during_sunrise_Launch_Pad_39B_(KSC_-_SLS_03302026_Artemis_II_sunrise_at_the_pad_4).jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  {
+    "id": "epic-sign",
+    "program": "Orlando",
+    "originalTitle": "Universal Epic Universe destinations sign 1",
+    "src": "/photos/visual/epic-sign.webp",
+    "width": 1163,
+    "height": 1550,
+    "es": {
+      "title": "Epic Universe",
+      "caption": "Señal de orientación entre las zonas de Universal Epic Universe."
+    },
+    "en": {
+      "title": "Epic Universe",
+      "caption": "A sign pointing to different areas of Universal Epic Universe."
+    },
+    "author": "Martin Lewison",
+    "source": "https://commons.wikimedia.org/wiki/File:Universal_Epic_Universe_destinations_sign_1.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "id": "shinjuku",
+    "program": "Tokyo",
+    "originalTitle": "Yasukuni-dori Avenue at night with vehicles and colorful neon street signs, Shinjuku, Tokyo, Japan",
+    "src": "/photos/visual/shinjuku.webp",
+    "width": 1920,
+    "height": 1536,
+    "es": {
+      "title": "Shinjuku",
+      "caption": "Un taxi bajo los letreros luminosos de la avenida Yasukuni-dōri."
+    },
+    "en": {
+      "title": "Shinjuku",
+      "caption": "A taxi under the bright signs of Yasukuni-dōri Avenue."
+    },
+    "author": "Basile Morin",
+    "source": "https://commons.wikimedia.org/wiki/File:Yasukuni-dori_Avenue_at_night_with_vehicles_and_colorful_neon_street_signs,_Shinjuku,_Tokyo,_Japan.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "asakusa",
+    "program": "Tokyo",
+    "originalTitle": "Dembo-in temple garden and Sensō-ji's pagoda (9409447439)",
+    "src": "/photos/visual/asakusa.webp",
+    "width": 1920,
+    "height": 1281,
+    "es": {
+      "title": "Asakusa",
+      "caption": "La pagoda de Sensō-ji desde el jardín de Denbō-in."
+    },
+    "en": {
+      "title": "Asakusa",
+      "caption": "The Sensō-ji pagoda seen from the Denbō-in garden."
+    },
+    "author": "Maarten Heerlien",
+    "source": "https://commons.wikimedia.org/wiki/File:Dembo-in_temple_garden_and_Sens%C5%8D-ji%27s_pagoda_(9409447439).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "id": "yurikamome",
+    "program": "Tokyo",
+    "originalTitle": "Yurikamome Series7300-7451F Rainbow-Bridge",
+    "src": "/photos/visual/yurikamome.webp",
+    "width": 1920,
+    "height": 1280,
+    "es": {
+      "title": "Yurikamome",
+      "caption": "El tren Yurikamome se acerca a la estación con el puente Rainbow al fondo."
+    },
+    "en": {
+      "title": "Yurikamome",
+      "caption": "A Yurikamome train approaches the station with Rainbow Bridge in the distance."
+    },
+    "author": "MaedaAkihiko",
+    "source": "https://commons.wikimedia.org/wiki/File:Yurikamome_Series7300-7451F_Rainbow-Bridge.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0"
+  },
+  {
+    "id": "chidorigafuchi",
+    "program": "Tokyo",
+    "originalTitle": "千鳥ヶ淵の夜桜 (Night Cherry Blossoms at Chidorigafuchi) 26 Mar, 2013 - panoramio",
+    "src": "/photos/visual/chidorigafuchi.webp",
+    "width": 1920,
+    "height": 1440,
+    "es": {
+      "title": "Chidorigafuchi",
+      "caption": "Cerezos iluminados sobre las barcas de Chidorigafuchi."
+    },
+    "en": {
+      "title": "Chidorigafuchi",
+      "caption": "Cherry blossoms lit up above boats at Chidorigafuchi."
+    },
+    "author": "Hiroaki Kaneko",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%8D%83%E9%B3%A5%E3%83%B6%E6%B7%B5%E3%81%AE%E5%A4%9C%E6%A1%9C_(Night_Cherry_Blossoms_at_Chidorigafuchi)_26_Mar,_2013_-_panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "id": "chosenji",
+    "program": "Tokyo",
+    "originalTitle": "Garden path and stairs at Chōsenji Temple in Koenjiminami, Tokyo, Japan, 2024 May",
+    "src": "/photos/visual/chosenji.webp",
+    "width": 1920,
+    "height": 1280,
+    "es": {
+      "title": "Chōsenji",
+      "caption": "Escaleras entre los árboles del jardín del templo Chōsenji en Suginami."
+    },
+    "en": {
+      "title": "Chōsenji",
+      "caption": "Garden steps among the trees at Chōsenji Temple in Suginami."
+    },
+    "author": "Simo Räsänen",
+    "source": "https://commons.wikimedia.org/wiki/File:Garden_path_and_stairs_at_Ch%C5%8Dsenji_Temple_in_Koenjiminami,_Tokyo,_Japan,_2024_May.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "tokyo-tower",
+    "program": "Tokyo",
+    "originalTitle": "Tokyo Tower, Minato City",
+    "src": "/photos/visual/tokyo-tower.webp",
+    "width": 1920,
+    "height": 1080,
+    "es": {
+      "title": "Torre de Tokio",
+      "caption": "La torre iluminada entre los edificios de Minato, en Tokio."
+    },
+    "en": {
+      "title": "Tokyo Tower",
+      "caption": "Tokyo Tower lit up among the buildings of Minato."
+    },
+    "author": "David Kernan",
+    "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "id": "tokyo-station",
+    "program": "Tokyo",
+    "originalTitle": "Tokyo Station - panoramio (2)",
+    "src": "/photos/visual/tokyo-station.webp",
+    "width": 1920,
+    "height": 1272,
+    "es": {
+      "title": "Estación de Tokio",
+      "caption": "Estelas de luz frente a la estación de Tokio al anochecer."
+    },
+    "en": {
+      "title": "Tokyo Station",
+      "caption": "Light trails outside Tokyo Station at dusk."
+    },
+    "author": "FoxyStranger Kawasaki",
+    "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Station_-_panoramio_(2).jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "id": "hintze",
+    "program": "London",
+    "originalTitle": "Natural History Museum London Central Hall Blue Whale Skeleton 2020 03",
+    "src": "/photos/visual/hintze.webp",
+    "width": 1920,
+    "height": 1316,
+    "es": {
+      "title": "Museo de Historia Natural",
+      "caption": "Un esqueleto de ballena azul sobre la escalinata del Museo de Historia Natural de Londres."
+    },
+    "en": {
+      "title": "Natural History Museum",
+      "caption": "A blue whale skeleton above the stairs of London’s Natural History Museum."
+    },
+    "author": "Julian Herzog",
+    "source": "https://commons.wikimedia.org/wiki/File:Natural_History_Museum_London_Central_Hall_Blue_Whale_Skeleton_2020_03.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "id": "oxford",
+    "program": "London",
+    "originalTitle": "Oxford University, Radcliffe Camera, a Reading room of Bodleian library",
+    "src": "/photos/visual/oxford.webp",
+    "width": 1920,
+    "height": 1280,
+    "es": {
+      "title": "Oxford",
+      "caption": "La cúpula de la Radcliffe Camera, sala de lectura de la Universidad de Oxford."
+    },
+    "en": {
+      "title": "Oxford",
+      "caption": "The dome of the Radcliffe Camera, a University of Oxford reading room."
+    },
+    "author": "Tejvan Pettinger",
+    "source": "https://commons.wikimedia.org/wiki/File:Oxford_University,_Radcliffe_Camera,_a_Reading_room_of_Bodleian_library.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "id": "canary-wharf",
+    "program": "London",
+    "originalTitle": "2026-11-02-Doppeldecker Canary Wharf-067994",
+    "src": "/photos/visual/canary-wharf.webp",
+    "width": 1033,
+    "height": 1550,
+    "es": {
+      "title": "Canary Wharf",
+      "caption": "Un autobús de dos pisos entre los edificios de Canary Wharf, Londres. El autor retocó una cadena en la esquina superior izquierda."
+    },
+    "en": {
+      "title": "Canary Wharf",
+      "caption": "A double-decker bus passing through Canary Wharf, London. The photographer retouched a chain in the top left corner."
+    },
+    "author": "© Superbass / CC-BY-SA-4.0 (via Wikimedia Commons)",
+    "source": "https://commons.wikimedia.org/wiki/File:2026-11-02-Doppeldecker_Canary_Wharf-067994.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "electric-flight",
+    "program": "London",
+    "originalTitle": "Spirit of Innovation electric aircraft powertrain, Science Museum, London",
+    "src": "/photos/visual/electric-flight.webp",
+    "width": 1920,
+    "height": 1281,
+    "es": {
+      "title": "Museo de Ciencias",
+      "caption": "El sistema de propulsión del avión eléctrico Spirit of Innovation en Londres."
+    },
+    "en": {
+      "title": "Science Museum",
+      "caption": "The powertrain of the Spirit of Innovation electric aircraft in London."
+    },
+    "author": "The wub",
+    "source": "https://commons.wikimedia.org/wiki/File:Spirit_of_Innovation_electric_aircraft_powertrain,_Science_Museum,_London.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "kew",
+    "program": "London",
+    "originalTitle": "Top of Glasshouse (5942704920)",
+    "src": "/photos/visual/kew.webp",
+    "width": 1920,
+    "height": 1440,
+    "es": {
+      "title": "Kew Gardens",
+      "caption": "La estructura acristalada de la Casa de las Palmeras en Kew Gardens."
+    },
+    "en": {
+      "title": "Kew Gardens",
+      "caption": "The glass roof of the Palm House at Kew Gardens."
+    },
+    "author": "xlibber",
+    "source": "https://commons.wikimedia.org/wiki/File:Top_of_Glasshouse_(5942704920).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "id": "tower-bridge",
+    "program": "London",
+    "originalTitle": "Tower Bridge at Dawn",
+    "src": "/photos/visual/tower-bridge.webp",
+    "width": 1920,
+    "height": 1280,
+    "es": {
+      "title": "Tower Bridge",
+      "caption": "Las luces del Tower Bridge sobre el Támesis antes del amanecer."
+    },
+    "en": {
+      "title": "Tower Bridge",
+      "caption": "Tower Bridge lights reflected in the Thames before sunrise."
+    },
+    "author": "Fuzzypiggy · © George Johnson 2013 (fuzzypig.com)",
+    "source": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_at_Dawn.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "id": "westminster",
+    "program": "London",
+    "originalTitle": "Palace of Westminster, London - Feb 2007",
+    "src": "/photos/visual/westminster.webp",
+    "width": 1920,
+    "height": 757,
+    "es": {
+      "title": "Westminster",
+      "caption": "El Palacio de Westminster desde la otra orilla del Támesis."
+    },
+    "en": {
+      "title": "Westminster",
+      "caption": "The Palace of Westminster seen from across the Thames."
+    },
+    "author": "Diliff (David Iliff)",
+    "source": "https://commons.wikimedia.org/wiki/File:Palace_of_Westminster,_London_-_Feb_2007.jpg",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+  },
+  {
+    "id": "laser",
+    "program": "Hub",
+    "originalTitle": "LASER CUTTING MACHINE AT PTM SHOP",
+    "src": "/photos/visual/laser.webp",
+    "width": 1440,
+    "height": 960,
+    "focus": "50% 58%",
+    "es": {
+      "title": "Corte láser",
+      "caption": "Chispas de una cortadora láser en un taller de fabricación."
+    },
+    "en": {
+      "title": "Laser cutting",
+      "caption": "Sparks from a laser cutter in a fabrication workshop."
+    },
+    "author": "Ptmtechnology",
+    "source": "https://commons.wikimedia.org/wiki/File:LASER_CUTTING_MACHINE_AT_PTM_SHOP.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "printing",
+    "program": "Hub",
+    "originalTitle": "Printing with a 3D printer at Makers Party Bangalore 2013 11",
+    "src": "/photos/visual/printing.webp",
+    "width": 1440,
+    "height": 954,
+    "focus": "50% 53%",
+    "es": {
+      "title": "Impresión 3D",
+      "caption": "Impresora 3D en funcionamiento en Makers Party, Bangalore."
+    },
+    "en": {
+      "title": "3D printing",
+      "caption": "A 3D printer at work during Makers Party in Bangalore."
+    },
+    "author": "Subhashish Panigrahi",
+    "source": "https://commons.wikimedia.org/wiki/File:Printing_with_a_3D_printer_at_Makers_Party_Bangalore_2013_11.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "id": "chip",
+    "program": "Hub",
+    "originalTitle": "Macro photograph of the RP2350 microcontroller on a Raspberry Pi Pico 2 board",
+    "src": "/photos/visual/chip.webp",
+    "width": 1440,
+    "height": 1080,
+    "es": {
+      "title": "Microcontroladores",
+      "caption": "Detalle del microcontrolador RP2350 de una placa Raspberry Pi Pico 2."
+    },
+    "en": {
+      "title": "Microcontrollers",
+      "caption": "A close view of the RP2350 microcontroller on a Raspberry Pi Pico 2 board."
+    },
+    "author": "Profpcde",
+    "source": "https://commons.wikimedia.org/wiki/File:Macro_photograph_of_the_RP2350_microcontroller_on_a_Raspberry_Pi_Pico_2_board.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0"
+  },
+  {
+    "id": "robot",
+    "program": "Hub",
+    "originalTitle": "FIRST Championship Detroit 2019 – FRC bot 3",
+    "src": "/photos/visual/robot.webp",
+    "width": 1163,
+    "height": 1550,
+    "focus": "50% 45%",
+    "es": {
+      "title": "Robótica",
+      "caption": "Un robot de competición en el FIRST Championship de Detroit de 2019."
+    },
+    "en": {
+      "title": "Robotics",
+      "caption": "A competition robot at the 2019 FIRST Championship in Detroit."
+    },
+    "author": "Stilfehler",
+    "source": "https://commons.wikimedia.org/wiki/File:FIRST_Championship_Detroit_2019_%E2%80%93_FRC_bot_3.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "electronics",
+    "program": "Hub",
+    "originalTitle": "Precision in Repair, The Art of Electronics Restoration",
+    "src": "/photos/visual/electronics.webp",
+    "width": 1440,
+    "height": 979,
+    "focus": "48% 60%",
+    "es": {
+      "title": "Electrónica",
+      "caption": "Soldadura de un componente sobre una placa electrónica."
+    },
+    "en": {
+      "title": "Electronics",
+      "caption": "A component being soldered onto a circuit board."
+    },
+    "author": "Jameswasswa",
+    "source": "https://commons.wikimedia.org/wiki/File:Precision_in_Repair,_The_Art_of_Electronics_Restoration.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "formula",
+    "program": "Hub",
+    "originalTitle": "Formula Student - 27441486395",
+    "src": "/photos/visual/formula.webp",
+    "width": 1440,
+    "height": 960,
+    "focus": "50% 55%",
+    "es": {
+      "title": "Formula Student",
+      "caption": "El monoplaza eléctrico KIT11e del equipo universitario KA-Racing en una sesión de pruebas."
+    },
+    "en": {
+      "title": "Formula Student",
+      "caption": "The KA-Racing university team’s KIT11e electric race car during testing."
+    },
+    "author": "Lutz Blohm",
+    "source": "https://commons.wikimedia.org/wiki/File:Formula_Student_-_27441486395.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    "id": "hive",
+    "program": "Hub",
+    "originalTitle": "Hive interior",
+    "src": "/photos/visual/hive.webp",
+    "width": 1440,
+    "height": 961,
+    "focus": "50% 55%",
+    "es": {
+      "title": "The Hive",
+      "caption": "Salas de lectura de The Hive, biblioteca pública y universitaria de Worcester."
+    },
+    "en": {
+      "title": "The Hive",
+      "caption": "Reading areas in The Hive, Worcester’s public and university library."
+    },
+    "author": "Double0sable",
+    "source": "https://commons.wikimedia.org/wiki/File:Hive_interior.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "ontario",
+    "program": "Hub",
+    "originalTitle": "2018 FRC Ontario Championships",
+    "src": "/photos/visual/ontario.webp",
+    "width": 1440,
+    "height": 960,
+    "focus": "50% 55%",
+    "es": {
+      "title": "Robótica en Ontario",
+      "caption": "Vista general del campeonato de robótica FIRST de Ontario de 2018."
+    },
+    "en": {
+      "title": "Robotics in Ontario",
+      "caption": "A wide view of the 2018 FIRST Robotics Competition championship in Ontario."
+    },
+    "author": "Stefen12345 · © 2017 Stefen Acepcion",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_FRC_Ontario_Championships.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "id": "orbit",
+    "program": "Hub",
+    "originalTitle": "STS-116 spacewalk 1",
+    "src": "/photos/visual/orbit.webp",
+    "width": 1440,
+    "height": 950,
+    "focus": "67% 52%",
+    "es": {
+      "title": "En órbita",
+      "caption": "Caminata espacial de la misión STS-116 con la Tierra al fondo."
+    },
+    "en": {
+      "title": "In orbit",
+      "caption": "A spacewalk during the STS-116 mission with Earth in the background."
+    },
+    "author": "NASA",
+    "source": "https://commons.wikimedia.org/wiki/File:STS-116_spacewalk_1.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  {
+    "id": "sunrise",
+    "program": "Hub",
+    "originalTitle": "STS-134 the sun rises for the second launch attempt",
+    "src": "/photos/visual/sunrise.webp",
+    "width": 1440,
+    "height": 960,
+    "focus": "50% 57%",
+    "es": {
+      "title": "Cabo Cañaveral",
+      "caption": "Amanecer en el Centro Espacial Kennedy antes del lanzamiento de la misión STS-134."
+    },
+    "en": {
+      "title": "Cape Canaveral",
+      "caption": "Sunrise at Kennedy Space Center ahead of the STS-134 launch."
+    },
+    "author": "NASA / Troy Cryder",
+    "source": "https://commons.wikimedia.org/wiki/File:STS-134_the_sun_rises_for_the_second_launch_attempt.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  {
+    "id": "rowing",
+    "program": "Hub",
+    "originalTitle": "Jess Eddie and Katie Greves training in a Fluidesign double from above - Oxford University Boat Club - June 2021",
+    "src": "/photos/visual/rowing.webp",
+    "width": 1440,
+    "height": 590,
+    "focus": "50% 51%",
+    "es": {
+      "title": "Remo en equipo",
+      "caption": "Dos remeras entrenan en un bote doble cerca de Oxford, vistas desde arriba."
+    },
+    "en": {
+      "title": "Rowing together",
+      "caption": "Overhead view of two rowers training in a double scull near Oxford."
+    },
+    "author": "TudorTulok",
+    "source": "https://commons.wikimedia.org/wiki/File:Jess_Eddie_and_Katie_Greves_training_in_a_Fluidesign_double_from_above_-_Oxford_University_Boat_Club_-_June_2021.png",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0"
+  },
+  {
+    "id": "la-silla",
+    "program": "Hub",
+    "originalTitle": "Milky Way over the Swedish-ESO Submillimetre Telescope (2016-04-14-la-silla-fd-swedish-eq-extended)",
+    "src": "/photos/visual/la-silla.webp",
+    "width": 1920,
+    "height": 960,
+    "focus": "32% 50%",
+    "es": {
+      "title": "Observatorio La Silla",
+      "caption": "La Vía Láctea sobre el radiotelescopio sueco de ESO en el Observatorio La Silla, Chile."
+    },
+    "en": {
+      "title": "La Silla Observatory",
+      "caption": "The Milky Way above the Swedish–ESO Submillimetre Telescope at La Silla Observatory, Chile."
+    },
+    "author": "ESO/P. Horálek",
+    "source": "https://commons.wikimedia.org/wiki/File:Milky_Way_over_the_Swedish-ESO_Submillimetre_Telescope_(2016-04-14-la-silla-fd-swedish-eq-extended).jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "id": "summit",
+    "program": "Hub",
+    "originalTitle": "Summit supercomputer (44552255940)",
+    "src": "/photos/visual/summit.webp",
+    "width": 1440,
+    "height": 810,
+    "es": {
+      "title": "Supercomputadora Summit",
+      "caption": "Pasillo de la supercomputadora Summit, utilizada en investigación científica e inteligencia artificial en Oak Ridge."
+    },
+    "en": {
+      "title": "Summit supercomputer",
+      "caption": "The Summit supercomputer at Oak Ridge, used for scientific and artificial intelligence research."
+    },
+    "author": "Oak Ridge National Laboratory / Carlos Jones",
+    "source": "https://commons.wikimedia.org/wiki/File:Summit_supercomputer_(44552255940).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "id": "rust",
+    "program": "Hub",
+    "originalTitle": "RustCodeOnScreen",
+    "src": "/photos/visual/rust.webp",
+    "width": 1440,
+    "height": 1360,
+    "es": {
+      "title": "Programación en Rust",
+      "caption": "Detalle de código en Rust en la pantalla de una computadora portátil."
+    },
+    "en": {
+      "title": "Rust programming",
+      "caption": "A close-up of Rust code on a laptop screen."
+    },
+    "author": "Slashme",
+    "source": "https://commons.wikimedia.org/wiki/File:RustCodeOnScreen.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0"
+  }
+]

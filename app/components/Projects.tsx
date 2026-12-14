@@ -1,4 +1,5 @@
 'use client'
+import {SectionPhoto} from './StarPhotography'
 import {workspaceFetch} from '@/lib/workspace-fetch'
 import {useContext,useEffect,useRef,useState,type FormEvent} from 'react'
 import {ArrowRight,CalendarDays,ClipboardList,ExternalLink,FolderKanban,Plus,Users} from 'lucide-react'
@@ -206,7 +207,7 @@ export default function Projects({data}:{data:HubData}){
  const open=(id:string)=>{setOpenId(id);setTab('overview');setError('');setToast('')}
  const close=()=>{if(!busy){setError('');setToast('');setEditor(null);setOpenId('')}}
  return <section className="academy-page" aria-labelledby="projects-title">
-  <header className="academy-header"><div><span className="academy-eyebrow"><FolderKanban size={16}/> {t('Colabora con tu comunidad','Collaborate with your community')}</span><h1 id="projects-title">{t('Proyectos internacionales','International projects')}</h1><p>{t('Proyectos supervisados por coordinación. Explora objetivos, solicita participar y sigue tu trabajo.','Learn as a team with projects organized and supervised by coordination. Explore goals, express interest and track your work.')}</p></div>{admin&&<button className="primary" disabled={loading||busy} onClick={()=>{setError('');setEditor('new')}}><Plus size={18}/> {t('Nuevo proyecto','New project')}</button>}</header>
+  <header className={data.user.role==='star'?'academy-header illustrated-heading':'academy-header'}><div><span className="academy-eyebrow"><FolderKanban size={16}/> {t('Colabora con tu comunidad','Collaborate with your community')}</span><h1 id="projects-title">{t('Proyectos internacionales','International projects')}</h1><p>{t('Proyectos supervisados por coordinación. Explora objetivos, solicita participar y sigue tu trabajo.','Learn as a team with projects organized and supervised by coordination. Explore goals, express interest and track your work.')}</p></div>{data.user.role==='star'&&<SectionPhoto scene="formula" focus="50% 53%"/>}{admin&&<button className="primary" disabled={loading||busy} onClick={()=>{setError('');setEditor('new')}}><Plus size={18}/> {t('Nuevo proyecto','New project')}</button>}</header>
   <div className="academy-filters">
    <label><span>{t('Buscar','Search')}</span><input value={query} onChange={e=>{setPage(1);setQuery(e.target.value)}} placeholder={t('Nombre o habilidad','Name or skill')}/></label>
    <label>{t('Categoría','Category')}<select value={category} onChange={e=>{setPage(1);setCategory(e.target.value)}}><option value="">{t('Todas las categorías','All categories')}</option>{options(projectCategories,t)}</select></label>

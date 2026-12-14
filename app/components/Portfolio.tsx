@@ -1,4 +1,5 @@
 'use client'
+import {SectionPhoto} from './StarPhotography'
 import {workspaceFetch} from '@/lib/workspace-fetch'
 
 import { useCallback, useEffect, useState } from 'react'
@@ -144,7 +145,7 @@ function PortfolioStar({ data, save, busy, error, clearError }: {
   const empty = !data.entries.length && !data.contributions.length
 
   return <>
-    <div className="portfolio-hero">
+    <div className="portfolio-hero portfolio-illustrated">
       <div>
         <h1>{t('heading')}</h1>
         <p>{t('introduction')}</p>
@@ -154,6 +155,7 @@ function PortfolioStar({ data, save, busy, error, clearError }: {
         <button type="button" className="primary" onClick={() => { clearError(); setEdit('new') }}><Plus size={18} aria-hidden="true"/>{t('add')}</button>
         {!empty && <button type="button" className="secondary-button" onClick={() => setPrint(true)}><Printer size={17} aria-hidden="true"/>{t('print')}</button>}
       </div>
+      <SectionPhoto scene="orbit" focus="68% 50%"/>
     </div>
     <ContributionList entries={data.contributions}/>
     <section className="portfolio-block" aria-labelledby="portfolio-personal">

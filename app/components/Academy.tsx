@@ -1,4 +1,5 @@
 'use client'
+import {SectionPhoto} from './StarPhotography'
 
 import { BookOpen, CalendarDays, ArrowUpRight, UsersRound, ClipboardList, GraduationCap, FolderKanban, Sparkles, ChevronLeft } from 'lucide-react'
 import Image from 'next/image'
@@ -17,6 +18,7 @@ const Projects=dynamic(()=>import('./Projects'),{loading:ModuleLoading})
 const Surveys=dynamic(()=>import('./Surveys'),{loading:ModuleLoading})
 const Mentoring=dynamic(()=>import('./Mentoring'),{loading:ModuleLoading})
 
+const pictures:Partial<Record<string,string>>={Talleres:'printing',Recursos:'rust',Proyectos:'robot'}
 const entries=[
   {key:'Talleres',en:'Workshops',icon:CalendarDays,desc:'Actividades, fechas e inscripciones.',english:'Activities, schedules and registrations.'},
   {key:'Recursos',en:'Resources',icon:BookOpen,desc:'Aprende con materiales seleccionados.',english:'Learn with selected educational resources.'},
@@ -28,6 +30,7 @@ const entries=[
 export default function Academy({data,zone,view,onView,onReview}:{data:HubData;zone:string;view:string;onView:(view:string)=>void;onReview:()=>void}) {
   const en=uiLanguage()==='en'
   const demos=Boolean(data.user.reviewer)||!personalAccessEnabled()
+  const star=data.user.role==='star'
   const admin=data.user.role==='admin'
   const host=data.user.role==='host'
   const allowed=entries.filter(entry=>!host||['Recursos','Encuestas'].includes(entry.key))
@@ -38,12 +41,15 @@ export default function Academy({data,zone,view,onView,onReview}:{data:HubData;z
   return <div className="academy-shell">
     {destination ? <div className="academy-back">
       <button className="secondary-button" onClick={()=>onView('')}><ChevronLeft size={17} aria-hidden="true"/>{en?'Academy':'Academia'}</button>
-      </div>:<header className="academy-hero">
+      </div>:<header className={star?'academy-hero academy-illustrated':'academy-hero'}>
         <div><span className="academy-eyebrow"><Sparkles size={17} aria-hidden="true"/> CODED Stars</span><h1>{title}</h1><p>{description}</p></div>
-        <div className="academy-hero-image"><Image src="/photos/tokyo-akihabara-v1.jpg" alt="" fill sizes="(max-width:760px) 1px, 460px"/><a className="academy-credit" href="/photo-credits">{en?'Reference photo':'Foto de referencia'}</a></div>
+        {star ? <SectionPhoto scene="laser" focus="50% 60%" wide/> : <div className="academy-hero-image"><Image src="/photos/tokyo-akihabara-v1.jpg" alt="" fill sizes="(max-width:760px) 1px, 460px"/><a className="academy-credit" href="/photo-credits">{en?'Reference photo':'Foto de referencia'}</a></div>}
       </header>}
     {!destination&&<>
       <div className="academy-module-grid">{allowed.filter(entry=>entry.key!=='Mentorías'||(demos&&!host)||admin).map(({key,en:english,desc,english:englishDesc,icon:Icon})=><button key={key} className="academy-module" onClick={()=>key==='Mentorías'&&!demos?onReview():onView(key)}>
+        {star&&pictures[key]&&<span className="academy-preview">
+          <Image src={'/photos/visual/'+pictures[key]+'.webp'} fill sizes="(max-width:760px) 44vw, 346px" alt="" loading="lazy"/>
+        </span>}
         <span className="academy-module-icon"><Icon size={22} aria-hidden="true"/></span><strong>{en?english:key}</strong>
         <span>{admin?({Talleres:en?'Publish and manage registrations.':'Publica y gestiona inscripciones.',Recursos:en?'Review and organize the library.':'Revisa y organiza la biblioteca.',Proyectos:en?'Supervise teams and deliverables.':'Supervisa equipos y entregables.',Generaciones:en?'Manage cohorts and membership.':'Gestiona generaciones y membresías.',Encuestas:en?'Publish surveys and review results.':'Publica y consulta resultados.','Mentorías':en?englishDesc:desc}[key]):en?englishDesc:desc}</span><ArrowUpRight className="academy-module-arrow" size={18} aria-hidden="true"/>
       </button>)}</div>
