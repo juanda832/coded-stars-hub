@@ -1,4 +1,5 @@
 'use client'
+import {workspaceFetch} from '@/lib/workspace-fetch'
 
 import { useEffect, useId, useState } from 'react'
 import { Bell } from 'lucide-react'
@@ -62,7 +63,7 @@ export default function PushControls() {
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)
     const standalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & {standalone?:boolean}).standalone === true
     async function start() {
-      const response = await fetch('/api/push',{cache:'no-store',signal:AbortSignal.timeout(4000)})
+      const response = await workspaceFetch('/api/push',{cache:'no-store',signal:AbortSignal.timeout(4000)})
       if (!response.ok) throw new Error('push')
       const {publicKey:key} = await response.json() as {publicKey?:string}
       if (!mounted) return

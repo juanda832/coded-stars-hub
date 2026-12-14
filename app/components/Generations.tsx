@@ -1,4 +1,5 @@
 'use client'
+import {workspaceFetch} from '@/lib/workspace-fetch'
 
 import { useCallback,useContext,useEffect,useState } from 'react'
 import { Users,GraduationCap,Plus,Check,History,ShieldCheck } from 'lucide-react'
@@ -24,12 +25,12 @@ function GenerationModule({data}:{data:HubData}){
  const lang=useContext(LanguageContext),t:Translator=(es,en)=>lang==='en'?en:es,admin=data.user.role==='admin'
  const [dataset,setDataset]=useState<Dataset>({items:[],stars:[]}),[loading,setLoading]=useState(true),[error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false)
  const [visible,setVisible]=useState(12),[filter,setFilter]=useState('all'),[query,setQuery]=useState(''),[selected,setSelected]=useState(''),[editor,setEditor]=useState<GenerationView|'new'|null>(null),[memberEditor,setMemberEditor]=useState<{group:GenerationView;member?:GenerationMembershipView}|null>(null),[archive,setArchive]=useState<GenerationView|null>(null)
- const reload=useCallback(async(signal?:AbortSignal)=>{const response=await fetch('/api/generations',{cache:'no-store',signal:signal??AbortSignal.timeout(12000)}),value=await response.json();if(!response.ok)throw new Error(value.error??'unavailable');if(!signal?.aborted)setDataset(value)},[])
+ const reload=useCallback(async(signal?:AbortSignal)=>{const response=await workspaceFetch('/api/generations',{cache:'no-store',signal:signal??AbortSignal.timeout(12000)}),value=await response.json();if(!response.ok)throw new Error(value.error??'unavailable');if(!signal?.aborted)setDataset(value)},[])
  useEffect(()=>{const c=new AbortController();setLoading(true);setDataset({items:[],stars:[]});setError('');reload(c.signal).catch(e=>!c.signal.aborted&&setError(e.message)).finally(()=>!c.signal.aborted&&setLoading(false));return()=>c.abort()},[reload,data.user.id,data.user.role])
  function retry(){setError('');setLoading(true);void reload().catch(()=>setError('refreshNeeded')).finally(()=>setLoading(false))}
  async function mutate(payload:Record<string,unknown>,after?:()=>void){
   setError('');setNotice('');if(!navigator.onLine){setError('offline');return}setBusy(true)
-  try{const response=await fetch('/api/generations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)}),value=await response.json();if(!response.ok){if(response.status===409)await reload().catch(()=>null);throw new Error(value.error??'unavailable')}setNotice(t('Cambios guardados.','Changes saved.'));after?.();try{await reload()}catch{setError('refreshNeeded')}}catch(e){setError(e instanceof Error?e.message:'unavailable')}finally{setBusy(false)}
+  try{const response=await workspaceFetch('/api/generations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)}),value=await response.json();if(!response.ok){if(response.status===409)await reload().catch(()=>null);throw new Error(value.error??'unavailable')}setNotice(t('Cambios guardados.','Changes saved.'));after?.();try{await reload()}catch{setError('refreshNeeded')}}catch(e){setError(e instanceof Error?e.message:'unavailable')}finally{setBusy(false)}
  }
  const filtersApplied=filter!=='all'||!!query.trim(),items=dataset.items.filter(item=>(filter==='all'||item.status===filter)&&matchesAcademySearch(query,[item.title,item.englishTitle,item.description,item.englishDescription,item.edition,item.program])).sort((a,b)=>Number(b.status==='active')-Number(a.status==='active'))
  const current=dataset.items.find(item=>item.id===selected)

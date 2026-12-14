@@ -1,4 +1,5 @@
 'use client'
+import {workspaceFetch} from '@/lib/workspace-fetch'
 import { useContext, useEffect, useRef, useState, type FormEvent } from 'react'
 import { BookOpen, Bookmark, ExternalLink, Plus, Search, Sparkles } from 'lucide-react'
 import type { HubData } from '@/lib/types'
@@ -87,7 +88,7 @@ export default function Resources({data}:{data:HubData}){
   const controller=new AbortController()
   setPage(1);setLoading(true);setItems([]);setFavorites([]);setError('');setLoadedScope('');setEditor(null);setArchiving(null);setBusy(false);setToast('')
   void(async()=>{try{
-   const res=await fetch('/api/resources',{cache:'no-store',signal:controller.signal});const result=await res.json()
+   const res=await workspaceFetch('/api/resources',{cache:'no-store',signal:controller.signal});const result=await res.json()
    if(!res.ok)throw new Error(result.error)
    if(!controller.signal.aborted){setItems(result.items);setFavorites(result.favorites);setLoadedScope(scope)}
   }catch(e){if(!controller.signal.aborted)setError(e instanceof Error?e.message:'unavailable')}
@@ -97,7 +98,7 @@ export default function Resources({data}:{data:HubData}){
  async function mutate(payload:Record<string,unknown>){
   setBusy(true);setError('');setToast('')
   try{
-   const res=await fetch('/api/resources',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000)})
+   const res=await workspaceFetch('/api/resources',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000)})
    const result=await res.json()
    if(scopeRef.current!==scope)return
    if(!res.ok){throw new Error(result.error)}

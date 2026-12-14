@@ -1,4 +1,5 @@
 'use client'
+import {workspaceFetch} from '@/lib/workspace-fetch'
 import { systemMessage, uiText } from '@/lib/ui-language'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowRight, ArrowUp, BookOpen, CalendarDays, Check, ChevronDown, Copy, History, MessageCircle, Plus, ShieldCheck, Square, Users } from 'lucide-react'
@@ -36,7 +37,7 @@ export default function HubAssistant({data,zone,onAction}:{data:HubData;zone:str
  const load=useCallback(async(id?:string,preserveDraft=false)=>{
   setRevealingId('');stickToBottom.current=true;requestRef.current?.abort();const controller=new AbortController();requestRef.current=controller;setLoading(true);setError('')
   try{
-   const response=await fetch('/api/assistant'+(id?'?conversation='+encodeURIComponent(id):''),{cache:'no-store',signal:controller.signal})
+   const response=await workspaceFetch('/api/assistant'+(id?'?conversation='+encodeURIComponent(id):''),{cache:'no-store',signal:controller.signal})
    const result=await response.json();if(!response.ok)throw new Error(result.error||uiText("No pudimos abrir la conversación."))
    const snapshot=result as AssistantSnapshot;setThreads(snapshot.threads);setConversation(snapshot.conversation);if(!preserveDraft)setDraft('');pendingRequest.current=null
   }catch(error){if(!controller.signal.aborted)setError(error instanceof Error?systemMessage(error.message):uiText("No pudimos abrir la conversación."))}finally{if(!controller.signal.aborted)setLoading(false)}
@@ -51,7 +52,7 @@ export default function HubAssistant({data,zone,onAction}:{data:HubData;zone:str
   const controller=new AbortController();requestRef.current=controller;const timeout=setTimeout(()=>controller.abort(),20000)
   finishReveal();stickToBottom.current=true;setDraft(message);setOptimistic(message);setSending(true);setError('')
   try{
-   const response=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify({message,requestId,conversationId:conversation?.id,version:conversation?.version,zone})})
+   const response=await workspaceFetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify({message,requestId,conversationId:conversation?.id,version:conversation?.version,zone})})
    const result=await response.json();if(!response.ok)throw new Error(result.error||uiText("No pudimos responder. Puedes reintentar."))
    const snapshot=result as AssistantSnapshot;setThreads(snapshot.threads);setConversation(snapshot.conversation);setRevealingId(snapshot.conversation?.messages.at(-1)?.id||'');setDraft('');pendingRequest.current=null
    if(inputRef.current)inputRef.current.style.height='auto'

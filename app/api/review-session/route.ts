@@ -1,6 +1,5 @@
 import {NextRequest,NextResponse} from 'next/server'
 import {currentUser} from '@/lib/auth'
-import {checkMutationRequest} from '@/lib/mutation-request'
 import {reviewRole} from '@/lib/review-policy'
 import {preparePresentationCase, preparePresentationWalkthrough, finishPresentationCase} from '@/lib/presentation-case'
 import {WorkflowError} from '@/lib/workflow-error'
@@ -11,10 +10,9 @@ export const runtime='nodejs'
 const headers={'Cache-Control':'no-store'}
 export async function POST(req:NextRequest){
  try{
-  const user=await currentUser(true)
+  const user=await currentUser({ignoreReview:true,mutation:true})
   if(!user)return NextResponse.json({error:'Inicia sesión.'},{status:401,headers})
   if(user.role!=='admin')throw new WorkflowError('Solo administración puede abrir un recorrido de prueba.',403)
-  checkMutationRequest(req.headers,process.env.VERCEL==='1')
   const raw=await req.text();if(raw.length>200)throw new WorkflowError('Solicitud inválida.')
   let body:Record<string,unknown>;try{body=JSON.parse(raw)}catch{throw new WorkflowError('Solicitud inválida.')}
   if(!body||!['star','host','admin','exit'].includes(String(body.role)))throw new WorkflowError('Elige un recorrido válido.')

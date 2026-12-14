@@ -1,4 +1,5 @@
 'use client'
+import {workspaceFetch} from '@/lib/workspace-fetch'
 
 import { useContext,useEffect,useState,useCallback } from 'react'
 import { CalendarDays,Clock,Plus,Users,MapPin,BookOpen,ExternalLink,Check } from 'lucide-react'
@@ -32,7 +33,7 @@ function ActivityModule({data,zone='America/New_York'}:{data:HubData;zone?:strin
  const [visible,setVisible]=useState(12),[filter,setFilter]=useState<string>('all'),[query,setQuery]=useState(''),[category,setCategory]=useState('all'),[editor,setEditor]=useState<ActivityView|'new'|null>(null),[selected,setSelected]=useState(''),[confirm,setConfirm]=useState<{id:string;status:ActivityStatus;version:number}|null>(null)
  const viewZone=zone==='auto'?Intl.DateTimeFormat().resolvedOptions().timeZone:zone
  const reload=useCallback(async(signal?:AbortSignal)=>{
-  const response=await fetch('/api/activities',{cache:'no-store',signal:signal??AbortSignal.timeout(12000)})
+  const response=await workspaceFetch('/api/activities',{cache:'no-store',signal:signal??AbortSignal.timeout(12000)})
   const value=await response.json()
   if(!response.ok)throw new Error(value.error??'unavailable')
   if(!signal?.aborted)setDataset(value)
@@ -42,7 +43,7 @@ function ActivityModule({data,zone='America/New_York'}:{data:HubData;zone?:strin
  async function mutate(body:Record<string,unknown>,after?:()=>void){
   setError('');setNotice('');if(!navigator.onLine){setError('offline');return}setBusy(true)
   try{
-    const response=await fetch('/api/activities',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(15000)})
+    const response=await workspaceFetch('/api/activities',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(15000)})
     const value=await response.json()
     if(!response.ok){if(response.status===409)await reload().catch(()=>null);throw new Error(value.error??'unavailable')}
     setNotice(t('Cambios guardados.','Changes saved.'));after?.();try{await reload()}catch{setError('refreshNeeded')}

@@ -1,4 +1,5 @@
 'use client'
+import {workspaceFetch} from '@/lib/workspace-fetch'
 import {useContext,useEffect,useRef,useState,type FormEvent} from 'react'
 import {ArrowRight,CalendarDays,ClipboardList,ExternalLink,FolderKanban,Plus,Users} from 'lucide-react'
 import type {HubData} from '@/lib/types'
@@ -178,7 +179,7 @@ export default function Projects({data}:{data:HubData}){
  useEffect(()=>{
   const controller=new AbortController();setPage(1);setLoading(true);setPeople([]);setItems([]);setError('');setLoadedScope('');setEditor(null);setOpenId('');setToast('');setBusy(false)
   void(async()=>{try{
-   const response=await fetch('/api/projects',{cache:'no-store',signal:controller.signal});const result=await response.json()
+   const response=await workspaceFetch('/api/projects',{cache:'no-store',signal:controller.signal});const result=await response.json()
    if(!response.ok)throw new Error(result.error)
    if(!controller.signal.aborted){setItems(result.items);setPeople(result.people);setLoadedScope(scope)}
   }catch(e){if(!controller.signal.aborted)setError(e instanceof Error?e.message:'unavailable')}
@@ -188,7 +189,7 @@ export default function Projects({data}:{data:HubData}){
  async function mutate(payload:Record<string,unknown>){
   setBusy(true);setError('');setToast('')
   try{
-   const response=await fetch('/api/projects',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000)})
+   const response=await workspaceFetch('/api/projects',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000)})
    const result=await response.json();if(scopeRef.current!==scope)return;if(!response.ok){throw new Error(result.error)}
    const value:ProjectView=result.item
    setItems(current=>orderedProjects([...current.filter(item=>item.id!==value.id),value]))

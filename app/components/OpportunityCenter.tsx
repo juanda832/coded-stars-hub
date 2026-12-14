@@ -1,4 +1,5 @@
 'use client'
+import {workspaceFetch} from '@/lib/workspace-fetch'
 
 import { useContext, useEffect, useState } from 'react'
 import Image from 'next/image'
@@ -93,7 +94,7 @@ export default function OpportunityCenter({data,onOpenMeeting,zone='America/New_
     setLoadError('')
     void (async () => {
       try {
-        const response = await fetch('/api/opportunities', {cache:'no-store',signal:controller.signal})
+        const response = await workspaceFetch('/api/opportunities', {cache:'no-store',signal:controller.signal})
         const result = await response.json()
         if (!response.ok) throw new Error(result.error)
         if (current) setItems(result.items)
@@ -116,7 +117,7 @@ export default function OpportunityCenter({data,onOpenMeeting,zone='America/New_
     setSaveError('')
     setToast('')
     try {
-      const response = await fetch('/api/opportunities', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000)})
+      const response = await workspaceFetch('/api/opportunities', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000)})
       const result = await response.json()
       if (!response.ok) {
         if (response.status === 409) setReload(value=>value+1)

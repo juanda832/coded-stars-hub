@@ -1,4 +1,3 @@
-import {checkMutationRequest} from '@/lib/mutation-request'
 import {NextRequest,NextResponse} from 'next/server'
 import {currentUser} from '@/lib/auth'
 import {assignedRoles,hasAssignedRole} from '@/lib/account-roles'
@@ -10,9 +9,8 @@ export const runtime='nodejs'
 const headers={'Cache-Control':'no-store'}
 export async function POST(req:NextRequest){
  try{
-  const user=await currentUser(true)
+  const user=await currentUser({ignoreReview:true,mutation:true})
   if(!user)return NextResponse.json({error:'Inicia sesión.'},{status:401,headers})
-  checkMutationRequest(req.headers, process.env.VERCEL === '1')
   const raw=await req.text();if(raw.length>200)throw new WorkflowError('Solicitud inválida.')
   let body:Record<string,unknown>;try{body=JSON.parse(raw)}catch{throw new WorkflowError('Solicitud inválida.')}
   if(!body||Array.isArray(body)||typeof body.role!=='string')throw new WorkflowError('Elige un perfil válido.')

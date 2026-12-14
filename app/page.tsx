@@ -1,10 +1,11 @@
 'use client'
+import {workspaceFetch} from '@/lib/workspace-fetch'
 import './workspace-style'
 import './audiovisual.css'
 import './community.css'
 import './home-excellence.css'
 import LanguagePicker from './components/LanguagePicker'
-import { systemMessage, uiPhrase, uiText } from '@/lib/ui-language'
+import { systemMessage, uiPhrase, uiText, uiLanguage } from '@/lib/ui-language'
 import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
 import {useClerk,useUser} from '@clerk/nextjs'
@@ -23,13 +24,13 @@ import { isActiveMeeting } from '@/lib/meeting-utils'
 import { zoneChoices } from '@/lib/time-zones'
 import { readRoute, routeHash, isHubHashRoute } from '@/lib/navigation'
 import { StarHome, FriendlyMeetingCard, BookingDialog } from './components/StarExperience'
-import AccessScreen from './components/AccessScreen'
+
 import Dialog from './components/Dialog'
 import Brand from './components/Brand'
 import StaffHome from './components/StaffHome'
 import StaffMeetingCard from './components/StaffMeetingCard'
-import BetaReview,{ReviewBanner} from './components/BetaReview'
-import Publications from './components/Publications'
+
+
 import HubTutorial from './components/HubTutorial'
 import type { AssistantAction, AssistantDraft } from '@/lib/assistant-types'
 
@@ -37,6 +38,10 @@ function SectionLoading() {
  return <div className="section-loading" role="status">{uiText('Cargando sección…')}</div>
 }
 
+const AccessScreen = dynamic(() => import('./components/AccessScreen'), { loading: HubLoading })
+const BetaReview = dynamic(() => import('./components/BetaReview'), { loading: SectionLoading })
+const ReviewBanner = dynamic(() => import('./components/BetaReview').then(m=>m.ReviewBanner), { loading: SectionLoading })
+const Publications = dynamic(() => import('./components/Publications'), { loading: SectionLoading })
 const MeetingDetails = dynamic(() => import('./components/MeetingDetails'), { loading: SectionLoading })
 const MeetingWorkspace = dynamic(() => import('./components/MeetingWorkspace'), { loading: SectionLoading })
 const MeetingEditor = dynamic(() => import('./components/MeetingEditor'), { loading: SectionLoading })
@@ -78,7 +83,11 @@ function PersonalEntry(){
  return <HubLoading/>
 }
 function HubHome({signOut}:{signOut?:()=>Promise<unknown>}) {
- const {data,phase,issue,refreshing,refresh,reset}=useHubSnapshot()
+ const snapshot=useHubSnapshot()
+ return <HubScreen key={snapshot.data?'workspace':'entry'} snapshot={snapshot} signOut={signOut}/>
+}
+function HubScreen({snapshot,signOut}:{snapshot:ReturnType<typeof useHubSnapshot>;signOut?:()=>Promise<unknown>}) {
+ const {data,phase,issue,refreshing,refresh,reset}=snapshot
  const languageStatus=useHubLanguage()
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[toast,setToast]=useState(''),[importing,setImporting]=useState(false)
  const [startHandoff,setStartHandoff]=useState(false)
@@ -117,8 +126,8 @@ function HubHome({signOut}:{signOut?:()=>Promise<unknown>}) {
  useEffect(()=>{if(!data?.user.id)return;const role=data.user.role;function syncRoute(){let destination=window.location.hash;try{const remembered=sessionStorage.getItem('coded-auth-destination');sessionStorage.removeItem('coded-auth-destination');if(!destination&&remembered)destination=remembered}catch{}const restored=readRoute(destination,role);const route=data?.user.reviewer&&restored.section==='Cuentas'?{section:'Inicio',view:''}:restored;setSection(route.section);setAcademyView(route.section==='Academia'?route.view:'');setMessagesTab(route.section==='Mensajes'?route.view:'');setApplicationsTab(route.section==='Mis solicitudes'?(route.view||'Todas'):'Todas');setMobile(false);const caseId=data?.user.reviewer?new URLSearchParams(window.location.search).get('caso'):null;const demo=data?.meetings.find(item=>item.id===caseId);setReviewMeetingId(route.section==='Solicitudes'?demo?.id||'':'');setResultsMeetingId(route.section==='Seguimiento'?demo?.id||'':'');setSelectedId(route.section==='Reuniones'?demo?.id||null:null);setReportFor(null);setEditor(null);setBooked(null);setImporting(false);setAssistantDraft(null);setPreparationProgram(route.section==='Preparación'?demo?.program:undefined);setPreparationMeetingId(route.section==='Preparación'?demo?.id:undefined);setError('');window.history.replaceState(null,'',routeHash(route.section,route.view));window.scrollTo({top:0,behavior:'instant'})}syncRoute();window.addEventListener('hashchange',syncRoute);return()=>window.removeEventListener('hashchange',syncRoute)},[data?.user.id,data?.user.role,data?.user.reviewer?.id])
  function navigate(next:string,view=''){if(data){const destination=readRoute(routeHash(next,view),data.user.role);next=data.user.reviewer&&destination.section==='Cuentas'?'Inicio':destination.section;view=destination.view}setStartHandoff(false);if(next==='Seguimiento')setResultsMeetingId('');if(next!=='Mensajes')setMessagesMeetingId('');if(next==='Mensajes')setMessagesTab(view);if(next==='Mis solicitudes')setApplicationsTab(view||'Todas');if(next==='Academia')setAcademyView(view);const hash=routeHash(next,view);if(window.location.hash!==hash)window.history.pushState(null,'',hash);setSection(next);setMobile(false);setError('');window.scrollTo({top:0,behavior:'instant'});requestAnimationFrame(()=>document.getElementById('main-content')?.focus({preventScroll:true}))}
  async function login(email:string,password:string){setBusy(true);setError('');try{const response=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});const result=await response.json();if(!response.ok)throw new Error(result.error);await refresh()}catch(e){setError(systemMessage((e as Error).message))}finally{setBusy(false)}}
- async function logout(){try{await import('@/lib/push-client').then(module=>module.detachPushDevice(!data?.user.reviewer)).catch(()=>{});if(data?.user.reviewer)await fetch('/api/review-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:'exit'})});reset();if(signOut){await signOut();return}const response=await fetch('/api/auth',{method:'DELETE'});if(!response.ok)throw new Error(uiText("No pudimos cerrar la sesión. Intenta de nuevo."));setPreparationProgram(undefined);setPreparationMeetingId(undefined);setAssistantDraft(null);setSelectedId(null);setReportFor(null);setEditor(null);navigate('Inicio')}catch{setError(uiText("No pudimos cerrar la sesión. Intenta de nuevo."))}}
- async function action(body:Record<string,unknown>,message:string){if(!navigator.onLine){setError(uiText("Necesitas conexión para guardar. Tu borrador sigue aquí."));return false}if(issue){setError(uiText("Actualiza la información antes de guardar cambios. Tu borrador sigue aquí."));void refresh();return false}setBusy(true);setError('');try{const accountAction=typeof body.action==='string'&&body.action.startsWith('account_');const payload=accountAction?{...body,action:String(body.action).slice(8)}:body;const response=await fetch(accountAction?'/api/accounts':'/api/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const result=await response.json();if(!response.ok){if(response.status===409||(accountAction&&response.status===503))await refresh();if(response.status===401)reset();throw new Error(result.error)}await refresh();setToast(systemMessage(message));if(body.action==='report')setReportFor(null);return true}catch(e){setError(e instanceof TypeError||e instanceof SyntaxError?uiText("No pudimos confirmar el guardado. Revisa tu conexión y actualiza antes de volver a enviar."):systemMessage((e as Error).message));return false}finally{setBusy(false)}}
+ async function logout(){try{await import('@/lib/push-client').then(module=>module.detachPushDevice(!data?.user.reviewer)).catch(()=>{});if(data?.user.reviewer)await workspaceFetch('/api/review-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:'exit'})});reset();if(signOut){await signOut();return}const response=await fetch('/api/auth',{method:'DELETE'});if(!response.ok)throw new Error(uiText("No pudimos cerrar la sesión. Intenta de nuevo."));setPreparationProgram(undefined);setPreparationMeetingId(undefined);setAssistantDraft(null);setSelectedId(null);setReportFor(null);setEditor(null);navigate('Inicio')}catch{setError(uiText("No pudimos cerrar la sesión. Intenta de nuevo."))}}
+ async function action(body:Record<string,unknown>,message:string){if(!navigator.onLine){setError(uiText("Necesitas conexión para guardar. Tu borrador sigue aquí."));return false}if(issue){setError(uiText("Actualiza la información antes de guardar cambios. Tu borrador sigue aquí."));void refresh();return false}setBusy(true);setError('');try{const accountAction=typeof body.action==='string'&&body.action.startsWith('account_');const payload=accountAction?{...body,action:String(body.action).slice(8)}:body;const response=await workspaceFetch(accountAction?'/api/accounts':'/api/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const result=await response.json();if(!response.ok){if(response.status===409||(accountAction&&response.status===503))await refresh();if(response.status===401)reset();throw new Error(result.error)}await refresh();setToast(systemMessage(message));if(body.action==='report')setReportFor(null);return true}catch(e){setError(e instanceof TypeError||e instanceof SyntaxError?uiText("No pudimos confirmar el guardado. Revisa tu conexión y actualiza antes de volver a enviar."):systemMessage((e as Error).message));return false}finally{setBusy(false)}}
  function handleAssistantAction(item:AssistantAction){
   if(item.kind==='navigate'){navigate(item.section,item.view);return}
   if(item.kind==='meeting'){const meeting=data?.meetings.find(m=>m.id===item.meetingId);if(meeting)openMeeting(meeting);return}
@@ -137,6 +146,11 @@ function HubHome({signOut}:{signOut?:()=>Promise<unknown>}) {
   <button className="primary" type="button" onClick={()=>window.location.reload()}>Try again</button>
  </section></main>
  if(languageStatus==='loading'||phase==='loading'&&!data)return <HubLoading/>
+ if(phase==='changed')return <main className="hub-load-failure"><Brand/><section>
+  <h1>{uiLanguage()==='en'?'Your account or tour changed':'Cambió tu cuenta o recorrido'}</h1>
+  <p>{uiLanguage()==='en'?'This tab has been paused. Reopen the Hub to see your current workspace.':'Pausamos esta pestaña. Abre de nuevo el Hub para ver tu espacio actual.'}</p>
+  <button type="button" className="primary" onClick={()=>{window.history.replaceState(null,'','/#/inicio');window.location.reload()}}>{uiLanguage()==='en'?'Reopen Hub':'Volver a abrir el Hub'}</button>
+ </section></main>
  if(phase==='unavailable'&&!data)return <HubLoadFailure issue={issue} onRetry={()=>void refresh()} onLogout={()=>void logout()}/>
  if(!data)return personalAccessEnabled()?<PersonalAccess onRetry={()=>void refresh()}/>:<AccessScreen busy={busy} error={error} onLogin={login}/>
  const role=data.user.role,star=role==='star',admin=role==='admin',unread=data.notifications.filter(n=>!n.readAt).length
@@ -148,7 +162,7 @@ function HubHome({signOut}:{signOut?:()=>Promise<unknown>}) {
  const selected=data.meetings.find(m=>m.id===selectedId)
  function renderMeeting(meeting:Meeting){return star?<FriendlyMeetingCard key={meeting.id} meeting={meeting} registration={data!.registrations.find(r=>r.meetingId===meeting.id)} full={!!data!.confirmedCounts[meeting.id]} zone={zone} busy={busy} onDetails={openMeeting} onRegister={register} onQuestion={askAboutMeeting}/>:<StaffMeetingCard key={meeting.id} meeting={meeting} data={data!} zone={zone} onOpen={openMeeting}/>}
  return <div className="shell review-presentation"><a className="skip-link" href="#main-content" onClick={e=>{e.preventDefault();document.getElementById('main-content')?.focus()}}>{uiText("Ir al contenido")}</a><aside className="sidebar"><Brand/><HubMenu destinations={nav} role={role} section={section} reviewing={!!data.user.reviewer} demoRecords={showDemoRecords} onNavigate={navigate} label={uiText("Menú principal")}/><div className="side-bottom"><div className="side-user"><span className="avatar">{data.user.initials}</span><div><b>{data.user.name.replace(/ · Demo$/,'')}</b><small>{star?'Coded Star':admin?uiText("Administración"):uiText("Anfitrión")}</small></div><button className="icon-button" aria-label={uiText("Cerrar sesión")} title={uiText("Cerrar sesión")} onClick={logout}><LogOut size={17}/></button></div></div></aside><div className="main"><header className="topbar"><button className="menu-btn" onClick={()=>setMobile(true)} aria-label={uiText("Abrir menú")} aria-expanded={mobile}><Menu size={22}/></button><div className="header-brand"><Brand compact onClick={()=>navigate('Inicio')}/></div><span className="breadcrumb"><b>{uiText(section==='Asistente'?'Ayuda':section)}</b></span><div className="top-actions"><QuickFind key={data.user.id+data.user.role} destinations={nav} role={role} demoRecords={showDemoRecords} meetings={data.meetings} zone={zone} onNavigate={navigate} onMeeting={openMeeting}/><span className="demo-pill" title={data.workspace==='team'?uiText("Espacio compartido del equipo"):uiText("Versión de revisión con datos de ejemplo")}><span/> {data.workspace==='team'?uiText('Equipo CODED'):uiText("Vista previa")}</span><label className="zone-select"><Globe2 size={15}/><select value={zoneChoice} onChange={e=>changeZone(e.target.value)} aria-label={uiText("Zona horaria")}><option value="auto">{uiText("Automática ·") + " "}{zoneChoices.find(([value])=>value===deviceZone)?.[1]||deviceZone.split('/').at(-1)?.replaceAll('_',' ')}</option>{zoneChoices.map(([value,label])=><option key={value} value={value}>{uiText(label)}</option>)}</select></label><LanguagePicker/><button className="header-inbox" aria-label={uiPhrase("Ver mensajes{0}", [unread?', '+(unread===1?uiText('1 aviso sin leer'):uiPhrase('{0} avisos sin leer',[unread])):''])} onClick={()=>navigate('Mensajes','Novedades')}><Bell size={20}/>{unread>0&&<span>{unread}</span>}</button></div>{busy&&<div className="save-progress" role="progressbar" aria-label={uiText("Guardando cambios")}/>}</header><main key={workspaceViewKey} id="main-content" tabIndex={-1} aria-busy={busy} className={'content professional-content '+(star?'star-content':'')+(section==='Asistente'?' assistant-content':'')}>
- <ReviewBanner data={data} action={action}/>
+ {data.user.reviewer&&<ReviewBanner data={data} action={action}/>}
  <AccountRoleSwitch key={data.user.id+data.user.role} user={data.user} disabled={busy}/>
  <ConnectionNotice issue={issue} refreshing={refreshing} onRetry={()=>void refresh()}/>
  {section==='Inicio'&&(star?<StarHome onQuestion={askAboutMeeting} onNavigate={navigate} data={data} zone={zone} busy={busy} onExplore={()=>navigate('Reuniones')} onDetails={openMeeting} onRegister={register} onMessages={tab=>navigate('Mensajes',tab)} onFeedback={()=>navigate('Mi experiencia')} onPrepareMeeting={prepareMeeting} onPreparation={program=>{setPreparationProgram(program);setPreparationMeetingId(undefined);navigate('Preparación')}} onApplications={tab=>navigate('Mis solicitudes',tab)} action={action}/>:<StaffHome onStartHandoff={()=>{navigate('Reuniones');setStartHandoff(true)}} onReview={reviewMeeting} data={data} zone={zone} onNavigate={navigate} onMeeting={openMeeting} onCreate={()=>setEditor('new')}/>)}

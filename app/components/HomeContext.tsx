@@ -1,4 +1,5 @@
 'use client'
+import {workspaceFetch} from '@/lib/workspace-fetch'
 import {useCallback,useEffect,useState} from 'react'
 import {ArrowRight,BookOpen,CalendarDays,Check,ChevronDown,Compass,FolderKanban,RefreshCw,SlidersHorizontal} from 'lucide-react'
 import {uiLanguage} from '@/lib/ui-language'
@@ -34,7 +35,7 @@ function useHomeContext(data:HubData){
   const controller=new AbortController()
   let mounted=true
   setState({status:'loading',data:null})
-  fetch('/api/home-context',{cache:'no-store',signal:controller.signal}).then(async response=>{
+  workspaceFetch('/api/home-context',{cache:'no-store',signal:controller.signal}).then(async response=>{
    if(!response.ok)throw new Error('unavailable')
    const result=await response.json() as HomeContext
    if(result.role!==data.user.role)throw new Error('scope changed')

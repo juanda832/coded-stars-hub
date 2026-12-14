@@ -1,4 +1,5 @@
 'use client'
+import {workspaceFetch} from '@/lib/workspace-fetch'
 import { systemMessage, uiLanguage, uiPhrase, uiText } from '@/lib/ui-language'
 import {useId,useState,type KeyboardEvent} from 'react'
 import {ArrowRight,Check,CheckCircle2,CalendarDays,Presentation,UserRound,Users,MessageSquarePlus} from 'lucide-react'
@@ -16,7 +17,7 @@ const checklists:Record<Role,string[]>={
 }
 export async function openReview(role:Role|'exit',onError:(message:string)=>void,{prepareWalkthrough,prepareTour,presentationId,meetingId,finishCase,showResults,showPreparation}:{prepareWalkthrough?:PresentationOutcome;prepareTour?:ReviewTour;presentationId?:string;meetingId?:string;finishCase?:boolean;showResults?:boolean;showPreparation?:boolean}={}) {
  try{
-  const response=await fetch('/api/review-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role,...(prepareWalkthrough?{prepareWalkthrough}:{}),...(prepareTour?{prepareTour}:{}),...(finishCase?{finishCase:meetingId}:{})})})
+  const response=await workspaceFetch('/api/review-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role,...(prepareWalkthrough?{prepareWalkthrough}:{}),...(prepareTour?{prepareTour}:{}),...(finishCase?{finishCase:meetingId}:{})})})
   const result=await response.json();if(!response.ok)throw new Error(result.error)
   const caseId=role==='exit'?undefined:result.meetingId||meetingId
   const params=new URLSearchParams({recorrido:role})
@@ -24,7 +25,13 @@ export async function openReview(role:Role|'exit',onError:(message:string)=>void
   if(role!=='exit'&&prepareTour)params.set('tour',prepareTour)
   if(role!=='exit'&&(result.presentationId||presentationId))params.set('demostracion',result.presentationId||presentationId)
   const section=role==='exit'?'Revisión beta':finishCase||showResults?'Seguimiento':showPreparation?'Preparación':caseId?(role==='admin'?'Solicitudes':'Reuniones'):(result.presentationId||presentationId)?'Reuniones':'Inicio'
-  window.location.href='/?'+params.toString()+routeHash(section)
+  const target='/?'+params.toString()+routeHash(section)
+  // Closing from Coordination can change only the hash. A hash navigation
+  // alone would display the pre-closure snapshot until the next refresh.
+  if(finishCase && window.location.search==='?'+params.toString()){
+   window.history.replaceState(null,'',target)
+   window.location.reload()
+  }else window.location.assign(target)
  }catch(error){onError(systemMessage(error instanceof Error?error.message:'No pudimos cambiar de recorrido.'))}
 }
 const presentationProfiles = [

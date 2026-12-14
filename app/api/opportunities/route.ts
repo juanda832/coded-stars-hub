@@ -1,7 +1,6 @@
 import { after, NextRequest, NextResponse } from 'next/server'
 import { dispatchPush } from '@/lib/push-dispatch'
 import { currentUser } from '@/lib/auth'
-import { checkMutationRequest } from '@/lib/mutation-request'
 import { saveOpportunity, visibleOpportunities } from '@/lib/opportunities-store'
 import { WorkflowError } from '@/lib/workflow-error'
 
@@ -27,10 +26,9 @@ export async function GET() {
 }
 export async function POST(request: NextRequest) {
   try {
-    const user = await currentUser()
+    const user = await currentUser({mutation:true})
     if (!user) return denied('noSession',401)
     if (user.role !== 'admin') return denied('forbidden',403)
-    checkMutationRequest(request.headers, process.env.VERCEL === '1')
     const length = Number(request.headers.get('content-length'))
     if (length > 10000) return denied('invalid',413)
     const raw = await request.text()

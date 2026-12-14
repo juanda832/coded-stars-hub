@@ -1,9 +1,10 @@
 'use client'
 import { useEffect, useState, useSyncExternalStore } from 'react'
+import {pinView,snapshotFetch} from '@/lib/workspace-fetch'
 import { createHubClient } from '@/lib/hub-client'
 
 export function useHubSnapshot() {
-  const [client] = useState(() => createHubClient({ online: () => typeof navigator === 'undefined' || navigator.onLine }))
+  const [client] = useState(() => createHubClient({ acceptView:pinView, fetcher:snapshotFetch, online: () => typeof navigator === 'undefined' || navigator.onLine }))
   const state = useSyncExternalStore(client.subscribe, client.getSnapshot, client.getServerSnapshot)
   useEffect(() => {
     client.start()
@@ -17,6 +18,7 @@ export function useHubSnapshot() {
     const timer = setInterval(() => {
       if (client.getSnapshot().data && navigator.onLine) visibleRefresh()
     }, 30000)
+    window.addEventListener('coded-check-view', connected)
     window.addEventListener('focus', visibleRefresh)
     document.addEventListener('visibilitychange', visibleRefresh)
     window.addEventListener('online', connected)
@@ -27,6 +29,7 @@ export function useHubSnapshot() {
       document.removeEventListener('visibilitychange', visibleRefresh)
       window.removeEventListener('online', connected)
       window.removeEventListener('offline', disconnected)
+      window.removeEventListener('coded-check-view', connected)
       client.stop()
     }
   }, [client])

@@ -1,6 +1,5 @@
 import {NextRequest,NextResponse} from 'next/server'
 import {currentUser} from '@/lib/auth'
-import {checkMutationRequest} from '@/lib/mutation-request'
 import {visibleProjects,mutateProject} from '@/lib/projects-store'
 import {WorkflowError} from '@/lib/workflow-error'
 export const runtime='nodejs'
@@ -19,10 +18,9 @@ export async function GET(){
 }
 export async function POST(request:NextRequest){
  try{
-  const user=await currentUser()
+  const user=await currentUser({mutation:true})
   if(!user)return fail('noSession',401)
   if(user.role==='host')return fail('forbidden',403)
-  checkMutationRequest(request.headers,process.env.VERCEL==='1')
   if(Number(request.headers.get('content-length'))>12000)return fail('invalid',413)
   const raw=await request.text()
   if(raw.length>12000)return fail('invalid',413)

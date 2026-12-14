@@ -5,7 +5,7 @@ import { ArrowRight, CalendarDays, Check, ClipboardCheck, FileText, MessageCircl
 import type { LucideIcon } from 'lucide-react'
 import type { HubData, Meeting } from '@/lib/types'
 import { dateText, friendlyDay, isActiveMeeting } from '@/lib/meeting-utils'
-import { LatestPublication } from './Publications'
+import { LatestPublication } from './LatestPublication'
 import { ProgramArtwork } from './HubArtwork'
 import { needsReview, reportAvailable } from '@/lib/reports'
 import MeetingSchedule from './MeetingSchedule'

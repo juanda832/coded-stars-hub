@@ -1,4 +1,5 @@
 'use client'
+import {workspaceFetch} from '@/lib/workspace-fetch'
 import { systemMessage, uiText } from '@/lib/ui-language'
 import {useState} from 'react'
 import {ArrowLeftRight} from 'lucide-react'
@@ -11,7 +12,7 @@ export default function AccountRoleSwitch({user,disabled}:{user:User;disabled:bo
   if(changing||disabled)return
   setChanging(true);setError('')
   try{
-   const response=await fetch('/api/account-role',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:next})})
+   const response=await workspaceFetch('/api/account-role',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:next})})
    const result=await response.json();if(!response.ok)throw new Error(result.error||uiText("No pudimos cambiar de perfil."))
    await import('@/lib/push-client').then(module=>module.detachPushDevice()).catch(()=>{})
    window.location.assign('/?perfil='+next+'#/inicio')

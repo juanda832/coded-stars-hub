@@ -1,4 +1,5 @@
 'use client'
+import {workspaceFetch} from '@/lib/workspace-fetch'
 
 import { useCallback, useEffect, useState } from 'react'
 import { BadgeCheck, CalendarDays, FileText, LockKeyhole, Plus, Printer } from 'lucide-react'
@@ -19,7 +20,7 @@ class PortfolioRequestError extends Error {
 }
 
 async function request(body?: Record<string, unknown>, signal?: AbortSignal): Promise<View> {
-  const response = await fetch('/api/portfolio', {
+  const response = await workspaceFetch('/api/portfolio', {
     cache: 'no-store',
     signal,
     ...(body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}),

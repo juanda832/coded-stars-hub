@@ -8,19 +8,19 @@ import { directoryUsers, assertAccountAccess } from '@/lib/user-directory';
 import { participationOptions } from '@/lib/types';
 import { saveBetaContribution, reviewBetaContribution } from '@/lib/beta-review';
 import {hasAssignedRole} from '@/lib/account-roles';
-import {checkMutationRequest} from '@/lib/mutation-request'
 import {assertMeetingVersion} from '@/lib/meeting-version';
 import { pushConfiguration } from '@/lib/push-config'
 import { dispatchPush } from '@/lib/push-dispatch'
 export const runtime = 'nodejs';
 export async function POST(req: NextRequest) {
     let user;
-    try { user = await currentUser(); } catch { return NextResponse.json({error:'No pudimos comprobar tu acceso. Intenta de nuevo.',},{status:503,headers:{'Cache-Control':'no-store'}}); }
+    try { user = await currentUser({mutation:true}); } catch (error) {
+        if(error instanceof WorkflowError)return NextResponse.json({error:error.message},{status:error.status,headers:{'Cache-Control':'no-store'}})
+        return NextResponse.json({error:'No pudimos comprobar tu acceso. Intenta de nuevo.',},{status:503,headers:{'Cache-Control':'no-store'}}); }
     if (!user)
         return NextResponse.json({ error: 'Inicia sesión' }, { status: 401 });
     let body: Record<string, unknown>;
     try {
-        checkMutationRequest(req.headers, process.env.VERCEL === '1');
         if (Number(req.headers.get('content-length')) > 65536) throw new WorkflowError('La solicitud es demasiado grande.', 413);
         const raw = await req.text();
         if (raw.length > 65536) throw new WorkflowError('La solicitud es demasiado grande.', 413);

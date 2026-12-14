@@ -1,4 +1,5 @@
 'use client'
+import {workspaceFetch} from '@/lib/workspace-fetch'
 
 import { useCallback, useEffect, useState } from 'react'
 import { BarChart3, Check, ClipboardList, Plus, RefreshCw } from 'lucide-react'
@@ -15,7 +16,7 @@ type Save = (body: Record<string, unknown>, notice?: string) => Promise<boolean>
 type QuestionDraft = Pick<SurveyQuestion, 'prompt' | 'kind'> & { choices: string }
 
 async function request(body?: Record<string, unknown>, resultId?: string, signal?: AbortSignal): Promise<View> {
-  const response = await fetch('/api/surveys' + (resultId ? '?results=' + encodeURIComponent(resultId) : ''), {
+  const response = await workspaceFetch('/api/surveys' + (resultId ? '?results=' + encodeURIComponent(resultId) : ''), {
     cache: 'no-store', signal:signal??AbortSignal.timeout(15000),
     ...(body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}),
   })

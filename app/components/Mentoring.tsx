@@ -1,4 +1,5 @@
 'use client'
+import {workspaceFetch} from '@/lib/workspace-fetch'
 
 import { useCallback, useEffect, useState } from 'react'
 import { GraduationCap, CalendarClock, Plus, RefreshCw, ShieldCheck } from 'lucide-react'
@@ -14,7 +15,7 @@ type Action = 'request'|'confirm'|'reschedule'|'complete'|'evaluate'
 type Form = {kind:'mentor';mentor?:Mentor}|{kind:'request';mentor:Mentor}|{kind:Exclude<Action,'request'>;request:MentoringRequestView}
 type Save = (body:Record<string,unknown>) => Promise<boolean>
 async function api(body?:Record<string,unknown>, signal?:AbortSignal):Promise<MentoringView> {
-  const response = await fetch('/api/mentoring',{cache:'no-store',signal,...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})})
+  const response = await workspaceFetch('/api/mentoring',{cache:'no-store',signal,...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})})
   const data = await response.json()
   if (!response.ok) throw new Error(typeof data.error==='string'?data.error:'unavailable')
   return data

@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { currentUser } from '@/lib/auth'
-import { checkMutationRequest } from '@/lib/mutation-request'
 import { changeMentoring, mentoringFor } from '@/lib/mentoring-store'
 import { withHubStore } from '@/lib/review-session'
 import { assertAccountAccess } from '@/lib/user-directory'
@@ -26,9 +25,8 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   try {
-    const user = await currentUser()
+    const user = await currentUser({mutation:true})
     if (!user) throw new WorkflowError('sign_in', 401)
-    checkMutationRequest(request.headers, process.env.VERCEL === '1')
     if (Number(request.headers.get('content-length')) > 16000) throw new WorkflowError('invalid_mentor', 413)
     const raw = await request.text()
     if (raw.length > 16000) throw new WorkflowError('invalid_mentor', 413)

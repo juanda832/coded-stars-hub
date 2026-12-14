@@ -1,4 +1,5 @@
 'use client'
+import {workspaceFetch} from '@/lib/workspace-fetch'
 import { systemMessage, uiPhrase, uiText } from '@/lib/ui-language'
 import {useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,CalendarDays,Check,FileUp,Globe2,Link2,ShieldCheck} from 'lucide-react'
@@ -16,7 +17,7 @@ export default function CalendarImport({hosts,reviewing,teamWorkspace=false,onCl
  function close(){if(busy)return;alive.current=false;request.current?.abort();onClose()}
  async function send(body:Record<string,unknown>){
   const controller=new AbortController();request.current=controller
-  const response=await fetch('/api/calendar/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.any([controller.signal,AbortSignal.timeout(30000)])})
+  const response=await workspaceFetch('/api/calendar/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.any([controller.signal,AbortSignal.timeout(30000)])})
   const result=await response.json();if(!response.ok)throw new Error(result.error);return result
  }
  async function load(){

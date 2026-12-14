@@ -98,7 +98,7 @@ export default function StoryStudio({ user, meeting, initialProgram = 'Orlando' 
     <label className="sr-only" htmlFor={id + '-draft'}>{uiText("Mi testimonio")}</label>
     <textarea id={id + '-draft'} value={draft} disabled={!ready} rows={7} maxLength={4000}
       placeholder={uiText("Escribe con tus propias palabras…")} onChange={event => update(event.target.value)}/>
-    <p className="testimony-status" role="status">{saveStatus}</p>
+    <p className="testimony-status" role="status">{uiText(saveStatus)}</p>
     <details className="testimony-ideas">
       <summary>{uiText("Ideas para organizar tu testimonio")}</summary>
       <ol lang={guideLanguage}>{guide.map(item => <li key={item}>{item}</li>)}</ol>
@@ -113,6 +113,6 @@ export default function StoryStudio({ user, meeting, initialProgram = 'Orlando' 
       <button type="button" className="secondary-button" onClick={() => void copy()} disabled={!draft.trim()}>
         <Copy size={17}/>{" " + uiText("Copiar texto")}</button>
     </div>
-    {copyStatus && <p className="testimony-status" role="status">{copyStatus}</p>}
+    {copyStatus && <p className="testimony-status" role="status">{uiText(copyStatus)}</p>}
   </section>
 }

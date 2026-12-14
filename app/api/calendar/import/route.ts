@@ -1,4 +1,3 @@
-import {checkMutationRequest} from '@/lib/mutation-request'
 import {NextRequest,NextResponse} from 'next/server'
 import {currentUser} from '@/lib/auth'
 import {withHubStore} from '@/lib/review-session'
@@ -15,9 +14,8 @@ async function limited(response:Response|NextRequest,limit:number){
  return Buffer.concat(chunks).toString('utf8')
 }
 export async function POST(req:NextRequest){try{
- const user=await currentUser();if(!user)return NextResponse.json({error:'Inicia sesión.'},{status:401,headers})
+ const user=await currentUser({mutation:true});if(!user)return NextResponse.json({error:'Inicia sesión.'},{status:401,headers})
  if(user.role!=='admin')throw new WorkflowError('Solo administración puede importar reuniones.',403)
- checkMutationRequest(req.headers, process.env.VERCEL === '1')
  await withHubStore(user,()=>assertAccountAccess(user))
  let body;try{body=JSON.parse(await limited(req,800_000))}catch(error){if(error instanceof WorkflowError)throw error;throw new WorkflowError('Solicitud inválida.')}
  if(!body||typeof body!=='object'||Array.isArray(body))throw new WorkflowError('Solicitud inválida.')

@@ -70,3 +70,28 @@
 }
 @media(max-width:360px){.hub-discovery-grid{grid-template-columns:minmax(0,1fr)}.mobile-bottom-nav>button>span:last-child{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.hub-nav-group>summary>svg{transition:none}}
+
+/* Coordination and host queues. Keep the action, subtitle and count distinct
+   even when a translated title wraps on narrow devices. */
+.staff-review-home .hub-task-group{min-width:0;margin:20px 0}
+.hub-task-group>h2{font-size:clamp(17px,1.7vw,21px);font-weight:750;letter-spacing:-.025em;line-height:1.3;margin:0 0 12px;color:#332642}
+.hub-task-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.hub-task-list>button{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;text-align:left;white-space:normal;background:#fff;border:1px solid #e0d8ec;padding:16px;border-radius:15px;color:#37274b;min-width:0;line-height:1.35}
+.hub-task-list>button:hover{border-color:#9765d7;background:#faf7ff}
+.hub-task-list>button:focus-visible{outline:3px solid #6633ae;outline-offset:2px}
+.hub-task-list b,.hub-task-list small{display:block;overflow-wrap:anywhere}
+.hub-task-list b{font-weight:700;font-size:15px}
+.hub-task-list small{font-size:13px;margin-top:4px;color:#665677}
+.hub-task-icon,.hub-task-list strong{display:grid;place-items:center;color:#5e2ba5}
+.hub-task-icon{height:38px;width:38px;border-radius:12px;background:#f3edff}
+.hub-task-list strong{font-size:21px;font-weight:750;font-variant-numeric:tabular-nums}
+.hub-task-list>button>svg{color:#71598c}
+.is-urgent .hub-task-icon{background:#fff0d8;color:#884816}
+.is-urgent .hub-task-list strong{color:#884816}
+.hub-clear-tasks{display:flex;align-items:center;gap:10px;margin:18px 0;color:#395749}
+@media(max-width:480px){
+ .hub-task-list>button{gap:8px;padding:12px}
+ .hub-task-icon{height:30px;width:30px;border-radius:9px}
+ .hub-task-list b{font-size:14px}
+ .hub-task-list small{font-size:12px}
+}

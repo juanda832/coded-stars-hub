@@ -1,4 +1,5 @@
 'use client'
+import {workspaceFetch} from '@/lib/workspace-fetch'
 import { systemMessage, uiText } from '@/lib/ui-language'
 import {useEffect,useRef,useState} from 'react'
 import {CalendarDays,Check,Copy,ExternalLink,Link2,RefreshCw,ShieldCheck,Unplug} from 'lucide-react'
@@ -13,12 +14,12 @@ export default function CalendarConnection({user}:{user:User}){
  useEffect(()=>{alive.current=true;return()=>{alive.current=false}},[])
  async function load(signal?:AbortSignal){
   setLoading(true);setError('')
-  try{const response=await fetch('/api/calendar/connection',{cache:'no-store',signal:signal?AbortSignal.any([signal,AbortSignal.timeout(20000)]):AbortSignal.timeout(20000)});const result=await response.json();if(!response.ok)throw new Error(result.error);if(alive.current)setConnection(result)}catch(error){if(alive.current&&!(error instanceof DOMException&&error.name==='AbortError'))setError(error instanceof TypeError||error instanceof DOMException?uiText("No pudimos cargar tu calendario. Revisa la conexión e intenta de nuevo."):error instanceof Error?systemMessage(error.message):uiText("No pudimos cargar tu calendario."))}finally{if(alive.current&&!signal?.aborted)setLoading(false)}
+  try{const response=await workspaceFetch('/api/calendar/connection',{cache:'no-store',signal:signal?AbortSignal.any([signal,AbortSignal.timeout(20000)]):AbortSignal.timeout(20000)});const result=await response.json();if(!response.ok)throw new Error(result.error);if(alive.current)setConnection(result)}catch(error){if(alive.current&&!(error instanceof DOMException&&error.name==='AbortError'))setError(error instanceof TypeError||error instanceof DOMException?uiText("No pudimos cargar tu calendario. Revisa la conexión e intenta de nuevo."):error instanceof Error?systemMessage(error.message):uiText("No pudimos cargar tu calendario."))}finally{if(alive.current&&!signal?.aborted)setLoading(false)}
  }
  useEffect(()=>{if(user.reviewer||!personal){setLoading(false);return}const controller=new AbortController();void load(controller.signal);return()=>controller.abort()},[user.id,user.role,user.reviewer,personal])
  async function change(action:'create'|'rotate'|'revoke'){
   setBusy(true);setError('');setCopied(false)
-  try{const response=await fetch('/api/calendar/connection',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,id:connection?.id,version:connection?.version}),signal:AbortSignal.timeout(20000)});const result=await response.json();if(!response.ok){if(response.status===409){await load();if(alive.current)setConfirm(null);}throw new Error(result.error)}if(alive.current){setConnection(result);setConfirm(null)}}catch(error){if(alive.current)setError(error instanceof TypeError||error instanceof DOMException?uiText("No pudimos confirmar el cambio. Actualiza antes de volver a intentarlo."):systemMessage((error as Error).message))}finally{if(alive.current)setBusy(false)}
+  try{const response=await workspaceFetch('/api/calendar/connection',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,id:connection?.id,version:connection?.version}),signal:AbortSignal.timeout(20000)});const result=await response.json();if(!response.ok){if(response.status===409){await load();if(alive.current)setConfirm(null);}throw new Error(result.error)}if(alive.current){setConnection(result);setConfirm(null)}}catch(error){if(alive.current)setError(error instanceof TypeError||error instanceof DOMException?uiText("No pudimos confirmar el cambio. Actualiza antes de volver a intentarlo."):systemMessage((error as Error).message))}finally{if(alive.current)setBusy(false)}
  }
  async function copy(){try{await navigator.clipboard.writeText(connection?.url||'');setCopied(true);setError('')}catch{setError(uiText("No pudimos copiarlo. Selecciona el enlace privado y cópialo manualmente."))}}
  const scope=user.role==='star'?'Solo aparecerán las reuniones para las que coordinación te haya confirmado.':user.role==='host'?'Aparecerán únicamente las reuniones que coordinación te haya asignado.':'Aparecerán las reuniones de la agenda de coordinación.'

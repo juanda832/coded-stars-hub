@@ -1,4 +1,5 @@
 'use client'
+import {workspaceFetch} from '@/lib/workspace-fetch'
 
 import { useEffect, useState } from 'react'
 import { Award, ShieldCheck } from 'lucide-react'
@@ -20,7 +21,7 @@ export default function DemoCredentials({admin}:{admin:boolean}) {
   const [marking,setMarking]=useState<{id:string;kind:DemoEvidence;src?:string}|null>(null)
 
   async function load() {
-    const response=await fetch('/api/demo-credentials',{cache:'no-store'})
+    const response=await workspaceFetch('/api/demo-credentials',{cache:'no-store'})
     const result=await response.json()
     if(!response.ok)throw new Error(result.error)
     setCatalog(result)
@@ -30,7 +31,7 @@ export default function DemoCredentials({admin}:{admin:boolean}) {
     setBusy(true)
     setError('')
     try {
-      const response=await fetch('/api/demo-credentials',{method:'POST',headers:{'Content-Type':'application/json'},
+      const response=await workspaceFetch('/api/demo-credentials',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify(action==='request'?{action,meetingId:id}:{action,id})})
       const result=await response.json()
       if(!response.ok)throw new Error(result.error)

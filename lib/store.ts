@@ -123,7 +123,25 @@ export async function savePublication(user: User, body: Record<string, unknown>)
 }
 export async function saveRecord(collection: string, id: string, value: unknown) { await execute('INSERT INTO records(collection,id,json) VALUES(?,?,?) ON CONFLICT(collection,id) DO UPDATE SET json=excluded.json', collection, id, JSON.stringify(value)); }
 export async function registrations(): Promise<Registration[]> { return await query('SELECT id,meeting_id AS "meetingId",user_id AS "userId",status,requested_at AS "requestedAt",updated_at AS "updatedAt" FROM applications ORDER BY requested_at,id') as unknown as Registration[]; }
-export async function snapshot() { return { meetings: await records<Meeting>('meetings'), registrations: await registrations(), feedback: await records<Feedback>('feedback'), questions: await records<MeetingQuestion>('questions'), participation: await records<ParticipationAnswer>('participation'), reports: await records<MeetingReport>('reports'), reportReviews: await records<ReportReview>('report_reviews') }; }
+export async function snapshot() {
+    // Same transaction and ordering as records(), with one database round
+    // trip for the six JDP collections. Nothing is cached across requests.
+    const groups = ['meetings','feedback','questions','participation','reports','report_reviews'] as const;
+    const rows = await query('SELECT collection,json FROM records WHERE collection IN (' + groups.map(() => '?').join(',') + ') ORDER BY rowid', ...groups);
+    const byCollection = new Map<string, unknown[]>();
+    for (const row of rows) {
+        const key = String(row.collection);
+        if (!byCollection.has(key)) byCollection.set(key, []);
+        byCollection.get(key)!.push(JSON.parse(String(row.json)));
+    }
+    const read = <T>(name:typeof groups[number]) => (byCollection.get(name) ?? []) as T[];
+    return {
+        meetings: read<Meeting>('meetings'), registrations: await registrations(),
+        feedback: read<Feedback>('feedback'), questions: read<MeetingQuestion>('questions'),
+        participation: read<ParticipationAnswer>('participation'), reports: read<MeetingReport>('reports'),
+        reportReviews: read<ReportReview>('report_reviews'),
+    };
+}
 export async function notifyAdmins(meetingId: string, title: string, body: string) { for (const user of (await directoryUsers()).filter(u => u.role === 'admin'))
     await notify(user.id, meetingId, title, body, 'admin'); }
 export async function notify(userId: string, meetingId: string, title: string, body: string, pushRole?: User['role']) {

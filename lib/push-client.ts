@@ -1,4 +1,5 @@
 'use client'
+import {workspaceFetch} from './workspace-fetch.ts'
 
 import type { PushPreferences } from './push-policy'
 
@@ -22,7 +23,7 @@ async function registration() {
 }
 
 export async function pushApi(body: object): Promise<PushState> {
-  const response = await fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(4000)})
+  const response = await workspaceFetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(4000)})
   const result = await response.json()
   if (!response.ok) throw new Error(String(result.error || ''))
   return result

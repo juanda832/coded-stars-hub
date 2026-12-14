@@ -1,4 +1,3 @@
-import {checkMutationRequest} from '@/lib/mutation-request'
 import {NextRequest,NextResponse} from 'next/server'
 import {currentUser} from '@/lib/auth'
 import {calendarConnection,changeCalendarConnection} from '@/lib/calendar-connection'
@@ -8,8 +7,7 @@ const headers={'Cache-Control':'private, no-store','Referrer-Policy':'no-referre
 function failure(error:unknown){return NextResponse.json({error:error instanceof WorkflowError?error.message:'No pudimos consultar tu conexión. Intenta de nuevo.'},{status:error instanceof WorkflowError?error.status:503,headers})}
 export async function GET(){try{const user=await currentUser();if(!user)return NextResponse.json({error:'Inicia sesión.'},{status:401,headers});return NextResponse.json(await calendarConnection(user),{headers})}catch(error){return failure(error)}}
 export async function POST(req:NextRequest){try{
- const user=await currentUser();if(!user)return NextResponse.json({error:'Inicia sesión.'},{status:401,headers})
- checkMutationRequest(req.headers, process.env.VERCEL === '1')
+ const user=await currentUser({mutation:true});if(!user)return NextResponse.json({error:'Inicia sesión.'},{status:401,headers})
  const raw=await req.text();if(raw.length>500)throw new WorkflowError('Solicitud demasiado larga.',413)
  let body:Record<string,unknown>;try{body=JSON.parse(raw)}catch{throw new WorkflowError('Solicitud inválida.')}
  if(!body||typeof body!=='object'||Array.isArray(body))throw new WorkflowError('Solicitud inválida.')

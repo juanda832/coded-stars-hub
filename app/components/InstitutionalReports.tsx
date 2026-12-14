@@ -1,4 +1,5 @@
 'use client'
+import {workspaceFetch} from '@/lib/workspace-fetch'
 
 import { useState } from 'react'
 import { Download, Printer, CalendarDays, BarChart3 } from 'lucide-react'
@@ -101,7 +102,7 @@ export default function InstitutionalReports(){
     setReport(undefined)
     setError('')
     try{
-      const next=await fetch('/api/institutional-report?'+new URLSearchParams({from,to}),{cache:'no-store'})
+      const next=await workspaceFetch('/api/institutional-report?'+new URLSearchParams({from,to}),{cache:'no-store'})
       if(!next.ok)throw Error()
       setReport(await next.json())
     }catch{setError(t('No pudimos generar el informe. Comprueba que el rango sea de 1 a 366 días y vuelve a intentar.','Could not generate the report. Choose a range of 1 to 366 days and try again.'))}

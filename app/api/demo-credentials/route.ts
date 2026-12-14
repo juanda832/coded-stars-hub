@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { currentUser } from '@/lib/auth'
 import { demoCredentials, changeDemoCredential } from '@/lib/demo-credential-store'
-import { checkMutationRequest } from '@/lib/mutation-request'
 import { WorkflowError } from '@/lib/workflow-error'
 
 export const runtime = 'nodejs'
@@ -21,9 +20,8 @@ export async function GET() {
 }
 export async function POST(request: NextRequest) {
   try {
-    const actor = await currentUser()
+    const actor = await currentUser({mutation:true})
     if (!actor) throw new WorkflowError('Inicia sesión.',401)
-    checkMutationRequest(request.headers,process.env.VERCEL === '1')
     if (Number(request.headers.get('content-length')) > 1500) throw new WorkflowError('Solicitud inválida.',413)
     const raw = await request.text()
     if (raw.length > 1500) throw new WorkflowError('Solicitud inválida.',413)

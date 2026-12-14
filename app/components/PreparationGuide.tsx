@@ -37,7 +37,7 @@ function PreparationChecklist({storageKey,meetingTitle,onQuestion}:{storageKey:s
     <p className="subtle-copy">{meetingTitle?<>{uiText("Tu lista para") + " "}<b>{meetingTitle}</b>. </>:uiText("Lista de preparación.")}</p>
     <progress className="preparation-progress" aria-label={uiText("Pasos de preparación completados")} value={checked.length} max={steps.length}/>
     {steps.map((step,index)=><label className={'prep-step '+(checked.includes(index)?'complete':'')} key={step.title}><input type="checkbox" disabled={!ready} checked={checked.includes(index)} onChange={()=>save(checked.includes(index)?checked.filter(item=>item!==index):[...checked,index])}/><span className="prep-check" aria-hidden="true">{checked.includes(index)?<Check size={17}/>:index+1}</span><span><b>{step.title}</b><small>{step.text}</small></span></label>)}
-    <p className="preparation-save-status" role="status">{saveStatus}</p>
+    <p className="preparation-save-status" role="status">{uiText(saveStatus)}</p>
     {checked.length===steps.length&&<p className="prep-ready"><CheckCheck size={19}/>{" " + uiText("Lista completada. Puedes volver a revisar lo que cambie.")}</p>}
     <div className="preparation-checklist-tools"><button className="secondary-button" onClick={onQuestion}><MessageCircle size={16}/>{" " + uiText("Tengo una duda")}</button>{checked.length>0&&<button className="text-link" onClick={()=>save([])}>{uiText("Desmarcar esta lista")}</button>}</div>
     <small className="preparation-personal-note">{uiText("Esta guía es para ti. Marcarla no envía información al anfitrión ni cambia tu solicitud.")}</small>

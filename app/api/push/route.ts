@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { currentUser } from '@/lib/auth'
 import { withDatabase } from '@/lib/database'
-import { checkMutationRequest } from '@/lib/mutation-request'
 import { pushConfiguration } from '@/lib/push-config'
 import { pushDeviceAction } from '@/lib/push-store'
 import { assertAccountAccess } from '@/lib/user-directory'
@@ -26,9 +25,8 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
-    const user = await currentUser()
+    const user = await currentUser({mutation:true})
     if (!user) throw new WorkflowError('Inicia sesión.',401)
-    checkMutationRequest(req.headers,process.env.VERCEL === '1')
     if (Number(req.headers.get('content-length')) > 4500) throw new WorkflowError('Solicitud demasiado larga.',413)
     const raw = await req.text()
     if (raw.length > 4500) throw new WorkflowError('Solicitud demasiado larga.',413)
