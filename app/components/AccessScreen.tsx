@@ -4,13 +4,13 @@ import { useState } from 'react'
 import { ArrowRight, CalendarDays, Check, MessageCircle, Users } from 'lucide-react'
 import { users } from '@/lib/demo-users'
 import Brand from './Brand'
-import { CommunityArtwork } from './HubArtwork'
+import AccessJourney from './AccessJourney'
 
 export default function AccessScreen({busy,error,onLogin}:{busy:boolean;error:string;onLogin:(email:string,password:string)=>void}) {
  const [email,setEmail]=useState('star@example.com'),[password,setPassword]=useState('Demo2026!')
  const role=users.find(user=>user.email===email)?.role
  return <div className="access-page access-review">
-  <section className="access-story"><Brand/><div className="access-story-copy"><h1>{uiText("Nos vemos")}<br/>{uiText("en la próxima JDP.")}</h1><p>{uiText("Reuniones, solicitudes y mensajes del equipo CODED.")}</p><CommunityArtwork className="access-community-art" eager/></div><p className="access-footnote">{uiText("CODED Stars Hub · Versión para revisión")}</p></section>
+  <AccessJourney/>
   <section className="access-form-side"><div className="access-card"><div className="access-mobile-brand"><Brand/></div><h2>{uiText("Entrar al Hub")}</h2><p>{uiText("Elige un perfil para revisar la plataforma.")}</p>
    <div className="access-roles" aria-label={uiText("Perfil de demostración")}>{[
     {mail:'star@example.com',role:'star',label:'Coded Star',text:'Reuniones y solicitudes',icon:CalendarDays},

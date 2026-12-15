@@ -1,5 +1,8 @@
 'use client'
-import {SectionPhoto} from './StarPhotography'
+import {visualChoice} from '@/lib/visual-preferences'
+import NearView from './NearView'
+import Image from 'next/image'
+
 import {workspaceFetch} from '@/lib/workspace-fetch'
 import {useCallback,useEffect,useState} from 'react'
 import {ArrowRight,BookOpen,CalendarDays,Check,ChevronDown,Compass,FolderKanban,RefreshCw,SlidersHorizontal} from 'lucide-react'
@@ -64,13 +67,24 @@ function DiscoveryCard({item,interests,onNavigate,zone}:{item:HomeItem;interests
   </button>
  </article>
 }
-export function StarHomeContext({data,zone,onNavigate,highlight=false}:{data:HubData;zone:string;onNavigate:Navigate;highlight?:boolean}){
+export function StarHomeContext({data,zone,onNavigate,active,highlight=false}:{active?:string;data:HubData;zone:string;onNavigate:Navigate;highlight?:boolean}){
  const en=uiLanguage()==='en'
  const {prefs,ready,update}=useHomePreference(data)
  const {state,refresh}=useHomeContext(data)
  const items=state.data?.role==='star'?rankHomeItems(state.data.items,prefs.interests):[]
+ const choice=visualChoice(data.profile?.programs??[],active,prefs.interests,items)
+ const reason={
+   activity:en?'Your workshop or project comes first.':'Tu taller o proyecto aparece primero.',
+   interest:en?'Based on the interests you selected.':'Según los intereses que elegiste.',
+   profile:en?'Destination from your profile.':'Destino elegido en tu perfil.',
+   meeting:en?'From the program of your upcoming JDP.':'Programa de tu próxima JDP.',
+   discover:en?'Explore the learning collection.':'Explora los recursos de la comunidad.',
+ }[choice.reason]
  return <section className={'hub-home-context '+(highlight?'hub-home-context-feature':'')} aria-labelledby="home-context-title">
-  {highlight&&<SectionPhoto scene="la-silla" focus="32% 29%" wide/>}
+  {(highlight||choice.reason==='activity'||choice.reason==='interest')&&<div className="personal-scene">
+    <NearView id="learning-visual"><Image src={'/photos/visual/'+choice.scene+'.webp'} alt="" fill loading="lazy" sizes="(max-width:900px) 94vw, 1000px"/></NearView>
+    <a href={'/photo-credits#'+choice.scene} target="_blank" rel="noopener noreferrer">{reason}</a>
+  </div>}
   <header className="hub-home-context-header"><div><span className="hub-section-kicker">{en?'YOUR DEVELOPMENT':'TU DESARROLLO'}</span><h2 id="home-context-title">{en?'Keep exploring':'Sigue explorando'}</h2>
    <p>{en?'Your commitments, workshops, projects and learning resources in one place.':'Tus compromisos, talleres, proyectos y recursos para aprender en un solo lugar.'}</p></div>
    <button type="button" className="secondary-button" onClick={()=>onNavigate('Academia')}><BookOpen size={17} aria-hidden="true"/>{en?'Academy':'Academia'}<ArrowRight size={16} aria-hidden="true"/></button>
@@ -81,7 +95,7 @@ export function StarHomeContext({data,zone,onNavigate,highlight=false}:{data:Hub
    <p className="hub-context-status">{en?'No recommendations are available right now. Explore the Academy and opportunities when you like.':'No hay recomendaciones disponibles en este momento. Puedes explorar Academia y Oportunidades cuando quieras.'}</p>}
   <div className="hub-interest-panel">
    <details><summary><SlidersHorizontal size={17} aria-hidden="true"/><b>{en?'Personalize your interests':'Personalizar mis intereses'}</b><span>{prefs.interests.length?prefs.interests.length+' '+(en?'selected':'elegidos'):en?'Optional':'Opcional'}</span><ChevronDown size={16} aria-hidden="true"/></summary>
-    <p>{en?'Choose topics you enjoy, or leave them blank. Your choices stay in this browser and reorder recommendations only; they are never sent to the server.':'Elige los temas que te gustan o déjalos vacíos. Las opciones se guardan en este navegador y solo ordenan tus recomendaciones; no se envían al servidor.'}</p>
+    <p>{en?'Your choices stay in this browser. Your first topic sets the photo. Your current projects and workshops take priority.':'Tus elecciones se guardan en este navegador. El primer tema define la foto. Tus proyectos y talleres tienen prioridad.'}</p>
     {ready&&<div className="hub-interest-choices" role="group" aria-label={en?'Choose your interests':'Elige tus intereses'}>
      {homeInterests.map(interest=><button className="secondary-button" type="button" key={interest} aria-pressed={prefs.interests.includes(interest)} onClick={()=>update({interests:prefs.interests.includes(interest)?prefs.interests.filter(i=>i!==interest):[...prefs.interests,interest]})}>{prefs.interests.includes(interest)&&<Check size={15} aria-hidden="true"/>}{interestLabels[interest][en?1:0]}</button>)}
      {prefs.interests.length>0&&<button type="button" className="text-link" onClick={()=>update({interests:[]})}>{en?'Clear interests':'Borrar intereses'}</button>}

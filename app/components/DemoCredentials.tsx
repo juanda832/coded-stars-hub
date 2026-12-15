@@ -1,4 +1,5 @@
 'use client'
+import {SectionPhoto} from './StarPhotography'
 import {workspaceFetch} from '@/lib/workspace-fetch'
 
 import { useEffect, useState } from 'react'
@@ -52,7 +53,7 @@ export default function DemoCredentials({admin}:{admin:boolean}) {
   const date=(value:string)=>new Intl.DateTimeFormat(uiLanguage(),{dateStyle:'medium'}).format(Date.parse(value))
   return <div className="community-page">
     <div className="page-heading"><div><h1>{uiText('Constancias de demostración')}</h1>
-      <p>{uiText('Ensaya la solicitud, la revisión y la verificación con casos ficticios.')}</p></div></div>
+      <p>{uiText('Ensaya la solicitud, la revisión y la verificación con casos ficticios.')}</p></div>{!admin&&<SectionPhoto scene="arena"/>}</div>
     <p className="community-demo-mark"><ShieldCheck size={19} aria-hidden="true"/> {uiText(mark)}</p>
     {error && <p className="error" role="alert">{error}</p>}
     {!catalog&&!error&&<p role="status">{uiText('Cargando constancias…')}</p>}

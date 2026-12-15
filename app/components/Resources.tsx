@@ -1,4 +1,5 @@
 'use client'
+import {resourceScene} from '@/lib/visual-preferences'
 import {SectionPhoto} from './StarPhotography'
 import {workspaceFetch} from '@/lib/workspace-fetch'
 import { useContext, useEffect, useRef, useState, type FormEvent } from 'react'
@@ -132,6 +133,7 @@ export default function Resources({data}:{data:HubData}){
   {!loading&&loadedScope===scope&&<div className="academy-results-bar"><p role="status">{visible.length===1?t('1 recurso','1 resource'):visible.length+' '+t('recursos','resources')}</p>{hasFilters&&<button type="button" className="text-link" onClick={resetFilters}>{t('Limpiar filtros','Clear filters')}</button>}</div>}
   {loading?<p role="status">{t('Cargando biblioteca…','Loading library…')}</p>:loadedScope!==scope?null:visible.length===0?<div className="academy-empty"><BookOpen size={28}/><h2>{t('No hay recursos para esta búsqueda','No resources match your search')}</h2><p>{t('Cambia los filtros o consulta la biblioteca completa.','Change the filters or browse the full library.')}</p><button className="secondary-button" onClick={resetFilters}>{t('Ver todos','View all')}</button></div>:<><div className="academy-grid" id="resources-cards">
    {pageItems.map(item=><article key={item.id} className="academy-card">
+    {data.user.role==='star'&&<SectionPhoto scene={resourceScene(item.id,item.category)} focus="50% 48%"/>}
     <div className="academy-card-top"><div className="academy-badges"><span>{label(item.category,t)}</span><span>{label(item.origin,t)}</span>{item.featured&&<span><Sparkles size={13}/>{t('Destacado','Featured')}</span>}{admin?<span>{label(item.status,t)}</span>:<span>{t('Fuente revisada','Source reviewed')}</span>}</div>{item.status==='published'&&<button disabled={busy} className="academy-bookmark" aria-label={(favorites.includes(item.id)?t('Quitar de guardados','Remove from saved'):t('Guardar recurso','Save resource'))+': '+(language==='en'?item.englishTitle||item.title:item.title)} title={favorites.includes(item.id)?t('Quitar de guardados','Remove from saved'):t('Guardar recurso','Save resource')} aria-pressed={favorites.includes(item.id)} onClick={()=>void mutate({action:'favorite',id:item.id,active:!favorites.includes(item.id)})}><Bookmark size={20} fill={favorites.includes(item.id)?'currentColor':'none'}/></button>}</div>
     <h2>{language==='en'?item.englishTitle||item.title:item.title}</h2>
     <p className="academy-source-name">{item.organization}</p>

@@ -1,4 +1,5 @@
 'use client'
+import {SectionPhoto} from './StarPhotography'
 import {workspaceFetch} from '@/lib/workspace-fetch'
 
 import { useCallback, useEffect, useState } from 'react'
@@ -106,7 +107,7 @@ export default function Mentoring({role}:{role:Role}) {
   const close=()=>{setError('');setForm(null)}
   function mutate(action:string,id:string,version:number,message:string){if(window.confirm(t(message)))void save({action,id,version})}
   return <div className="mentoring-page">
-    <header className="mentoring-banner"><div className="mentoring-icon"><GraduationCap size={24}/></div><div><div className="mentoring-demo"><ShieldCheck size={16}/>{t('demo')}</div><h1>{t('heading')}</h1><p>{t('intro')}</p></div>
+    <header className="mentoring-banner">{role==='star'&&<SectionPhoto scene="workshop"/>}<div className="mentoring-icon"><GraduationCap size={24}/></div><div><div className="mentoring-demo"><ShieldCheck size={16}/>{t('demo')}</div><h1>{t('heading')}</h1><p>{t('intro')}</p></div>
       <div className="mentoring-actions">{admin&&view?.enabled&&<button type="button" className="primary" onClick={()=>open({kind:'mentor'})} disabled={busy}><Plus size={17}/>{t('newMentor')}</button>}<button type="button" className="secondary-button" onClick={()=>void refresh()}><RefreshCw size={16}/>{t('refresh')}</button></div>
     </header>
     {error&&!form&&<p role="alert" className="mentoring-error">{error}</p>}

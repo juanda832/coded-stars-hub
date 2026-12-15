@@ -711,5 +711,740 @@
     "source": "https://commons.wikimedia.org/wiki/File:RustCodeOnScreen.jpg",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0"
+  },
+  {
+    "id": "crew-three",
+    "program": "Orlando",
+    "originalTitle": "SpaceX Crew-3 Sunrise at LC 39A (KSC-20211028-PH-SPX01 0001)",
+    "src": "/photos/visual/crew-three.webp",
+    "width": 1920,
+    "height": 1280,
+    "focus": "50% 36%",
+    "es": {
+      "title": "Antes del vuelo",
+      "caption": "La cápsula Crew Dragon a bordo de un Falcon 9 antes de la misión Crew-3."
+    },
+    "en": {
+      "title": "Before flight",
+      "caption": "The Crew Dragon capsule on a Falcon 9 before the Crew-3 mission."
+    },
+    "author": "SpaceX",
+    "source": "https://commons.wikimedia.org/wiki/File:SpaceX_Crew-3_Sunrise_at_LC_39A_(KSC-20211028-PH-SPX01_0001).jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0"
+  },
+  {
+    "id": "island-light",
+    "program": "Orlando",
+    "originalTitle": "The lighthouse at sunset - panoramio",
+    "src": "/photos/visual/island-light.webp",
+    "width": 1920,
+    "height": 1440,
+    "focus": "50% 46%",
+    "es": {
+      "title": "Islands of Adventure",
+      "caption": "El faro de Islands of Adventure a contraluz entre las palmeras."
+    },
+    "en": {
+      "title": "Islands of Adventure",
+      "caption": "The Islands of Adventure lighthouse silhouetted between palm trees."
+    },
+    "author": "James Roberts (Jampp…",
+    "source": "https://commons.wikimedia.org/wiki/File:The_lighthouse_at_sunset_-_panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "id": "epic-gates",
+    "program": "Orlando",
+    "originalTitle": "Universal Epic Universe VIP entrance 1",
+    "src": "/photos/visual/epic-gates.webp",
+    "width": 1920,
+    "height": 1446,
+    "focus": "50% 62%",
+    "es": {
+      "title": "Epic Universe",
+      "caption": "Detalle arquitectónico de un acceso a Universal Epic Universe."
+    },
+    "en": {
+      "title": "Epic Universe",
+      "caption": "Architectural details at an entrance to Universal Epic Universe."
+    },
+    "author": "Jeremy Thompson",
+    "source": "https://commons.wikimedia.org/wiki/File:Universal_Epic_Universe_VIP_entrance_1.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "id": "thrusters",
+    "program": "Orlando",
+    "originalTitle": "Rocket Garden, Kennedy Space Center, Orlando, Florida (461692556)",
+    "src": "/photos/visual/thrusters.webp",
+    "width": 1920,
+    "height": 1369,
+    "focus": "50% 38%",
+    "es": {
+      "title": "Rocket Garden",
+      "caption": "Los motores de los cohetes del Centro Espacial Kennedy vistos desde abajo."
+    },
+    "en": {
+      "title": "Rocket Garden",
+      "caption": "A view up at the rocket engines at Kennedy Space Center."
+    },
+    "author": "yeowatzup",
+    "source": "https://commons.wikimedia.org/wiki/File:Rocket_Garden,_Kennedy_Space_Center,_Orlando,_Florida_(461692556).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "id": "eola-sunset",
+    "program": "Orlando",
+    "originalTitle": "Lake Eola Lake, Orlando Florida",
+    "src": "/photos/visual/eola-sunset.webp",
+    "width": 1920,
+    "height": 933,
+    "focus": "50% 60%",
+    "es": {
+      "title": "Orlando al atardecer",
+      "caption": "La silueta de un cisne cruza los reflejos del lago Eola."
+    },
+    "en": {
+      "title": "Orlando at dusk",
+      "caption": "A swan crosses the reflections on Lake Eola at dusk."
+    },
+    "author": "DoctorDotDJ",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_Eola_Lake,_Orlando_Florida.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "crew-eleven",
+    "program": "Orlando",
+    "originalTitle": "NASA's SpaceX Crew-11 - Sunrise (KSC-20250801-PH-FMX01 0005)",
+    "src": "/photos/visual/crew-eleven.webp",
+    "width": 1920,
+    "height": 1248,
+    "focus": "50% 56%",
+    "es": {
+      "title": "Una mañana en Kennedy",
+      "caption": "Amanecer sobre la plataforma antes de la misión Crew-11."
+    },
+    "en": {
+      "title": "A morning at Kennedy",
+      "caption": "Sunrise over the launch pad ahead of the Crew-11 mission."
+    },
+    "author": "NASA / Frank Michaux",
+    "source": "https://commons.wikimedia.org/wiki/File:NASA%27s_SpaceX_Crew-11_-_Sunrise_(KSC-20250801-PH-FMX01_0005).jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  {
+    "id": "apollo-engine",
+    "program": "Orlando",
+    "originalTitle": "Kennedy Space Center, Rocket Garden, Power of Apollo",
+    "src": "/photos/visual/apollo-engine.webp",
+    "width": 1920,
+    "height": 1280,
+    "focus": "45% 50%",
+    "es": {
+      "title": "Ingeniería del Apolo",
+      "caption": "Un motor en exhibición en el jardín de cohetes del Centro Espacial Kennedy."
+    },
+    "en": {
+      "title": "Apollo engineering",
+      "caption": "A rocket engine on display at the Kennedy Space Center Rocket Garden."
+    },
+    "author": "Michael Rivera",
+    "source": "https://commons.wikimedia.org/wiki/File:Kennedy_Space_Center,_Rocket_Garden,_Power_of_Apollo.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "orion",
+    "program": "Orlando",
+    "originalTitle": "NASA's SLS Rocket and Orion Spacecraft during sunrise Launch Pad 39B (KSC - SLS 03302026 Artemis II sunset at the pad 3)",
+    "src": "/photos/visual/orion.webp",
+    "width": 1006,
+    "height": 1550,
+    "focus": "64% 34%",
+    "es": {
+      "title": "Plataforma 39B",
+      "caption": "La nave Orion y el cohete SLS en la plataforma 39B del Centro Espacial Kennedy."
+    },
+    "en": {
+      "title": "Launch Pad 39B",
+      "caption": "Orion and the SLS rocket on Kennedy Space Center’s Launch Pad 39B."
+    },
+    "author": "NASA / Sam Lott",
+    "source": "https://commons.wikimedia.org/wiki/File:NASA%27s_SLS_Rocket_and_Orion_Spacecraft_during_sunrise_Launch_Pad_39B_(KSC_-_SLS_03302026_Artemis_II_sunset_at_the_pad_3).jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  {
+    "id": "eola-park",
+    "program": "Orlando",
+    "originalTitle": "Lake Eola Park, Orlando, Fl 05",
+    "src": "/photos/visual/eola-park.webp",
+    "width": 1920,
+    "height": 1440,
+    "focus": "50% 48%",
+    "es": {
+      "title": "La orilla de Eola",
+      "caption": "Los árboles del parque enmarcan el centro de Orlando."
+    },
+    "en": {
+      "title": "Eola waterfront",
+      "caption": "Trees in Lake Eola Park frame downtown Orlando."
+    },
+    "author": "Miosotis jade",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_Eola_Park,_Orlando,_Fl_05.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "thames",
+    "program": "London",
+    "originalTitle": "London Thames Sunset panorama - Feb 2008",
+    "src": "/photos/visual/thames.webp",
+    "width": 1920,
+    "height": 713,
+    "focus": "36% 60%",
+    "es": {
+      "title": "El Támesis",
+      "caption": "Tower Bridge y el perfil de Londres al atardecer desde Bermondsey en 2008."
+    },
+    "en": {
+      "title": "The Thames",
+      "caption": "Tower Bridge and the London skyline at dusk from Bermondsey in 2008."
+    },
+    "author": "Diliff (David Iliff)",
+    "source": "https://commons.wikimedia.org/wiki/File:London_Thames_Sunset_panorama_-_Feb_2008.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  {
+    "id": "diplodocus",
+    "program": "London",
+    "originalTitle": "Natural History Museum HDR",
+    "src": "/photos/visual/diplodocus.webp",
+    "width": 1920,
+    "height": 1280,
+    "focus": "50% 58%",
+    "es": {
+      "title": "El museo en otra época",
+      "caption": "Una vista de archivo del gran dinosaurio en el salón central del Museo de Historia Natural de Londres."
+    },
+    "en": {
+      "title": "The museum in another era",
+      "caption": "An archival view of the dinosaur in the main hall at London’s Natural History Museum."
+    },
+    "author": "Mdbeckwith",
+    "source": "https://commons.wikimedia.org/wiki/File:Natural_History_Museum_HDR.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "id": "museum-glass",
+    "program": "London",
+    "originalTitle": "London - Cromwell Road - Natural History Museum XIII",
+    "src": "/photos/visual/museum-glass.webp",
+    "width": 1037,
+    "height": 1550,
+    "focus": "54% 46%",
+    "es": {
+      "title": "Vidrieras del museo",
+      "caption": "La luz atraviesa una vidriera del Museo de Historia Natural de Londres."
+    },
+    "en": {
+      "title": "Museum windows",
+      "caption": "Light filters through a stained glass window at London’s Natural History Museum."
+    },
+    "author": "Txllxt TxllxT",
+    "source": "https://commons.wikimedia.org/wiki/File:London_-_Cromwell_Road_-_Natural_History_Museum_XIII.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "radcliffe",
+    "program": "London",
+    "originalTitle": "The Radcliffe Camera at sunset",
+    "src": "/photos/visual/radcliffe.webp",
+    "width": 1920,
+    "height": 1280,
+    "focus": "34% 47%",
+    "es": {
+      "title": "La cúpula de Oxford",
+      "caption": "El perfil de la Radcliffe Camera contra un cielo surcado por nubes."
+    },
+    "en": {
+      "title": "Oxford’s dome",
+      "caption": "The dome of the Radcliffe Camera against streaks of cloud."
+    },
+    "author": "Joshuagrubb",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Radcliffe_Camera_at_sunset.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "hope",
+    "program": "London",
+    "originalTitle": "Museo de Historia Natural, Londres, Inglaterra, 2022-11-25, DD 50-52 HDR",
+    "src": "/photos/visual/hope.webp",
+    "width": 1920,
+    "height": 1157,
+    "focus": "50% 62%",
+    "es": {
+      "title": "La ballena azul",
+      "caption": "El esqueleto de Hope visto desde la galería superior del museo de Londres."
+    },
+    "en": {
+      "title": "The blue whale",
+      "caption": "The skeleton of Hope the blue whale seen from the upper gallery of the London museum."
+    },
+    "author": "Diego Delso · delso.photo",
+    "source": "https://commons.wikimedia.org/wiki/File:Museo_de_Historia_Natural,_Londres,_Inglaterra,_2022-11-25,_DD_50-52_HDR.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "oxford-evening",
+    "program": "London",
+    "originalTitle": "The Radcliffe Camera and All Souls College, taken from The Queen's College",
+    "src": "/photos/visual/oxford-evening.webp",
+    "width": 1550,
+    "height": 1550,
+    "focus": "50% 61%",
+    "es": {
+      "title": "El cielo de Oxford",
+      "caption": "La Radcliffe Camera y All Souls College contra el cielo al atardecer."
+    },
+    "en": {
+      "title": "The Oxford skyline",
+      "caption": "The Radcliffe Camera and All Souls College silhouetted at sunset."
+    },
+    "author": "Emma Reynolds",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Radcliffe_Camera_and_All_Souls_College,_taken_from_The_Queen%27s_College.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "skytree",
+    "program": "Tokyo",
+    "originalTitle": "Tokyo - Sunset Skyline",
+    "src": "/photos/visual/skytree.webp",
+    "width": 1920,
+    "height": 1280,
+    "focus": "64% 52%",
+    "es": {
+      "title": "Tokio y el Fuji",
+      "caption": "El monte Fuji en el horizonte y la torre Tokyo Skytree vistos desde Ichikawa."
+    },
+    "en": {
+      "title": "Tokyo and Mount Fuji",
+      "caption": "Mount Fuji on the horizon and Tokyo Skytree seen from Ichikawa."
+    },
+    "author": "Fred Cherrygarden",
+    "source": "https://commons.wikimedia.org/wiki/File:Tokyo_-_Sunset_Skyline.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "meguro",
+    "program": "Tokyo",
+    "originalTitle": "Cherry blossoms @ Meguro River (13592693115)",
+    "src": "/photos/visual/meguro.webp",
+    "width": 1920,
+    "height": 1440,
+    "focus": "50% 48%",
+    "es": {
+      "title": "Río Meguro",
+      "caption": "Los cerezos se inclinan sobre el río Meguro entre los edificios de Tokio."
+    },
+    "en": {
+      "title": "Meguro River",
+      "caption": "Cherry blossoms arch over the Meguro River between buildings in Tokyo."
+    },
+    "author": "Guilhem Vellut from Annecy, France",
+    "source": "https://commons.wikimedia.org/wiki/File:Cherry_blossoms_@_Meguro_River_(13592693115).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "id": "winter-garden",
+    "program": "Tokyo",
+    "originalTitle": "Yukizuri in the garden of Tenno-ji temple - panoramio",
+    "src": "/photos/visual/winter-garden.webp",
+    "width": 1920,
+    "height": 1280,
+    "focus": "47% 45%",
+    "es": {
+      "title": "El jardín en invierno",
+      "caption": "Cuerdas en forma de cono protegen las ramas del jardín del templo Tennōji."
+    },
+    "en": {
+      "title": "The winter garden",
+      "caption": "Ropes arranged in a cone support branches in the garden at Tennōji temple."
+    },
+    "author": "cozy2009",
+    "source": "https://commons.wikimedia.org/wiki/File:Yukizuri_in_the_garden_of_Tenno-ji_temple_-_panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "id": "sakura",
+    "program": "Tokyo",
+    "originalTitle": "Cherry trees in blossom @ Chidorigafuchi (13507622803)",
+    "src": "/photos/visual/sakura.webp",
+    "width": 1920,
+    "height": 1440,
+    "focus": "56% 48%",
+    "es": {
+      "title": "Flor de cerezo",
+      "caption": "Detalle de una rama en flor en Chidorigafuchi."
+    },
+    "en": {
+      "title": "Cherry blossom",
+      "caption": "A flowering branch at Chidorigafuchi."
+    },
+    "author": "Guilhem Vellut from Annecy, France",
+    "source": "https://commons.wikimedia.org/wiki/File:Cherry_trees_in_blossom_@_Chidorigafuchi_(13507622803).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "id": "tokyo-gold",
+    "program": "Tokyo",
+    "originalTitle": "Minato City, Tokyo, Japan",
+    "src": "/photos/visual/tokyo-gold.webp",
+    "width": 1920,
+    "height": 1080,
+    "focus": "55% 42%",
+    "es": {
+      "title": "Minato",
+      "caption": "La luz de la tarde alcanza las torres de Minato en Tokio."
+    },
+    "en": {
+      "title": "Minato",
+      "caption": "Late sunlight reaches the towers of Minato in Tokyo."
+    },
+    "author": "David Kernan",
+    "source": "https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "id": "temple-yard",
+    "program": "Tokyo",
+    "originalTitle": "Garden yard at Chōsenji Temple in Koenjiminami, Tokyo, Japan, 2024 May",
+    "src": "/photos/visual/temple-yard.webp",
+    "width": 1920,
+    "height": 1267,
+    "focus": "52% 48%",
+    "es": {
+      "title": "Patio de Chōsenji",
+      "caption": "Las líneas de los tejados y el patio del templo Chōsenji en Suginami."
+    },
+    "en": {
+      "title": "Chōsenji courtyard",
+      "caption": "Rooflines and the courtyard at Chōsenji temple in Suginami."
+    },
+    "author": "Simo Räsänen",
+    "source": "https://commons.wikimedia.org/wiki/File:Garden_yard_at_Ch%C5%8Dsenji_Temple_in_Koenjiminami,_Tokyo,_Japan,_2024_May.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "boats",
+    "program": "Tokyo",
+    "originalTitle": "Cherry trees in blossom @ Chidorigafuchi (13507608793)",
+    "src": "/photos/visual/boats.webp",
+    "width": 1920,
+    "height": 1440,
+    "focus": "50% 62%",
+    "es": {
+      "title": "Desde el agua",
+      "caption": "Botes y cerezos junto al foso de Chidorigafuchi de día."
+    },
+    "en": {
+      "title": "On the water",
+      "caption": "Boats and cherry trees along the Chidorigafuchi moat in daylight."
+    },
+    "author": "Guilhem Vellut from Annecy, France",
+    "source": "https://commons.wikimedia.org/wiki/File:Cherry_trees_in_blossom_@_Chidorigafuchi_(13507608793).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "id": "alma",
+    "program": "Hub",
+    "originalTitle": "The Southern Milky Way Above ALMA",
+    "src": "/photos/visual/alma.webp",
+    "width": 1440,
+    "height": 960,
+    "focus": "50% 53%",
+    "es": {
+      "title": "Las antenas de ALMA",
+      "caption": "Las antenas de ALMA bajo la Vía Láctea en el desierto de Atacama."
+    },
+    "en": {
+      "title": "The ALMA antennas",
+      "caption": "The ALMA antennas beneath the Milky Way in the Atacama Desert."
+    },
+    "author": "ESO/B. Tafreshi/TWAN (twanight.org)",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Southern_Milky_Way_Above_ALMA.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "id": "compute",
+    "program": "Hub",
+    "originalTitle": "Summit supercomputer (44552256680)",
+    "src": "/photos/visual/compute.webp",
+    "width": 1440,
+    "height": 1152,
+    "focus": "53% 56%",
+    "es": {
+      "title": "Dentro de Summit",
+      "caption": "Detalle de los servidores de la supercomputadora Summit en Oak Ridge."
+    },
+    "en": {
+      "title": "Inside Summit",
+      "caption": "A close look at the servers of the Summit supercomputer at Oak Ridge."
+    },
+    "author": "Oak Ridge National Laboratory / Carlos Jones",
+    "source": "https://commons.wikimedia.org/wiki/File:Summit_supercomputer_(44552256680).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "id": "engineer",
+    "program": "Hub",
+    "originalTitle": "EGS Launch Countdown Demonstration at Pad 39B (KSC-20201023-PH-JBS01 0038)",
+    "src": "/photos/visual/engineer.webp",
+    "width": 1440,
+    "height": 960,
+    "focus": "53% 42%",
+    "es": {
+      "title": "Ensayo de cuenta regresiva",
+      "caption": "Un ingeniero durante una prueba en la plataforma 39B del Centro Espacial Kennedy en 2020."
+    },
+    "en": {
+      "title": "Countdown rehearsal",
+      "caption": "An engineer during a 2020 test at Launch Pad 39B at Kennedy Space Center."
+    },
+    "author": "NASA / Ben Smegelsky",
+    "source": "https://commons.wikimedia.org/wiki/File:EGS_Launch_Countdown_Demonstration_at_Pad_39B_(KSC-20201023-PH-JBS01_0038).jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  {
+    "id": "robot-control",
+    "program": "Hub",
+    "originalTitle": "2012 FIRST Robotics Competition Palmetto Regional (7020607867)",
+    "src": "/photos/visual/robot-control.webp",
+    "width": 1440,
+    "height": 960,
+    "focus": "50% 56%",
+    "es": {
+      "title": "Control de robots",
+      "caption": "Consola de control en la competencia regional de robótica FIRST de Palmetto en 2012."
+    },
+    "en": {
+      "title": "Robot controls",
+      "caption": "A control station at the 2012 FIRST Robotics Competition Palmetto Regional."
+    },
+    "author": "North Charleston from North Charleston, SC, United States",
+    "source": "https://commons.wikimedia.org/wiki/File:2012_FIRST_Robotics_Competition_Palmetto_Regional_(7020607867).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    "id": "lab",
+    "program": "Hub",
+    "originalTitle": "MIREA Laboratory Industry 4.0. Digital robotic manufacturing 6",
+    "src": "/photos/visual/lab.webp",
+    "width": 1440,
+    "height": 960,
+    "focus": "46% 48%",
+    "es": {
+      "title": "Laboratorio de robótica",
+      "caption": "Equipo de automatización en el laboratorio de fabricación digital de MIREA."
+    },
+    "en": {
+      "title": "Robotics laboratory",
+      "caption": "Automation equipment in the digital manufacturing laboratory at MIREA."
+    },
+    "author": "Нечаева Лилия Александровна / РТУ МИРЭА",
+    "source": "https://commons.wikimedia.org/wiki/File:MIREA_Laboratory_Industry_4.0._Digital_robotic_manufacturing_6.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "chassis",
+    "program": "Hub",
+    "originalTitle": "Formula Student (53435315633)",
+    "src": "/photos/visual/chassis.webp",
+    "width": 1163,
+    "height": 1550,
+    "focus": "50% 53%",
+    "es": {
+      "title": "Diseñar un monoplaza",
+      "caption": "El interior de un vehículo de Formula Student en Essen en 2023."
+    },
+    "en": {
+      "title": "Designing a race car",
+      "caption": "Inside a Formula Student car on display in Essen in 2023."
+    },
+    "author": "Thomas Vogt",
+    "source": "https://commons.wikimedia.org/wiki/File:Formula_Student_(53435315633).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "id": "hackathon",
+    "program": "Hub",
+    "originalTitle": "Wikimania-hackathon-opening-2019",
+    "src": "/photos/visual/hackathon.webp",
+    "width": 1440,
+    "height": 960,
+    "focus": "50% 52%",
+    "es": {
+      "title": "La primera presentación",
+      "caption": "Apertura del hackatón de Wikimania de 2019."
+    },
+    "en": {
+      "title": "The opening talk",
+      "caption": "Opening session of the Wikimania 2019 hackathon."
+    },
+    "author": "Kaethe17",
+    "source": "https://commons.wikimedia.org/wiki/File:Wikimania-hackathon-opening-2019.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "memory",
+    "program": "Hub",
+    "originalTitle": "AMD3101E",
+    "src": "/photos/visual/memory.webp",
+    "width": 1440,
+    "height": 961,
+    "focus": "50% 55%",
+    "es": {
+      "title": "Dentro de un chip",
+      "caption": "Detalle de una memoria estática AMD de 64 bits."
+    },
+    "en": {
+      "title": "Inside a chip",
+      "caption": "A close look at a 64-bit AMD static memory chip."
+    },
+    "author": "Mister rf",
+    "source": "https://commons.wikimedia.org/wiki/File:AMD3101E.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "pi",
+    "program": "Hub",
+    "originalTitle": "Fuze Powered by Raspberry Pi - Pi Close-Up (14488992088)",
+    "src": "/photos/visual/pi.webp",
+    "width": 1440,
+    "height": 959,
+    "focus": "50% 50%",
+    "es": {
+      "title": "Computación en una placa",
+      "caption": "Una Raspberry Pi conectada a un equipo educativo."
+    },
+    "en": {
+      "title": "Single-board computing",
+      "caption": "A Raspberry Pi connected to an educational kit."
+    },
+    "author": "Gareth Halfacree from Bradford, UK",
+    "source": "https://commons.wikimedia.org/wiki/File:Fuze_Powered_by_Raspberry_Pi_-_Pi_Close-Up_(14488992088).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    "id": "makerspace",
+    "program": "Hub",
+    "originalTitle": "Minchu - MARVEL",
+    "src": "/photos/visual/makerspace.webp",
+    "width": 1440,
+    "height": 1081,
+    "focus": "50% 60%",
+    "es": {
+      "title": "Un espacio para crear",
+      "caption": "Edificio de la antigua biblioteca de UVCE que alberga el taller estudiantil MARVEL."
+    },
+    "en": {
+      "title": "A place to build",
+      "caption": "The former UVCE library building that houses the MARVEL student makerspace."
+    },
+    "author": "Rahul Sandhli Ramesh",
+    "source": "https://commons.wikimedia.org/wiki/File:Minchu_-_MARVEL.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "prototype",
+    "program": "Hub",
+    "originalTitle": "Electronic Badges",
+    "src": "/photos/visual/prototype.webp",
+    "width": 1280,
+    "height": 960,
+    "focus": "52% 52%",
+    "es": {
+      "title": "Diseño de prototipos",
+      "caption": "Credenciales electrónicas de diferentes conferencias de tecnología."
+    },
+    "en": {
+      "title": "Designing prototypes",
+      "caption": "Electronic badges from technology conferences."
+    },
+    "author": "Bas Oort",
+    "source": "https://commons.wikimedia.org/wiki/File:Electronic_Badges.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "workshop",
+    "program": "Hub",
+    "originalTitle": "Koodiesterata ITK 2018 -konferenssi 2018-04-12 Racket",
+    "src": "/photos/visual/workshop.webp",
+    "width": 1440,
+    "height": 1080,
+    "focus": "54% 54%",
+    "es": {
+      "title": "Programar en equipo",
+      "caption": "Docentes en un taller de programación durante la conferencia ITK de 2018."
+    },
+    "en": {
+      "title": "Coding together",
+      "caption": "Teachers at a programming workshop at the 2018 ITK conference."
+    },
+    "author": "Teromakotero",
+    "source": "https://commons.wikimedia.org/wiki/File:Koodiesterata_ITK_2018_-konferenssi_2018-04-12_Racket.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "arena",
+    "program": "Hub",
+    "originalTitle": "FRC field 2025MITVC",
+    "src": "/photos/visual/arena.webp",
+    "width": 1440,
+    "height": 1080,
+    "focus": "50% 54%",
+    "es": {
+      "title": "Diseño del campo de juego",
+      "caption": "Campo de juego de la competencia de robótica FIRST de 2025."
+    },
+    "en": {
+      "title": "Field design",
+      "caption": "A field set up for the 2025 FIRST Robotics Competition."
+    },
+    "author": "Ismart733",
+    "source": "https://commons.wikimedia.org/wiki/File:FRC_field_2025MITVC.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0"
   }
 ]

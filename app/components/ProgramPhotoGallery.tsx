@@ -8,7 +8,7 @@ import { albumFor } from '@/lib/visual-gallery'
 import ProgramPhotoViewer from './ProgramPhotoViewer'
 
 // Spread the last few photos across groups to keep the mosaic height stable.
-// For the current albums this gives 5/4/4/4 and 5/5/4, with no repetitions.
+// Each page contains four or five different images.
 function photoGroups<T>(photos: readonly T[]) {
   const count = Math.ceil(photos.length / 5)
   const base = Math.floor(photos.length / count)

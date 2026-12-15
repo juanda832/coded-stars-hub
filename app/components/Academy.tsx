@@ -1,7 +1,7 @@
 'use client'
 import {SectionPhoto} from './StarPhotography'
 
-import { BookOpen, CalendarDays, ArrowUpRight, UsersRound, ClipboardList, GraduationCap, FolderKanban, Sparkles, ChevronLeft } from 'lucide-react'
+import { BookOpen, CalendarDays, ArrowUpRight, UsersRound, ClipboardList, GraduationCap, FolderKanban, ChevronLeft } from 'lucide-react'
 import Image from 'next/image'
 import dynamic from 'next/dynamic'
 import type { HubData } from '@/lib/types'
@@ -18,7 +18,7 @@ const Projects=dynamic(()=>import('./Projects'),{loading:ModuleLoading})
 const Surveys=dynamic(()=>import('./Surveys'),{loading:ModuleLoading})
 const Mentoring=dynamic(()=>import('./Mentoring'),{loading:ModuleLoading})
 
-const pictures:Partial<Record<string,string>>={Talleres:'printing',Recursos:'rust',Proyectos:'robot'}
+const pictures:Partial<Record<string,string>>={Talleres:'printing',Recursos:'rust',Proyectos:'robot',Generaciones:'makerspace',Encuestas:'prototype',Mentorías:'workshop'}
 const entries=[
   {key:'Talleres',en:'Workshops',icon:CalendarDays,desc:'Actividades, fechas e inscripciones.',english:'Activities, schedules and registrations.'},
   {key:'Recursos',en:'Resources',icon:BookOpen,desc:'Aprende con materiales seleccionados.',english:'Learn with selected educational resources.'},
@@ -37,13 +37,13 @@ export default function Academy({data,zone,view,onView,onReview}:{data:HubData;z
   const destination=allowed.find(entry=>entry.key===view)
   const activeView=destination?.key
   const title=en?'Academy':'Academia'
-  const description=admin?(en?'Manage workshops, projects, resources and student feedback.':'Gestiona talleres, proyectos, recursos y retroalimentación.'):host?(en?'Educational resources and community feedback.':'Recursos educativos y encuestas de la comunidad.'):(en?'Workshops, resources and projects for your growth.':'Talleres, recursos y proyectos para seguir creciendo.')
+  const description=admin?(en?'Manage workshops, projects, resources and student feedback.':'Gestiona talleres, proyectos, recursos y retroalimentación.'):host?(en?'Educational resources and community feedback.':'Recursos educativos y encuestas de la comunidad.'):(en?'Build a prototype, learn to code or find a project to join.':'Diseña un prototipo, aprende a programar o busca un proyecto para sumarte.')
   return <div className="academy-shell">
     {destination ? <div className="academy-back">
       <button className="secondary-button" onClick={()=>onView('')}><ChevronLeft size={17} aria-hidden="true"/>{en?'Academy':'Academia'}</button>
       </div>:<header className={star?'academy-hero academy-illustrated':'academy-hero'}>
-        <div><span className="academy-eyebrow"><Sparkles size={17} aria-hidden="true"/> CODED Stars</span><h1>{title}</h1><p>{description}</p></div>
-        {star ? <SectionPhoto scene="laser" focus="50% 60%" wide/> : <div className="academy-hero-image"><Image src="/photos/tokyo-akihabara-v1.jpg" alt="" fill sizes="(max-width:760px) 1px, 460px"/><a className="academy-credit" href="/photo-credits">{en?'Reference photo':'Foto de referencia'}</a></div>}
+        <div><span className="academy-eyebrow"><GraduationCap size={18} aria-hidden="true"/> CODED Stars</span><h1>{title}</h1><p>{description}</p></div>
+        {star ? <SectionPhoto scene="laser" focus="50% 57%" wide/> : <div className="academy-hero-image"><Image src="/photos/tokyo-akihabara-v1.jpg" alt="" fill sizes="(max-width:760px) 1px, 460px"/><a className="academy-credit" href="/photo-credits">{en?'Reference photo':'Foto de referencia'}</a></div>}
       </header>}
     {!destination&&<>
       <div className="academy-module-grid">{allowed.filter(entry=>entry.key!=='Mentorías'||(demos&&!host)||admin).map(({key,en:english,desc,english:englishDesc,icon:Icon})=><button key={key} className="academy-module" onClick={()=>key==='Mentorías'&&!demos?onReview():onView(key)}>

@@ -1,4 +1,5 @@
 'use client'
+import {SectionPhoto} from './StarPhotography'
 import { uiText } from '@/lib/ui-language'
 import { meetingMeta } from '@/lib/meeting-utils'
 
@@ -60,7 +61,7 @@ export default function PreparationGuide({data,zone,initialProgram,initialMeetin
   const program=meeting?.program||initialProgram||data.profile?.programs[0]||'Orlando'
   function ask(){if(meeting&&isActiveMeeting(meeting))onQuestion(meeting);else onMessages()}
   return <section className="preparation-page preparation-refined">
-    <div className="page-heading"><div><h1>{uiText("Preparar mi participación")}</h1><p>{uiText("Cuenta una experiencia real con tus propias palabras. El anfitrión coordina tu turno.")}</p></div></div>
+    <div className="page-heading"><div><h1>{uiText("Preparar mi participación")}</h1><p>{uiText("Cuenta una experiencia real con tus propias palabras. El anfitrión coordina tu turno.")}</p></div><SectionPhoto scene="hackathon" focus="55% 48%"/></div>
     <section className="preparation-context" aria-label={uiText("Reunión que estoy preparando")}>
       <label className="preparation-meeting-choice"><span>{uiText("Preparación para")}</span><select value={meetingId} onChange={event=>setMeetingId(event.target.value)}><option value="">{uiText("Practicar sin una reunión")}</option>{options.map(item=><option key={item.meeting.id} value={item.meeting.id}>{item.meeting.title.replace(/^JDP · /,'')} · {dateText(item.meeting.startsAt,zone,{day:'numeric',month:'short'})}</option>)}</select></label>
       {meeting&&state?<div className="preparation-context-body"><ProgramArtwork program={meeting.program} photoKey={meeting.id} className="preparation-context-photo"/><div className="preparation-context-copy"><span className={'participation-badge '+state.tone}>{state.label}</span><h2>{meeting.title.replace(/^JDP · /,'')}</h2><p>{meetingMeta(meeting)}{meeting.host&&<><br/>{uiText("Con") + " "}{meeting.host}</>}</p></div><MeetingSchedule meeting={meeting} zone={zone}/><div className="preparation-context-actions"><button className="secondary-button" onClick={()=>onDetails(meeting)}>{uiText("Ver indicaciones") + " "}<ArrowRight size={16}/></button>{isActiveMeeting(meeting)&&<button className="text-link" onClick={()=>onQuestion(meeting)}><MessageCircle size={16}/>{" " + uiText("Preguntar al anfitrión")}</button>}</div></div>:<div className="preparation-general"><Headphones size={25}/><p>{uiText("Puedes practicar sin tener una reunión confirmada.")}</p><button className="text-link" onClick={onExplore}>{uiText("Encontrar una JDP") + " "}<ArrowRight size={16}/></button></div>}

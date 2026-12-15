@@ -1,0 +1,43 @@
+.access-page.access-review .entry-journey.access-story {
+ position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;
+ overflow:hidden;min-width:0;padding:clamp(27px,4vw,78px);gap:36px;background:#14142c;color:white;
+}
+.entry-journey>img{object-fit:cover;z-index:-2}
+.entry-journey::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#100b2acc,transparent 35%,#0c092671 55%,#0a0920f5 100%),linear-gradient(90deg,#0e132640,transparent);z-index:-1}
+.access-page.access-review .entry-journey>.brand{background:none!important;padding:0;display:flex;flex-direction:column;align-items:start;gap:9px;margin:0;filter:brightness(0) invert(1)}
+.access-page.access-review .entry-journey>.brand img{width:150px;max-width:100%;height:auto}
+.access-review .entry-text{margin-top:auto;text-wrap:balance}
+.access-review .entry-text>p{margin:0 0 19px;font:800 clamp(43px,5.1vw,88px)/1.06 'Plus Jakarta Sans',sans-serif;letter-spacing:-.057em;color:#fff}
+.entry-text em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em;color:#f7dbbf}
+.access-review .entry-text>span{display:block;font-size:clamp(16px,1.22vw,19px);line-height:1.55;max-width:31em;color:#f5f3fc}
+.entry-caption,.entry-caption a,.entry-progress,.entry-caption button{display:flex;align-items:center;gap:10px}
+.entry-caption{border-top:1px solid #ffffff40;padding-top:22px}
+.entry-caption a{margin-right:auto;font-size:14px;font-weight:600;color:white;text-decoration:none;min-height:44px;line-height:1.3}
+.entry-caption svg{flex:none}
+.entry-caption a:hover{text-decoration:underline}
+.entry-caption button{width:44px;height:44px;justify-content:center;flex:none;border-radius:50%;color:white;border:1px solid #ffffff80;background:#10132d59;cursor:pointer}
+.entry-caption button:hover{background:#ffffff2b}
+.entry-caption :is(a,button):focus-visible{outline:3px solid #ffe6aa;outline-offset:3px}
+.entry-progress{gap:4px;margin-right:12px}
+.entry-progress span{width:12px;height:3px;border-radius:3px;background:#ffffff5e}
+.entry-progress .current{width:27px;background:white}
+@media(min-width:761px){
+ .access-page.access-review:has(.entry-journey){grid-template-columns:minmax(0,1.16fr) minmax(400px,1fr);background:white}
+ .access-page.access-review:has(.entry-journey) .access-form-side{padding-inline:clamp(26px,4.4vw,90px)}
+}
+@media(max-width:1000px){.entry-progress{display:none}}
+@media(max-width:760px){
+ .access-page.access-review:has(.entry-journey){display:block;padding-top:0}
+ .access-page.access-review .entry-journey.access-story{padding:calc(20px + env(safe-area-inset-top,0px)) 20px 14px;min-height:clamp(182px,25svh,230px);gap:15px}
+ .access-page.access-review .entry-journey>.brand img{width:111px}
+ .entry-journey .entry-text,.access-page.access-review:has(.entry-journey) .access-mobile-brand{display:none}
+ .access-page .entry-caption{margin-top:auto;border:0;padding-top:0;gap:7px}
+ .entry-caption a{font-size:12px}
+ .access-page.access-review:has(.entry-journey) .access-form-side{min-height:0;padding-top:25px}
+ .access-page.access-review:has(.entry-journey) .access-card{margin-top:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .entry-journey>img{animation:entry-photo .38s ease-out both}
+ .entry-progress span{transition:width .24s}
+ @keyframes entry-photo{from{opacity:.7;transform:scale(1.02)} to{opacity:1;transform:none}}
+}

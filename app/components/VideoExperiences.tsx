@@ -7,6 +7,7 @@ import { videoEmbedUrl, type PublicationVideo, type VideoPublication } from '@/l
 import { videoThumbnail } from '@/lib/program-photos'
 import { uiLanguage, uiText } from '@/lib/ui-language'
 import Dialog from './Dialog'
+import {film,topics} from '@/lib/film-guide'
 
 const categories = { experience: 'Experiencias CODED', destination: 'Destinos y programas', story: 'Testimonios de Stars', preparation: 'Preparación para JDP', tutorial: 'Tutoriales del Hub' } as const
 const languages = { es: 'Español', en: 'Inglés', pt: 'Portugués', ja: 'Japonés', other: 'Otro idioma', silent: 'Sin audio hablado', unknown: 'Idioma sin verificar' } as const
@@ -83,12 +84,18 @@ function VimeoPlayer({ url, title }: { url: string; title: string }) {
 export function VideoDialog({ post, onClose }: { post: VideoPublication; onClose: () => void }) {
   const [loaded, setLoaded] = useState(false)
   const { video } = post, title = titleFor(post)
+  const en = uiLanguage()==='en'
+  const guide = film(post)
   const description = uiLanguage() === 'en' ? video.englishDescription || post.body : post.body
   const embed = videoEmbedUrl(video.source, video.embed)
   return <Dialog title={title} onClose={onClose} className="experience-video-dialog">
     <p>{description}</p>
+    {guide && <div className="film-still">
+      <Image src={'/photos/visual/'+guide.scene+'.webp'} alt="" fill sizes="(max-width:700px) 90vw, 650px"/>
+      <a href={'/photo-credits#'+guide.scene} target="_blank" rel="noopener noreferrer">{en?'Reference photo':'Foto de referencia'}</a>
+    </div>}
     <p className="video-source">{video.attribution} · {uiText(video.origin === 'coded' ? 'Canal oficial de CODED' : 'Referencia externa')}</p>
-    <p className="video-source">{languageLabel(video.language)} · {captionsLabel(video.captions)}</p>
+    <p className="video-source">{video.language!=='unknown'&&languageLabel(video.language)+' · '}{captionsLabel(video.captions)}{guide?.auto&&(en?' (automatic)':' (automáticos)')}</p>
     {embed && (loaded ? <VimeoPlayer url={embed} title={title}/> : <div className="video-consent">
       <p>{uiText('Al cargar el reproductor, te conectarás con Vimeo.')}</p>
       <button className="primary" onClick={() => setLoaded(true)}><Play size={17} aria-hidden="true"/> {uiText('Cargar reproductor')}</button>
@@ -109,7 +116,8 @@ export default function VideoExperiences({ videos, heading = 'Videos de este pro
     <h3 id={titleId}>{uiText(heading)}</h3>
     <div className="destination-video-grid">
       {videos.map(post => {
-        const photo = videoThumbnail(post.video.thumbnail)
+        const guide=film(post)
+        const photo = guide ? {src:'/photos/visual/'+guide.scene+'.webp',focus:'50% 50%'} : videoThumbnail(post.video.thumbnail)
         return <button type="button" className="destination-video-card" key={post.id} onClick={() => setSelectedId(post.id)}>
           <span className="destination-video-image">
             {photo && <Image src={photo.src} alt="" fill loading="lazy" sizes="(max-width: 700px) 90vw, (max-width: 1100px) 40vw, 360px" style={{ objectPosition: photo.focus }} />}
@@ -117,9 +125,9 @@ export default function VideoExperiences({ videos, heading = 'Videos de este pro
             {post.video.duration && <span className="video-duration">{videoTime(post.video.duration)}</span>}
           </span>
           <span className="destination-video-copy">
-            <span className="video-card-kicker"><Clapperboard size={15} aria-hidden="true"/> {categoryLabel(post.video.category)}</span>
+            <span className="video-card-kicker"><Clapperboard size={15} aria-hidden="true"/> {guide?topics[guide.topic][uiLanguage()==='en'?1:0]:categoryLabel(post.video.category)}</span>
             <strong>{titleFor(post)}</strong>
-            <span>{post.video.attribution}</span>
+            <span>{post.video.attribution} {post.video.captions!=='unknown' && post.video.captions!=='none'&&<small className="film-cc">CC {post.video.captions.toUpperCase()}{guide?.auto?' · Auto':''}</small>}</span>
           </span>
         </button>
       })}

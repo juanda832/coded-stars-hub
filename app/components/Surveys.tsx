@@ -1,4 +1,5 @@
 'use client'
+import {SectionPhoto} from './StarPhotography'
 import {workspaceFetch} from '@/lib/workspace-fetch'
 
 import { useCallback, useEffect, useState } from 'react'
@@ -185,7 +186,7 @@ export default function Surveys({ role }: { role: Role }) {
     void save({ action, id: item.id, version: item.version })
   }
   return <div className="survey-page">
-    <header className="survey-banner"><div className="survey-mark"><ClipboardList size={22}/></div><div><h1>{t('heading')}</h1><p>{t(admin ? 'subheading' : 'starIntro')}</p></div><div className="survey-actions">
+    <header className="survey-banner">{role==='star'&&<SectionPhoto scene="prototype"/>}<div className="survey-mark"><ClipboardList size={22}/></div><div><h1>{t('heading')}</h1><p>{t(admin ? 'subheading' : 'starIntro')}</p></div><div className="survey-actions">
       {admin && <button type="button" className="primary" onClick={() => {setError('');setEditor('new')}}><Plus size={17}/>{t('create')}</button>}
       <button type="button" className="secondary-button" onClick={() => void refresh()}><RefreshCw size={16}/>{t('refresh')}</button>
     </div></header>

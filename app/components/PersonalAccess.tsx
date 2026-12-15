@@ -4,14 +4,14 @@ import {Suspense} from 'react'
 import {SignIn,useClerk,useUser} from '@clerk/nextjs'
 import Brand from './Brand'
 import {teamWorkspaceEnabled} from '@/lib/workspace-mode'
-import {CommunityArtwork} from './HubArtwork'
+import AccessJourney from './AccessJourney'
 
 export default function PersonalAccess({onRetry,signInPage=false}:{onRetry:()=>void;signInPage?:boolean}){
  const {isLoaded,isSignedIn}=useUser()
  const {signOut}=useClerk()
  const uiText = useAccessCopy()
  return <div className="access-page access-review">
-  <section className="access-story"><Brand/><div className="access-story-copy"><p className="access-display-title">{uiText("Tu espacio")}<br/>{uiText("en CODED.")}</p><p>{uiText("Agenda, solicitudes y seguimiento de las Jornadas de Padres.")}</p><CommunityArtwork className="access-community-art"/></div><p className="access-footnote">{teamWorkspaceEnabled()?uiText("CODED Stars Hub · Equipo"):uiText("CODED Stars Hub · Beta con datos de prueba")}</p></section>
+  <AccessJourney/>
   <main className="access-form-side"><div className="access-card personal-access-card"><div className="access-mobile-brand"><Brand/></div>
    {isLoaded&&isSignedIn?<>
     <h1>{uiText("Revisa tu acceso")}</h1><p>{uiText("Tu sesión está iniciada, pero todavía no pudimos habilitar tu espacio. Verifica que estés usando el correo de tu cuenta.")}</p>

@@ -14,7 +14,7 @@ export function destinationCover(program: ExperienceProgram, english: boolean) {
   return { ...cover, src: '/photos/visual/' + cover.id + '.webp', place: english ? cover.en : cover.es }
 }
 
-export function albumSize(program: string) {
-  // Seven additional photographs per destination. Checked against the catalog in tests.
-  return photosFor(program).length + (Object.hasOwn(covers, program) ? 7 : 0)
+const additions:Record<string,number> = {Orlando:16,Tokyo:14,London:13}
+export function albumSize(program:string) {
+  return photosFor(program).length + (Object.hasOwn(additions,program) ? additions[program] : 0)
 }

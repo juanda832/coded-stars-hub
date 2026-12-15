@@ -24,7 +24,7 @@ test('All new photos have a unique source, bilingual description and linked lice
     sources.add(photo.source)
   }
   for(const program of ['Orlando','Tokyo','London']) {
-    assert.equal(photos.filter(p=>p.program===program).length,7)
+    assert.equal(photos.filter(p=>p.program===program).length, {Orlando:16,Tokyo:14,London:13}[program])
   }
 })
 

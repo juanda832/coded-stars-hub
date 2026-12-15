@@ -47,7 +47,7 @@ test('keeps permission notes outside the reader response and preserves initial p
   assert.equal(videoForAudience(first,false).video.permissionConfirmed,undefined)
   assert.equal(videoForAudience(first,true).video.permission,first.video.permission)
   assert.equal(new Set(editorialVideos.map(post => post.id)).size,editorialVideos.length)
-  assert.deepEqual(new Set(editorialVideos.map(post => post.video.program)),new Set(['Orlando','London','Tokyo']))
+  assert.deepEqual(new Set(editorialVideos.map(post => post.video.program)),new Set(['Orlando','London','Tokyo','']))
   for (const post of editorialVideos) assert.equal(videoEmbedUrl(post.video.source,post.video.embed),undefined)
 })
 

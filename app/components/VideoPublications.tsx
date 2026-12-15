@@ -5,7 +5,9 @@ import { Clapperboard, Eye, Pencil, Plus } from 'lucide-react'
 import { parseVideoSource, videoCategories, videoLanguages, videoPrograms, type VideoPublication } from '@/lib/audiovisual'
 import { photoCollections } from '@/lib/program-photos'
 import { programName } from '@/lib/program-labels'
-import { uiText } from '@/lib/ui-language'
+import VideoExperiences from './VideoExperiences'
+import {film,topics} from '@/lib/film-guide'
+import { uiLanguage, uiText } from '@/lib/ui-language'
 import type { HubData, Publication } from '@/lib/types'
 import type { HubAction } from './StarExperience'
 import Dialog from './Dialog'
@@ -102,8 +104,11 @@ export default function VideoPublications({ videos, role, busy, error, action, o
   const [previewId, setPreviewId] = useState<string | null>(null)
   const [state, setState] = useState<Publication['status']>('published')
   const [category, setCategory] = useState('')
+  const [topic,setTopic] = useState('')
+  const [program,setProgram] = useState('')
+  const en=uiLanguage()==='en'
   const admin = role === 'admin'
-  const visible = videos.filter(post => post.status === state && (!category || post.video.category === category))
+  const visible = videos.filter(post => post.status === state && (!program || post.video.program===program) && (!topic || film(post)?.topic===topic) && (!category || post.video.category === category))
   const preview = visible.find(post => post.id === previewId)
   useEffect(() => { if (previewId && !preview) setPreviewId(null) }, [previewId, preview])
   return <section className="video-publications" aria-labelledby="video-publications-heading">
@@ -114,12 +119,21 @@ export default function VideoPublications({ videos, role, busy, error, action, o
       {admin && <label>{uiText('Estado del video')}<select value={state} onChange={event => setState(event.target.value as Publication['status'])}>
         {(['published', 'draft', 'archived'] as const).map(value => <option key={value} value={value}>{statusLabel(value)}</option>)}
       </select></label>}
+      <label>{en?'Destination':'Destino'}<select value={program} onChange={e=>setProgram(e.target.value)}>
+        <option value="">{en?'All destinations':'Todos los destinos'}</option>
+        {videoPrograms.map(key=><option key={key} value={key}>{programName(key)}</option>)}
+      </select></label>
+      <label>{en?'Topic':'Tema'}<select value={topic} onChange={e=>setTopic(e.target.value)}>
+        <option value="">{en?'All topics':'Todos los temas'}</option>
+        {Object.entries(topics).filter(([key])=>videos.some(post=>post.status===state&&film(post)?.topic===key)).map(([key,label])=><option key={key} value={key}>{label[en?1:0]}</option>)}
+      </select></label>
       <label>{uiText('Categoría')}<select value={category} onChange={event => setCategory(event.target.value)}>
         <option value="">{uiText('Todas las categorías')}</option>
         {videoCategories.map(value => <option key={value} value={value}>{categoryLabel(value)}</option>)}
       </select></label>
     </div>
-    {visible.length ? <ul className="video-management-list">{visible.map(post => <li key={post.id}>
+    {(category||topic||program)&&<button className="text-link" onClick={()=>{setCategory('');setTopic('');setProgram('')}}>{en?'Clear filters':'Quitar filtros'}</button>}
+    {visible.length && role==='star' ? <VideoExperiences videos={visible} heading={en?'Explore the collection':'Explora la colección'}/> : visible.length ? <ul className="video-management-list">{visible.map(post => <li key={post.id}>
       <Clapperboard size={21} aria-hidden="true"/>
       <div><strong>{titleFor(post)}</strong><small>{[categoryLabel(post.video.category), post.video.program && programName(post.video.program), post.video.attribution].filter(Boolean).join(' · ')}</small>
         {admin && <small>{uiText('Posición')} {post.video.order}{post.video.featured && (' · ' + uiText('Destacado'))}</small>}
@@ -130,6 +144,6 @@ export default function VideoPublications({ videos, role, busy, error, action, o
       </div>
     </li>)}</ul> : <p className="video-source">{uiText('No hay videos en esta vista.')}</p>}
     {preview && <VideoDialog key={preview.video.source.url + String(preview.video.embed)} post={preview} onClose={() => setPreviewId(null)}/>}
-    {editor && <VideoEditor post={editor === 'new' ? undefined : editor} busy={busy} error={error} action={action} onSaved={status => { setState(status); setCategory('') }} onClose={() => { setEditor(null); onClearError() }}/>}
+    {editor && <VideoEditor post={editor === 'new' ? undefined : editor} busy={busy} error={error} action={action} onSaved={status => { setState(status); setCategory(''); setTopic(''); setProgram('') }} onClose={() => { setEditor(null); onClearError() }}/>}
   </section>
 }

@@ -72,6 +72,11 @@ export default function StaffHome({data,zone,onNavigate,onMeeting,onCreate,onRev
   <div className="home-agenda-calm"><CalendarDays size={19} aria-hidden="true"/><span>{uiText("No hay reuniones próximas")}</span><button className="text-link" onClick={()=>onNavigate('Reuniones')}>{uiText("Ver agenda")}<ArrowRight size={16} aria-hidden="true"/></button></div>
  return <section className="staff-home staff-home-focused staff-review-home">
   <div className="page-heading"><div><h1>{uiText("Hola,") + " "}{data.user.name.split(' ')[0]}.</h1><p>{admin?uiText("Resumen del equipo"):uiText("Tus reuniones y pendientes")}</p></div>{admin?<button className="primary" onClick={onCreate}><Plus size={18}/>{" " + uiText("Nueva reunión")}</button>:<button className="primary" onClick={onStartHandoff}><CalendarDays size={18}/>{" " + uiText("Enviar una JDP")}</button>}</div>
+  <nav className="staff-overview" aria-label={en?'Upcoming schedule':'Resumen de agenda'}>
+   <button type="button" onClick={()=>onNavigate('Reuniones')}><CalendarDays size={18}/><span>{en?'Upcoming JDPs':'Próximas JDP'}</span><b>{upcoming.length}</b></button>
+   <button type="button" onClick={()=>onNavigate(admin?'Solicitudes':'Participante')}><Users size={18}/><span>{en?'With a confirmed Star':'Con Star confirmado'}</span><b>{upcoming.length-unassigned.length}</b></button>
+   <button type="button" onClick={()=>onNavigate(admin?'Seguimiento':'Resultados')}><ClipboardCheck size={18}/><span>{en?'Reports to check':'Informes pendientes'}</span><b>{results.length}</b></button>
+  </nav>
   {!admin&&nextCard}
   <TaskGroup urgent title={en?'Needs attention':'Necesita atención'} tasks={urgent}/>
   <TaskGroup title={admin?(en?'Coordination tasks':'Pendientes de coordinación'):(en?'Your next steps':'Tus próximos pasos')} tasks={regular}/>

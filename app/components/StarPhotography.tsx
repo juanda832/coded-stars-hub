@@ -22,11 +22,12 @@ export function StarCover({program, photoKey}:{program:string;photoKey:string}) 
   </div>
 }
 
-type Scene = 'electronics'|'formula'|'hive'|'orbit'|'ontario'|'laser'|'sunrise'|'rowing'|'summit'|'chip'|'la-silla'
+type Scene = 'crew-three'|'skytree'|'thames'|'makerspace'|'lab'|'memory'|'prototype'|'engineer'|'hackathon'|'compute'|'robot-control'|'workshop'|'chassis'|'alma'|'pi'|'rust'|'arena'|'sakura'|'electronics'|'formula'|'hive'|'orbit'|'ontario'|'laser'|'sunrise'|'rowing'|'summit'|'chip'|'la-silla'
 export function SectionPhoto({scene, focus='center', wide=false}:{scene:Scene;focus?:string;wide?:boolean}) {
   const en = uiLanguage() === 'en'
   const labels:Partial<Record<Scene,string>> = {
-    'la-silla':'ESO/P. Horálek',
+    'la-silla':'ESO/P. Horálek',alma:'ALMA · ESO/B. Tafreshi',engineer:'NASA / Ben Smegelsky',
+    hackathon:'Wikimania 2019',workshop:'ITK 2018',arena:'FIRST · 2025',chassis:'Formula Student 2023',
     orbit:'NASA · STS-116',
     sunrise:'NASA / Troy Cryder',
     rowing:en?'Rowing near Oxford':'Remo cerca de Oxford',
@@ -44,7 +45,7 @@ export function SectionPhoto({scene, focus='center', wide=false}:{scene:Scene;fo
   </div>
 }
 
-const guideScenes = ['rowing','chip','summit','sunrise'] as const
+const guideScenes = ['rowing','sakura','prototype','sunrise'] as const
 export function GuidePhoto({step}:{step:number}) {
   return <SectionPhoto wide scene={guideScenes[step]} focus={step===3?'50% 57%':'center'}/>
 }
