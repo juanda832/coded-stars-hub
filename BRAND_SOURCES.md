@@ -12,3 +12,9 @@ La hoja de estilos declara el color principal `#34007F`, el secundario `#0F033D`
 ## Tipografías de la interfaz
 
 DM Sans y Plus Jakarta Sans se sirven desde el Hub en formato WOFF2. Los archivos por subconjunto conservan los pesos usados por la interfaz. Las licencias SIL Open Font License se incluyen junto a los archivos. [DM Sans en Google Fonts](https://github.com/google/fonts/tree/main/ofl/dmsans) · [Plus Jakarta Sans en Google Fonts](https://github.com/google/fonts/tree/main/ofl/plusjakartasans)
+
+## Después del viaje / After the trip
+
+- [Natural Earth, 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) · [Public domain](https://www.naturalearthdata.com/about/terms-of-use/). Simplified coastlines rendered as a dotted equirectangular SVG. Markers are approximate program city centres and have no relationship to student locations.
+- [Orlando retrospective](https://codingeducation.us/behind-the-scenes-how-coded-transforms-an-orlando-experience-into-an-unforgettable-memory/) and [The Magic of Coded](https://codingeducation.us/the-magic-of-coded-what-makes-our-programs-so-special/) are publication milestones, not the founding dates of CODED or its student community.
+- [Orlando](https://codingeducation.us/about-our-programs/), [Europe](https://codingeducation.us/program/europe-steam-league-2027/) and [Tokyo](https://codingeducation.us/program/tokyo-steam-championship/) inspire prompts. Programs vary by edition. All photographs use the existing reference catalog and credits. These descriptions do not imply attendance, an approved pilot or institutional endorsement.

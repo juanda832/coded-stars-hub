@@ -29,3 +29,13 @@
 .institutional-tabs button{min-height:44px}
 .institutional-tabs button[aria-pressed=true]{background:#eee5fa;border-color:#8a62c8;color:#482471;font-weight:750}
 .institutional-tabs button:focus-visible{outline:3px solid #7143b5;outline-offset:2px}
+.period-breakdown{background:#201838;color:#fff;border-radius:17px;padding:20px clamp(16px,3vw,30px);margin:20px 0}
+.period-breakdown>div:first-child{display:flex;gap:6px;flex-wrap:wrap}
+.period-breakdown button{min-height:44px;font-weight:670;font-size:14px;color:#fff;border:1px solid #69598b;padding:7px 12px;background:none;border-radius:9px}
+.period-breakdown button[aria-pressed=true]{background:#f7f2ff;border-color:transparent;color:#342056}
+.period-breakdown button:focus-visible{outline:3px solid #ffdeac;outline-offset:2px}
+.period-breakdown b{display:block;font-size:26px;margin:16px 0 4px;line-height:1.18;color:#fff}
+.period-breakdown progress{width:100%;accent-color:#e3c7ff;height:11px}
+.period-breakdown p{color:white;margin:10px 0 5px;line-height:1.45}
+.period-breakdown small{color:#ddd3f7}
+@media print{.period-breakdown{display:none}}

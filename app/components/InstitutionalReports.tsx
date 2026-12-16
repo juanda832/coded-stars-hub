@@ -21,7 +21,7 @@ function reportSections(report: Report):ReportSection[]{
   return [
     {title:['Uso y valor del piloto','Pilot use and value'],items:[
       metric(['Stars distintos con solicitud','Unique Stars who applied'],pilot.applicants,undefined,['Uso: candidatos registrados en JDP de la cohorte; no usuarios activos totales.','Use: applicants recorded in the JDP cohort; not total active users.']),
-      metric(['Confirmaciones vigentes de JDP','Current JDP confirmations'],pilot.confirmations),
+      metric(['Confirmaciones vigentes de JDP','Current JDP confirmations'],pilot.confirmations,j.planned-j.cancelled),
       metric(['Testimonios reportados','Reported testimonies'],pilot.testimonies,undefined,['Valor: resultado reportado por un Star asignado; no implica que todas las JDP se hayan realizado.','Value: outcome reported by an assigned Star; does not imply that all JDPs were held.']),
       metric(['Asistencias registradas a talleres','Recorded workshop attendance'],pilot.workshopAttendance),
       metric(['Participantes en proyectos activos','Participants in active projects'],pilot.projectParticipants,undefined,['Stock al consultar; no es participación única en el período.','Current stock; not unique participation during the period.']),
@@ -38,7 +38,7 @@ function reportSections(report: Report):ReportSection[]{
       metric(['Realización sin información','Meeting outcome unknown'],j.missingHeld,j.reportable),
       metric(['Solicitudes de la cohorte','Applications for the cohort'],j.applications),
       metric(['Stars que solicitaron','Stars who applied'],j.uniqueApplicants),
-      metric(['Confirmaciones vigentes','Current confirmations'],j.confirmations,j.planned),
+      metric(['Confirmaciones vigentes','Current confirmations'],j.confirmations,j.planned-j.cancelled,['Se excluyen las JDP canceladas.','Cancelled JDPs are excluded.']),
       metric(['Asistencias reportadas por Star','Attendance reported by Star'],j.reportedAttending,j.closedAssigned),
       metric(['Ausencias reportadas por Star','Absences reported by Star'],j.reportedAbsent,j.closedAssigned),
       metric(['Testimonios reportados','Testimonies reported'],j.reportedTestimony,j.closedAssigned),
@@ -46,7 +46,7 @@ function reportSections(report: Report):ReportSection[]{
       metric(['Terminadas con Star sin respuesta','Ended with no Star report'],j.missingStarReports,j.closedAssigned),
       metric(['JDP con dificultades registradas','JDPs with reported issues'],j.incidents,j.planned),
       metric(['Reconfirmaciones observadas','Observed reconfirmations'],j.repeatedConfirmations,undefined,['Avisos de asignación repetidos; pueden incluir al mismo Star.','Repeated assignment notices may include the same Star.']),
-      metric(['Mediana hasta confirmar (min)','Median time to confirmation (min)'],j.medianConfirmationMinutes,j.timedConfirmations,['Base: confirmaciones vigentes con ambas fechas.','Base: current confirmations with both timestamps.']),
+      metric(['Mediana de solicitud a confirmación (min)','Median from application to confirmation (min)'],j.medianConfirmationMinutes,j.timedConfirmations,['Tiempo transcurrido. Solo confirmaciones vigentes con ambas fechas.','Elapsed time for current confirmations with both timestamps.']),
     ]},
     {title:['Talleres y actividades','Workshops and activities'],items:[
       metric(['Actividades en el período','Activities in period'],a.scheduled),
@@ -154,6 +154,7 @@ export default function InstitutionalReports(){
     {report&&<>
       <div className="institutional-export"><p>{report.period.from} — {report.period.to} · UTC</p><button className="secondary-button" onClick={download}><Download size={17} aria-hidden="true"/>CSV</button><button className="secondary-button" onClick={print}><Printer size={17} aria-hidden="true"/> {t('Imprimir / PDF','Print / PDF')}</button></div>
       <p className="institutional-note">{caveat}</p>
+      <Coverage j={report.jdp} en={en}/>
       <div className="institutional-grid">{sections.map((group,index)=><section className="institutional-section" key={index}><h3>{choose(group.title,en)}</h3>
         <dl>{group.items.map((item,i)=><div className="institutional-metric" key={i}><dt>{choose(item.label,en)}{item.detail&&<small>{choose(item.detail,en)}</small>}</dt><dd>{item.value===null?missing:item.value}{item.base!==undefined&&<small>{' / '+item.base}</small>}</dd></div>)}</dl>
       </section>)}</div>
@@ -161,4 +162,24 @@ export default function InstitutionalReports(){
       <p className="institutional-note">{t('Fuentes: reuniones, solicitudes, reportes, avisos de asignación, talleres, generaciones, oportunidades, entradas compartidas verificadas, proyectos, recursos y encuestas. Se omiten desgloses de generaciones con menos de cinco membresías.','Sources: meetings, applications, reports, assignment notices, workshops, generations, opportunities, verified shared entries, projects, resources and surveys. Cohorts with fewer than five members are not broken down.')}</p>
     </>}
   </div>
+}
+
+function Coverage({j,en}:{j:Report['jdp'];en:boolean}){
+ const [view,setView]=useState(0)
+ const options=en?['Coverage','Attendance','Speaking slots']:['Cobertura','Asistencia','Turnos']
+ const rows=[
+  [j.confirmations,j.planned-j.cancelled,en?'JDPs with a confirmed Star. Cancelled meetings are excluded.':'JDP con Star confirmado. Se excluyen las canceladas.'],
+  [j.reportedAttending,j.closedAssigned,en?'Stars who reported joining, out of ended JDPs with an assignment.':'Asistencias reportadas por el Star sobre las JDP terminadas con asignación.'],
+  [j.reportedNoTurn,j.reportedAttending,en?'Stars who joined but were not invited to speak, out of reported attendances.':'Stars que entraron sin recibir turno, sobre las asistencias reportadas.']
+ ] as const
+ const [count,total,explanation]=rows[view]
+ return <section className="period-breakdown" aria-label={en?'Meeting indicators':'Indicadores de reuniones'}>
+  <div>{options.map((s,i)=><button key={s} type="button" aria-pressed={view===i} onClick={()=>setView(i)}>{s}</button>)}</div>
+  <div aria-live="polite" aria-atomic="true">
+   <b>{total?count+' / '+total:en?'No eligible meetings':'Sin casos para calcular'}</b>
+   {total>0&&<progress max={total} value={count} aria-label={options[view]}/>}
+   <p>{explanation}</p>
+   <small>{view===0?(en?'Cancelled':'Canceladas')+' · '+j.cancelled:(en?'Missing Star reports':'Informes de Stars pendientes')+' · '+j.missingStarReports}</small>
+  </div>
+ </section>
 }

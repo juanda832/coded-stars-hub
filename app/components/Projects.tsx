@@ -1,4 +1,6 @@
 'use client'
+import Image from 'next/image'
+import {projectPhotos} from '@/lib/star-atlas'
 import {SectionPhoto} from './StarPhotography'
 import {workspaceFetch} from '@/lib/workspace-fetch'
 import {useContext,useEffect,useRef,useState,type FormEvent} from 'react'
@@ -216,6 +218,7 @@ export default function Projects({data}:{data:HubData}){
   {error&&!current&&!editor&&<p role="alert" className="academy-error">{reason(error,t)} <button className="text-link" onClick={()=>setReload(x=>x+1)}>{t('Reintentar','Retry')}</button></p>}
   {loading?<p role="status">{t('Cargando proyectos…','Loading projects…')}</p>:!visible.length?<div className="academy-empty"><Users size={32}/><h2>{t('No hay proyectos disponibles','No projects available')}</h2><p>{admin?t('Crea un borrador cuando exista un proyecto autorizado.','Create a draft when an authorized project exists.'):t('Cuando coordinación publique proyectos, podrás consultarlos aquí.','When coordination publishes projects, you will find them here.')}</p>{!admin&&(query||category||status)&&<button className="secondary-button" onClick={()=>{setPage(1);setStatus('');setCategory('');setQuery('')}}>{t('Limpiar filtros','Clear filters')}</button>}</div>:<><div className="academy-grid" id="projects-cards">
    {pageItems.map(item=><article className="academy-card" key={item.id}>
+    {star&&<div className="project-category-image"><Image src={'/photos/visual/'+projectPhotos[item.category]+'.webp'} fill loading="lazy" sizes="(max-width:700px) 90vw, 410px" alt=""/><span>{t('Foto de referencia','Reference photo')}</span></div>}
     <div className="academy-badges"><span>{label(item.category,t)}</span><span>{label(item.status,t)}</span>{item.joined&&<span>{t('Mi proyecto','My project')}</span>}{item.myInterest&&!item.joined&&<span>{label(item.myInterest,t)}</span>}</div>
     <h2>{show(item.title,item.englishTitle,language)}</h2><p>{show(item.objective,item.englishObjective,language)}</p>
     <div className="project-card-info"><CalendarDays size={17}/><span>{fmt(item.startDate,language==='en')} – {fmt(item.dueDate,language==='en')}</span></div>

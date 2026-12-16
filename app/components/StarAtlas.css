@@ -1,0 +1,47 @@
+dialog.friendly-dialog.star-atlas{width:min(960px,96vw);max-width:96vw;max-height:92dvh;border-radius:24px}
+.star-atlas .dialog-inner{padding:26px 30px 28px}
+.star-atlas h2{margin:0 38px 4px 0;font-size:clamp(23px,3.5vw,33px);letter-spacing:-.045em}
+.star-atlas .atlas-sub{margin:0 0 20px;font-size:15px;line-height:1.45}
+.atlas-pair{display:grid;grid-template-columns:1.24fr 1fr;overflow:hidden;border-radius:18px}
+.atlas-globe,.atlas-inspiration{position:relative;isolation:isolate;color:white;min-width:0}
+.atlas-globe{display:grid;align-items:center;min-height:310px;background:radial-gradient(ellipse at 35% 35%,#382567,#13142f 83%)}
+.atlas-chart{aspect-ratio:2;position:relative;background:url('/destinations.svg') no-repeat center/contain;width:100%}
+.atlas-chart button{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:44px;height:44px;background:none;border:none;border-radius:50%;padding:0}
+.atlas-chart button::before{content:'';width:11px;height:11px;border:2px solid #19112f;background:#fff;border-radius:50%;box-shadow:0 0 0 5px #e0ddff36}
+.atlas-chart button span{position:absolute;top:85%;color:white;background:#170f33e8;line-height:1.2;font-weight:700;font-size:13px;padding:6px 10px;border-radius:7px}
+.atlas-chart button[aria-pressed=true]::before{background:#ffda93;box-shadow:0 0 0 6px #ffc46450}
+.atlas-chart button[aria-pressed=true] span{background:#ffda93;color:#1c1432}
+.atlas-chart [data-stop=London] span{top:auto;bottom:85%}
+.atlas-chart [data-stop=Tokyo] span{right:0}
+.atlas-globe small{position:absolute;bottom:12px;left:15px;display:flex;align-items:center;gap:7px;color:#e5def8;font-size:12px}
+.atlas-inspiration{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:70px 23px 18px;background:#15142b}
+.atlas-inspiration img{object-fit:cover;z-index:-2}
+.atlas-inspiration:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#10102336,#111229bd 25%,#0e1026fa)}
+.star-atlas .atlas-inspiration :is(p,h3,a,small){color:white;text-align:left}
+.star-atlas .atlas-inspiration h3{font-size:clamp(21px,2.1vw,26px);line-height:1.18;letter-spacing:-.04em;margin:6px 0}
+.star-atlas .atlas-inspiration p{font-size:15px;line-height:1.4;margin:3px 0}
+.star-atlas a,.atlas-story button{display:inline-flex;gap:6px;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-weight:650;font-size:14px}
+.atlas-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}
+.atlas-steps button{display:flex;align-items:center;gap:10px;text-align:left;font-size:14px;font-weight:680;line-height:1.3;color:#392266;background:#f4efff;min-height:60px;padding:10px 14px;border:1px solid #e4d9fb;border-radius:12px}
+.atlas-steps button svg{color:#6940b2;width:19px;flex-shrink:0}
+.atlas-steps button svg:last-child{margin-left:auto;width:16px}
+.atlas-steps button:hover{background:#e9dffc}
+.atlas-story summary{cursor:pointer;font-weight:700;line-height:1.4;padding:14px 0}
+.atlas-story ol{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;list-style:none;margin:5px 0;padding:0}
+.atlas-story li{border-top:2px solid #a782de;padding-top:12px;line-height:1.5;font-size:14px}
+.atlas-story p{margin:6px 0}
+.atlas-story>div{display:flex;flex-wrap:wrap;gap:8px 22px}
+.atlas-story button{background:none;border:0;color:inherit;padding:0}
+.atlas-globe button:focus-visible,.atlas-inspiration a:focus-visible{outline:3px solid #fbe291;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.atlas-inspiration img{animation:atlas-show .35s ease-out}.atlas-steps button{transition:background-color .16s ease}@keyframes atlas-show{from{opacity:.5}to{opacity:1}}}
+@media(max-width:720px){
+ .star-atlas .dialog-inner{padding:18px 15px 20px}
+ .atlas-pair,.atlas-steps,.atlas-story ol{grid-template-columns:1fr}
+ .atlas-globe{min-height:188px}
+ .atlas-chart{max-width:430px;margin:0 auto}
+ .atlas-globe small{bottom:5px;font-size:11px;left:10px}
+ .atlas-chart button span{font-size:12px}
+ .atlas-inspiration{padding:36px 16px 8px}
+ .atlas-steps button{min-height:48px}
+ .atlas-steps{gap:6px}
+}

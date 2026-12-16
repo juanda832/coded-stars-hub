@@ -1,9 +1,9 @@
 'use client'
 import JourneyCover from './JourneyCover'
-import { uiText } from '@/lib/ui-language'
+import { uiLanguage,uiText } from '@/lib/ui-language'
 
 import { useId, useState } from 'react'
-import { ArrowRight, Check, Lightbulb } from 'lucide-react'
+import { ArrowRight, Check, Lightbulb,MapPinned } from 'lucide-react'
 import type { VideoPublication } from '@/lib/audiovisual'
 import VideoExperiences from './VideoExperiences'
 import type { Meeting } from '@/lib/types'
@@ -12,13 +12,13 @@ import { orlandoStoryTopics } from '@/lib/orlando'
 import { experienceFor, programExperiences, type ExperienceProgram } from '@/lib/program-experiences'
 import DeferredAlbum from './DeferredAlbum'
 
-export default function ExperienceSpotlight({meetings,videos,onMeeting,onExplore,onPreparation,initialProgram}:{initialProgram?:ExperienceProgram;meetings:Meeting[];videos:VideoPublication[];onMeeting:(meeting:Meeting)=>void;onExplore:()=>void;onPreparation:(program?:string)=>void}) {
+export default function ExperienceSpotlight({meetings,videos,onMeeting,onExplore,onPreparation,initialProgram,onAtlas}:{onAtlas:(id:ExperienceProgram)=>void;initialProgram?:ExperienceProgram;meetings:Meeting[];videos:VideoPublication[];onMeeting:(meeting:Meeting)=>void;onExplore:()=>void;onPreparation:(program?:string)=>void}) {
   const [program,setProgram]=useState<ExperienceProgram>(initialProgram??'Orlando'),[topicIndex,setTopicIndex]=useState(0)
   const id=useId(),experience=experienceFor(program)
   const clips=videos.filter(post=>post.status==='published'&&post.video.program===program)
   const next=meetings.filter(meeting=>meeting.program===program&&isActiveMeeting(meeting)).sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt))[0]
   return <section className="experience-spotlight" aria-labelledby={id}>
-    <div className="section-heading"><div><h2 id={id}>{uiText("Revive tu experiencia")}</h2></div><span className="experience-section-note">{uiText("Fotos e ideas para tu testimonio.")}</span></div>
+    <div className="section-heading"><div><h2 id={id}>{uiText("Revive tu experiencia")}</h2></div><button type="button" className="text-link atlas-open" aria-haspopup="dialog" onClick={()=>onAtlas(program)}><MapPinned aria-hidden size={17}/>{uiLanguage()==='en'?'Open map':'Ver mapa'}</button></div>
     <div className="experience-programs" aria-label={uiText("Explorar experiencias por programa")}>{programExperiences.map(item=><button key={item.id} aria-pressed={program===item.id} aria-controls={id+'-content'} onClick={()=>{setProgram(item.id);setTopicIndex(0)}}>{uiText(item.label)}{program===item.id&&<Check size={14}/>}</button>)}</div>
     <div id={id+'-content'}>
       <JourneyCover key={'scene-'+program} program={program} videos={clips}/>

@@ -4,3 +4,6 @@
 @media(max-width:520px){.project-tabs button{font-size:.75rem;min-height:44px}.project-row,.project-add{padding:10px}.project-card-info{font-size:.77rem}}
 
 .project-row summary,.project-add summary{min-height:36px;line-height:1.9}.project-status{max-width:100%;white-space:normal}.project-card-info{overflow-wrap:anywhere}
+.project-category-image{position:relative;aspect-ratio:2.7;overflow:hidden;border-radius:12px;background:#201738;margin:0 0 6px}
+.project-category-image img{object-fit:cover}
+.project-category-image span{position:absolute;right:8px;bottom:7px;padding:4px 8px;color:white;background:#121122d9;font-size:11px;border-radius:6px}

@@ -24,7 +24,9 @@ export function summarizeJdp(meetings: Meeting[], registrations: Registration[],
   const cohort=meetings.filter(m=>inPeriod(m.startsAt,period))
   const ids=new Set(cohort.map(m=>m.id))
   const applications=registrations.filter(r=>ids.has(r.meetingId))
-  const assigned=applications.filter(r=>r.status==='confirmed')
+  // Cancelled meetings retain their applications for history, but cannot be covered.
+  const eligible=new Set(cohort.filter(m=>m.status!=='cancelled').map(m=>m.id))
+  const assigned=applications.filter(r=>r.status==='confirmed'&&eligible.has(r.meetingId))
   const assignedIds=new Set(assigned.map(r=>r.meetingId))
   const closed=cohort.filter(m=>m.status==='completed')
   const finished=cohort.filter(m=>m.status==='completed'||(m.status!=='cancelled'&&Date.parse(m.startsAt)+(m.duration??Infinity)*60000<=now))
@@ -59,7 +61,7 @@ export function summarizeJdp(meetings: Meeting[], registrations: Registration[],
     missingHeld:finished.filter(m=>!['yes','no'].includes(hostEvidence.get(m.id)?.meetingHeld??'')).length,
     applications:applications.length,
     uniqueApplicants:new Set(applications.map(r=>r.userId)).size,
-    confirmations:assigned.length,
+    confirmations:assignedIds.size,
     reportedAttending:starReports.filter(r=>r.starJoined==='yes').length,
     reportedAbsent:starReports.filter(r=>r.starJoined==='no').length,
     reportedTestimony:starReports.filter(r=>r.testimony==='yes').length,

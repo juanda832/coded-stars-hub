@@ -14,11 +14,15 @@ import { programName } from '@/lib/program-labels'
 import MeetingSchedule from './MeetingSchedule'
 import {visualChoice} from '@/lib/visual-preferences'
 import dynamic from 'next/dynamic'
+import {useState} from 'react'
+import type {ExperienceProgram} from '@/lib/program-experiences'
+import {MapPinned} from 'lucide-react'
 import NearView from './NearView'
 
 import ProgramInvitation from './ProgramInvitation'
 import {StarHomeContext} from './HomeContext'
 import HubQuickStart from './HubQuickStart'
+const StarAtlas = dynamic(()=>import('./StarAtlas'))
 const ExperienceSpotlight = dynamic(()=>import('./OrlandoSpotlight'))
 export type HubAction = (body:Record<string,unknown>,message:string)=>Promise<boolean>
 function MeetingTime({meeting,zone}:{meeting:Meeting;zone:string}) {
@@ -31,6 +35,7 @@ export function FriendlyMeetingCard({meeting,registration,full=false,zone,busy,o
  return <article className="friendly-meeting opportunity-card meeting-card-refined"><ProgramArtwork program={meeting.program} photoKey={meeting.id} defer={deferArt}/><div className="opportunity-card-top"><span className={'destination-label destination-'+meeting.program.toLowerCase()}>{meeting.program?programName(meeting.program):'JDP'}</span><span className={'participation-badge '+state.tone}>{state.label}</span></div><h3 className="refined-meeting-title"><button onClick={()=>onDetails(meeting)}>{meeting.title.replace(/^JDP · /,'')}</button></h3><p className="refined-meeting-description">{meeting.description}</p><MeetingSchedule meeting={meeting} zone={zone}/><div className="host-quick-contact"><span className="host-initials" aria-hidden="true">{initials||'C'}</span><div><b>{meeting.host||uiText("Coordinación")}</b><small>{[uiText(meeting.host?'Anfitrión':'Equipo CODED'),meeting.language?languageText(meeting.language):''].filter(Boolean).join(' · ')}</small></div>{isActiveMeeting(meeting)&&<button aria-label={uiText("Consultar")+" · "+(meeting.host||uiText("coordinación"))+" " + uiText("sobre") + " "+meeting.title.replace(/^JDP · /,'')} onClick={()=>onQuestion(meeting)}><MessageCircle size={15}/>{" " + uiText("Consultar")}</button>}</div><div className="opportunity-actions"><button className={state.canRequest?'secondary-button':'primary'} onClick={()=>onDetails(meeting)}>{uiText(actionLabel)} <ChevronRight size={16}/></button>{state.canRequest&&<button className="primary" onClick={()=>onRegister(meeting)} disabled={busy}>{uiText("Solicitar participar") + " "}<ArrowRight size={16}/></button>}</div>{state.key==='pending'&&<p className="opportunity-state-note"><Clock3 size={13}/>{" " + uiText("Solicitud enviada. El equipo te avisará cuando decida.")}</p>}{state.ended&&registration?.status==='pending'&&<p className="opportunity-state-note">{uiText("Esta solicitud quedó sin confirmación.")}</p>}</article>
 }
 export function StarHome({data,zone,busy,onExplore,onDetails,onRegister,onMessages,onFeedback,onPreparation,onPrepareMeeting,onApplications,onQuestion,action,onNavigate}:{onQuestion:(meeting:Meeting)=>void;onNavigate:(section:string,view?:string)=>void;data:HubData;zone:string;busy:boolean;onExplore:()=>void;onDetails:(m:Meeting)=>void;onRegister:(m:Meeting)=>void;onMessages:(tab?:string)=>void;onFeedback:()=>void;onPreparation:(program?:string)=>void;onPrepareMeeting:(meeting:Meeting)=>void;onApplications:(tab?:string)=>void;action:HubAction}) {
+ const [atlas,setAtlas]=useState<ExperienceProgram|null>(null)
  const upcoming=data.meetings.filter(isActiveMeeting).sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt))
  const mine=(m:Meeting)=>data.registrations.find(r=>r.meetingId===m.id)
  const confirmed=upcoming.filter(m=>mine(m)?.status==='confirmed'),pending=upcoming.filter(m=>mine(m)?.status==='pending')
@@ -58,13 +63,15 @@ export function StarHome({data,zone,busy,onExplore,onDetails,onRegister,onMessag
  emptyAgenda&&<div className="home-agenda-calm"><CalendarDays size={19} aria-hidden="true"/><span>{uiText("No hay reuniones abiertas")}</span><button className="text-link" onClick={onExplore}>{uiText("Ver agenda")}<ArrowRight size={16} aria-hidden="true"/></button></div>}
  <HubQuickStart data={data} onNavigate={onNavigate}/>
  <nav className="home-action-dock home-action-dock-compact" aria-label={uiText("Acciones rápidas para participar")}><button onClick={()=>onPreparation()}><span className="dock-icon"><BookOpen size={20}/></span><span><b>{uiText("Prepara tu testimonio")}</b><small>{uiText("Escribe y ensaya a tu ritmo")}</small></span><ChevronRight size={16}/></button><button onClick={()=>onMessages('Preguntas')}><span className="dock-icon"><MessageCircle size={20}/></span><span><b>{uiText("Consulta al equipo")}</b><small>{uiText("Horario, idioma e indicaciones")}</small></span><ChevronRight size={16}/></button></nav>
+ {atlas&&<StarAtlas initial={atlas} close={()=>setAtlas(null)} prepare={onPreparation} navigate={onNavigate}/>}
  <nav className="community-shortcuts" aria-label={uiText('Oportunidades y trayectoria')}>
+   <button type="button" className="secondary-button atlas-open" aria-haspopup="dialog" onClick={()=>setAtlas(destination??'Orlando')}><MapPinned size={17} aria-hidden/>{uiLanguage()==='en'?'After the trip':'Después del viaje'}</button>
    <button className="secondary-button" onClick={()=>onNavigate('Oportunidades')}><Compass size={17} aria-hidden="true"/> {uiText('Oportunidades')}</button>
    <button className="secondary-button" onClick={()=>onNavigate('Mi trayectoria')}><Award size={17} aria-hidden="true"/> {uiText('Mi trayectoria')}</button>
  </nav>
  <LatestPublication data={data} onOpen={()=>onNavigate('Publicaciones')}/>
  {sharedCount>0&&<p className="subtle-copy">{sharedCount} {sharedCount===1?uiText("testimonio compartido"):uiText("testimonios compartidos")}{" " + uiText("según tus resultados registrados. Gracias por aportar al equipo.")} <button type="button" className="text-link" onClick={()=>onNavigate('Mi trayectoria')}>{uiText('Mi trayectoria')}<ArrowRight size={15} aria-hidden="true"/></button></p>}
- <NearView id="program-stories"><ExperienceSpotlight initialProgram={destination} videos={data.videoPublications??[]} meetings={data.meetings} onMeeting={onDetails} onExplore={onExplore} onPreparation={onPreparation}/></NearView>
+ <NearView id="program-stories"><ExperienceSpotlight onAtlas={setAtlas} initialProgram={destination} videos={data.videoPublications??[]} meetings={data.meetings} onMeeting={onDetails} onExplore={onExplore} onPreparation={onPreparation}/></NearView>
  <details className="home-listen"><summary><Heart size={18}/><span><b>{uiText("Preferencias de reuniones")}</b><small>{uiText("¿Qué te ayudaría a participar?")}</small></span><ChevronRight size={18}/></summary><ParticipationPoll currentAnswer={data.participationAnswer} busy={busy} action={action}/></details>
  </div>
 }

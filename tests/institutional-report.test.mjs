@@ -50,3 +50,20 @@ test('pilot aggregates distinguish recorded applicant participation from testimo
  assert.deepEqual(result,{applicants:4,confirmations:2,testimonies:1,workshopAttendance:3,projectParticipants:2,reportedErrors:0})
  assert.equal('activeUsers' in result,false)
 })
+
+test('cancelled meetings keep application history without inflating coverage or timing',()=>{
+ const m=(id,status)=>({id,status,startsAt:'2026-12-12T14:00:00Z'})
+ const r={meetingId:'gone',userId:'s',status:'confirmed',requestedAt:'2026-12-01T13:00:00Z',updatedAt:'2026-12-01T14:00:00Z'}
+ const period=reportPeriod('2026-12-01','2026-12-31')
+ for(const meetings of [[m('gone','cancelled')],[m('gone','cancelled'),m('open','scheduled')]]){
+   const j=summarizeJdp(meetings,[r],[],{},period)
+   assert.equal(j.confirmations,0)
+   assert.equal(j.planned-j.cancelled,meetings.length-1)
+   assert.equal(j.medianConfirmationMinutes,null)
+   assert.equal(j.timedConfirmations,0)
+   assert.equal(j.applications,1)
+ }
+ const active=summarizeJdp([m('gone','cancelled'),m('live','live')],[r,{...r,meetingId:'live',updatedAt:'2026-12-01T13:12:00Z'}],[],{},period)
+ assert.equal(active.confirmations,1)
+ assert.equal(active.medianConfirmationMinutes,12)
+})
